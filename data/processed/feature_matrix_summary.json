@@ -1,0 +1,72 @@
+{
+  "tfidf_vocab_size": 1800,
+  "static_feature_count": 24,
+  "language_onehot_count": 5,
+  "total_features": 1829,
+  "static_feature_names": [
+    "code_length_log",
+    "line_count",
+    "has_dynamic_sql",
+    "has_param_sql",
+    "has_os_exec",
+    "has_rest_endpoint",
+    "has_id_param",
+    "has_auth_check",
+    "has_mass_assign_pattern",
+    "has_dto_validation",
+    "has_http_client_call",
+    "has_url_allowlist",
+    "has_weak_crypto",
+    "has_strong_crypto",
+    "has_hardcoded_secret",
+    "has_env_secret",
+    "has_insecure_jwt",
+    "has_secure_jwt",
+    "has_permissive_cors_or_debug",
+    "has_privileged_container",
+    "has_unbounded_resource",
+    "has_rate_or_bound_limit",
+    "has_supply_chain_risk",
+    "has_bad_exception_handling"
+  ],
+  "train_shape": [
+    829,
+    1829
+  ],
+  "val_shape": [
+    186,
+    1829
+  ],
+  "test_shape": [
+    201,
+    1829
+  ],
+  "train_projects": [
+    "proj_bank_ledger",
+    "proj_billing_ms",
+    "proj_ecom_core",
+    "proj_edu_portal",
+    "proj_fintech_api",
+    "proj_fleet_track",
+    "proj_health_ms",
+    "proj_hr_platform",
+    "proj_insurance_gw",
+    "proj_iot_telemetry",
+    "proj_logistics_hub",
+    "proj_media_stream",
+    "proj_retail_oms",
+    "proj_travel_book"
+  ],
+  "val_projects": [
+    "proj_val_clinic",
+    "proj_val_marketplace",
+    "proj_val_payments"
+  ],
+  "test_projects": [
+    "proj_test_erp",
+    "proj_test_telco",
+    "proj_test_transit"
+  ],
+  "zero_project_leakage": true,
+  "class_imbalance_strategy": "Ponderación inversa balanceada por clase (w_c = N / (2 * N_c)) + ajuste de umbrales por etiqueta en validación."
+}

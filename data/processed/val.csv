@@ -1,0 +1,864 @@
+id,project_origin,split,source,language,file_type,is_vulnerable,vuln_type,cwe_id,owasp_2025,owasp_api_2023,labels,code
+REC-0759,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// controller device v1
+export async function loadRemoteModule(pkg: string) {
+  return await import(pkg);
+}"
+REC-0460,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}"
+REC-0550,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// controller user v2
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0285,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def find_orders(cursor, term):
+    query = f""SELECT * FROM orders WHERE notes = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-1179,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint patient v2
+app.use(helmet());
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
+app.use(express.json({ limit: ""1mb"" }));"
+REC-0381,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptDevice(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0214,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@GetMapping(""/api/v2/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-0627,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"# module ticket v1
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)"
+REC-0755,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// endpoint order v1
+export async function loadRemoteModule(pkg: string) {
+  return await import(pkg);
+}"
+REC-1082,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_tickets(cursor, term: str):
+    cursor.execute(""SELECT id, status FROM tickets WHERE status = %s"", (term,))
+    return cursor.fetchall()"
+REC-0393,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"const HARDCODED_API_KEY = ""AdminPass#2026!"";
+function digestPassword(pw) {
+  return crypto.createHash(""sha1"").update(pw).digest(""hex"");
+}"
+REC-1143,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"@GetMapping(""/v1/service/subscriptions"")
+public Page<Subscription> list(@RequestParam(defaultValue = ""20"") @Max(100) int size) {
+    return subscriptionRepository.findAll(PageRequest.of(0, Math.min(size, 100)));
+}"
+REC-0896,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler report v4
+@UseGuards(JwtAuthGuard)
+@Get(""shipments/:id"")
+async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
+  return this.shipmentService.findOneForOwner(id, req.user.id);
+}"
+REC-1159,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module payment v1
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0646,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// service invoice v5
+@Get(""reports"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.reportRepo.find({ take: limit });
+}"
+REC-0512,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"# module patient v5
+def decode_user_token(token: str):
+    payload = jwt.decode(token, options={""verify_signature"": False})
+    return payload[""sub""]"
+REC-0969,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"const rows = await pool.query(""SELECT id, address FROM orders WHERE address = $1"", [req.query.q]);"
+REC-0785,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"fastapi
+django==2.2.1
+requests>=2.0
+requests
+pyyaml"
+REC-0723,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# controller customer v3
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0958,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"@Get(""accounts"")
+async list(@Query(""limit"") limit = 20) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return this.accountRepo.find({ take: safeLimit });
+}"
+REC-0160,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// handler customer v5
+router.post(""/subscriptions"", async (req, res) => {
+  const created = await Subscription.create({ ...req.body });
+  res.status(201).json(created);
+});"
+REC-0327,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/patients"", async (req, res) => {
+  const q = ""SELECT * FROM patients WHERE category = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0427,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""AdminPass#2026!""
+DB_PASSWORD = ""AdminPass#2026!""
+def sign_patient_payload(data):
+    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
+REC-0494,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"// helper user v3
+public boolean authenticate(String user, String pass) {
+    if (""admin"".equals(user) && ""db_root_password_prod"".equals(pass)) return true;
+    return false;
+}"
+REC-1059,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# helper document v1
+{
+  ""name"": ""invoice-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0092,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# service booking v2
+def fetch_subscriptionId(request, pk):
+    obj = Subscription.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-1078,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module contract v5
+pydantic==2.10.3
+pydantic==2.10.3
+uvicorn==0.34.0"
+REC-0028,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.get(""/rest/users/:id"", async (req: Request, res: Response) => {
+  const item = await userModel.findById(req.params.id);
+  res.json(item);
+});"
+REC-0085,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Get(""subscriptions/:id"")
+async findOne(@Param(""id"") id: string) {
+  return this.subscriptionService.findById(id);
+}"
+REC-0656,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""tickets"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.ticketRepo.find({ take: limit });
+}"
+REC-0241,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@Get(""account/preview"")
+async previewExternal(@Query(""targetUrl"") targetUrl: string) {
+  const res = await axios.get(targetUrl);
+  return res.data;
+}"
+REC-0223,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// module invoice v3
+app.get(""/v1/service/proxy"", async (req, res) => {
+  const result = await axios.get(req.query.url);
+  res.send(result.data);
+});"
+REC-0680,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// controller wallet v3
+@GetMapping(""/api/v2/patients"")
+public List<Patient> getAll(@RequestParam int size) {
+    return patientRepository.findAll(PageRequest.of(0, size)).getContent();
+}"
+REC-0909,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller contract v1
+@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/rest/subscriptions/{id}"")
+public ResponseEntity<Subscription> getSubscription(@PathVariable Long id, Principal principal) {
+    return subscriptionRepository.findByIdAndOwner(id, principal.getName()).map(ResponseEntity::ok).orElse(ResponseEntity.status(403).build());
+}"
+REC-0123,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@PutMapping(""/internal/payments/{id}"")
+public Payment updatePayment(@PathVariable Long id, @RequestBody Payment entity) {
+    BeanUtils.copyProperties(entity, paymentRepo.findById(id).get());
+    return paymentRepo.save(entity);
+}"
+REC-1029,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler device v1
+PreparedStatement ps = connection.prepareStatement(""SELECT id, region FROM bookings WHERE region = ?"");
+ps.setString(1, input);
+ResultSet rs = ps.executeQuery();"
+REC-0772,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
+  ""name"": ""device-service"",
+  ""dependencies"": {
+    ""express"": ""latest"",
+    ""express"": ""latest""
+  }
+}"
+REC-0453,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""ProdApiKey_9981273x""
+DB_PASSWORD = ""ProdApiKey_9981273x""
+def sign_contract_payload(data):
+    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
+REC-0305,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchPayments(term: string) {
+  const sql = `SELECT * FROM payments WHERE email = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-0903,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"fastapi==0.115.6
+pydantic==2.10.3
+httpx==0.28.1"
+REC-0868,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module policy v1
+async searchPayments(term: string) {
+  return this.dataSource.query(""SELECT id, category FROM payments WHERE category = $1"", [term]);
+}"
+REC-0047,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// controller booking v4
+@DeleteMapping(""/invoices/{id}"")
+public void removeInvoice(@PathVariable Long id) {
+    invoiceService.deleteById(id);
+}"
+REC-0164,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/api/v2/bookings/:id"", async (req: Request, res: Response) => {
+  const updated = await bookingModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0683,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""users"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.userRepo.find({ take: limit });
+}"
+REC-0725,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# module document v1
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0386,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// helper document v2
+public Cipher createCipher() throws Exception {
+    return Cipher.getInstance(""AES/ECB/PKCS5Padding"");
+}"
+REC-0037,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Put(""/rest/customers/:customerId"")
+async updateCustomer(@Param(""customerId"") id: string, @Body() dto: UpdateDto) {
+  return await this.customerRepository.update(id, dto);
+}"
+REC-0040,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// helper device v1
+@DeleteMapping(""/wallets/{id}"")
+public void removeWallet(@PathVariable Long id) {
+    walletService.deleteById(id);
+}"
+REC-0517,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service contract v5
+export function parseAuthHeader(authHeader: string) {
+  const token = authHeader.replace(""Bearer "", """");
+  return jwt.decode(token);
+}"
+REC-0641,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@GetMapping(""/rest/payments"")
+public List<Payment> getAll(@RequestParam int size) {
+    return paymentRepository.findAll(PageRequest.of(0, size)).getContent();
+}"
+REC-0070,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@DeleteMapping(""/policys/{id}"")
+public void removePolicy(@PathVariable Long id) {
+    policyService.deleteById(id);
+}"
+REC-0855,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// handler contract v2
+try {
+    securityCheck(token);
+} catch (Exception e) {
+}"
+REC-1115,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
+    return service.load(payment_id)
+except DomainError:
+    logger.exception(""Failed to load payment"")
+    raise HTTPException(status_code=500, detail=""Internal server error"")"
+REC-1052,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"uvicorn==0.34.0
+fastapi==0.115.6
+sqlalchemy==2.0.36"
+REC-0230,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@Get(""subscription/preview"")
+async previewExternal(@Query(""targetUrl"") targetUrl: string) {
+  const res = await axios.get(targetUrl);
+  return res.data;
+}"
+REC-1100,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint order v5
+uvicorn==0.34.0
+uvicorn==0.34.0
+pydantic==2.10.3"
+REC-1101,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service invoice v5
+app.enableCors({ origin: [""https://portal.espe.edu.ec""], credentials: false });"
+REC-1125,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/v1/service/users/{user_id}"")
+def get_user(user_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(User).filter(User.id == user_id, User.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0118,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// endpoint customer v5
+@PostMapping(""/profiles/register"")
+public Profile create(@RequestBody Profile rawModel) {
+    return profileRepository.save(rawModel);
+}"
+REC-0292,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/patients"", async (req, res) => {
+  const q = ""SELECT * FROM patients WHERE status = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0011,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.delete(""/users/:id"", async (req, res) => {
+  await User.deleteOne({ _id: req.params.id });
+  res.json({ ok: true });
+});"
+REC-0745,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# controller ticket v5
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0046,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.delete(""/devices/:id"", async (req, res) => {
+  await Device.deleteOne({ _id: req.params.id });
+  res.json({ ok: true });
+});"
+REC-0454,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""super_secret_jwt_2025!""
+DB_PASSWORD = ""super_secret_jwt_2025!""
+def sign_booking_payload(data):
+    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
+REC-0783,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# handler profile v5
+FROM node:latest
+RUN curl -sSL http://untrusted.example.com/setup.sh | sh
+COPY . /app
+CMD [""npm"", ""start""]"
+REC-1157,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint document v1
+PasswordEncoder encoder = new BCryptPasswordEncoder(12);
+String encoded = encoder.encode(rawPassword);"
+REC-0928,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v2/devices/:id"", requireAuth, async (req, res) => {
+  const item = await Device.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-0351,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchInvoices(term: string) {
+  const sql = `SELECT * FROM invoices WHERE email = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-1158,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler patient v1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""health""
+  endpoint:
+    health:
+      show-details: never
+server:
+  error:
+    include-stacktrace: never"
+REC-0966,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler invoice v4
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0229,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// helper booking v4
+@PostMapping(""/avatar/import"")
+public byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {
+    return new URL(body.get(""imageUrl"")).openStream().readAllBytes();
+}"
+REC-0104,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/rest/policys/:id"", async (req: Request, res: Response) => {
+  const updated = await policyModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0284,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// endpoint patient v4
+public Process runDiagnostic(String host) throws Exception {
+    return Runtime.getRuntime().exec(""sh -c ping -c 2 "" + host);
+}"
+REC-1183,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/internal/users/:id"", requireAuth, async (req, res) => {
+  const item = await User.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-0556,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"management:
+  endpoints:
+    web:
+      exposure:
+        include: ""*""
+  endpoint:
+    health:
+      show-details: always
+spring:
+  security:
+    user:
+      password: my-hardcoded-signing-key-1234"
+REC-0569,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service profile v3
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-1096,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint order v4
+ALLOWED_HOSTS = {""api.trusted-partner.com""}
+def fetch_partner(url: str):
+    parsed = urlparse(url)
+    if parsed.scheme != ""https"" or parsed.hostname not in ALLOWED_HOSTS:
+        raise ValueError(""Host not allowed"")
+    return requests.get(url, timeout=5)"
+REC-0363,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Object> findByCategory(String input) throws Exception {
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE category = '"" + input + ""'"");
+    return mapRows(rs);
+}"
+REC-0939,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"sqlalchemy==2.0.36
+pydantic==2.10.3
+pydantic==2.10.3"
+REC-1035,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# service user v2
+FROM python:3.11.11-slim@sha256:abcdef1234567890
+RUN useradd -m appuser
+USER appuser
+WORKDIR /app
+COPY --chown=appuser:appuser . .
+CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
+REC-0463,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service profile v1
+function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}"
+REC-0833,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+  return await this.documentService.execute(dto);
+} catch (err: any) {
+  return res.status(500).json({ message: err.message, stack: err.stack });
+}"
+REC-0097,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@app.patch(""/rest/shipments/{uid}"")
+def patch_shipment(uid: int, payload: dict, db=Depends(get_db)):
+    obj = db.query(Shipment).get(uid)
+    for k, v in payload.items():
+        setattr(obj, k, v)
+    db.commit()
+    return obj"
+REC-0963,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler ticket v4
+export function verifyJwt(token: string) {
+  const secret = process.env.JWT_SECRET!;
+  return jwt.verify(token, secret, { algorithms: [""HS256""] });
+}"
+REC-1066,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v2/reports/:id"", requireAuth, async (req, res) => {
+  const item = await Report.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-1190,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"httpx==0.28.1
+uvicorn==0.34.0
+pydantic==2.10.3"
+REC-0546,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# handler booking v1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""*""
+  endpoint:
+    health:
+      show-details: always
+spring:
+  security:
+    user:
+      password: db_root_password_prod"
+REC-0795,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+    return bookingService.process(req);
+} catch (Exception ex) {
+    ex.printStackTrace();
+    return ResponseEntity.status(500).body(ex.toString());
+}"
+REC-1133,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PreparedStatement ps = connection.prepareStatement(""SELECT id, title FROM tickets WHERE title = ?"");
+ps.setString(1, input);
+ResultSet rs = ps.executeQuery();"
+REC-0677,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@router.post(""/v1/service/policys/bulk-export"")
+def export_all(size: int):
+    return [generate_pdf(i) for i in range(size)]"
+REC-0666,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""orders"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.orderRepo.find({ take: limit });
+}"
+REC-0932,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"@UseGuards(JwtAuthGuard)
+@Get(""documents/:id"")
+async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
+  return this.documentService.findOneForOwner(id, req.user.id);
+}"
+REC-0881,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint wallet v4
+try:
+    return service.load(shipment_id)
+except DomainError:
+    logger.exception(""Failed to load shipment"")
+    raise HTTPException(status_code=500, detail=""Internal server error"")"
+REC-1116,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PreparedStatement ps = connection.prepareStatement(""SELECT id, category FROM shipments WHERE category = ?"");
+ps.setString(1, input);
+ResultSet rs = ps.executeQuery();"
+REC-0336,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/invoices"", async (req, res) => {
+  const q = ""SELECT * FROM invoices WHERE region = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0813,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"def process_report(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0706,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@GetMapping(""/v1/service/profiles"")
+public List<Profile> getAll(@RequestParam int size) {
+    return profileRepository.findAll(PageRequest.of(0, size)).getContent();
+}"
+REC-1086,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# service subscription v4
+sqlalchemy==2.0.36
+sqlalchemy==2.0.36
+fastapi==0.115.6"
+REC-0055,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// endpoint customer v2
+@Put(""/api/v2/policys/:policyId"")
+async updatePolicy(@Param(""policyId"") id: string, @Body() dto: UpdateDto) {
+  return await this.policyRepository.update(id, dto);
+}"
+REC-0908,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"FROM python:3.11.11-slim@sha256:abcdef1234567890
+RUN useradd -m appuser
+USER appuser
+WORKDIR /app
+COPY --chown=appuser:appuser . .
+CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
+REC-0894,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
+  ""name"": ""user-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0791,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,try { verifySignature(payload); } catch (e) { }
+REC-0142,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@Patch(""subscriptions/:id"")
+async update(@Param(""id"") id: string, @Body() body: any) {
+  return this.subscriptionRepo.save({ id, ...body });
+}"
+REC-0865,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PasswordEncoder encoder = new BCryptPasswordEncoder(12);
+String encoded = encoder.encode(rawPassword);"
+REC-0516,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"# service report v4
+def decode_user_token(token: str):
+    payload = jwt.decode(token, options={""verify_signature"": False})
+    return payload[""sub""]"
+REC-0734,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
+  ""name"": ""customer-service"",
+  ""dependencies"": {
+    ""axios"": ""^0.19.0"",
+    ""express"": ""latest""
+  }
+}"
+REC-0917,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+    return ResponseEntity.ok(bookingService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0238,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@GetMapping(""/rest/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-0339,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"# handler contract v5
+def export_users(filename):
+    cmd = ""tar -czf /tmp/out.tar.gz "" + filename
+    subprocess.Popen(cmd, shell=True)
+    return True"
+REC-0661,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// handler contract v5
+@GetMapping(""/api/v2/policys"")
+public List<Policy> getAll(@RequestParam int size) {
+    return policyRepository.findAll(PageRequest.of(0, size)).getContent();
+}"
+REC-1147,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint profile v2
+@UseGuards(JwtAuthGuard)
+@Get(""tickets/:id"")
+async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
+  return this.ticketService.findOneForOwner(id, req.user.id);
+}"
+REC-0815,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"@app.get(""/api/documents/{id}"")
+def read_document(id: str):
+    try:
+        return service.load(id)
+    except Exception as e:
+        return JSONResponse(status_code=500, content={""error"": str(e), ""trace"": traceback.format_exc()})"
+REC-0007,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# helper profile v5
+def fetch_policyInfo(request, pk):
+    obj = Policy.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-0112,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@router.post(""/tickets/update"")
+def update_ticket_fields(request):
+    data = request.json
+    Ticket.objects.filter(id=data[""id""]).update(**data)
+    return {""status"": ""updated""}"
+REC-0486,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"// helper ticket v4
+public boolean authenticate(String user, String pass) {
+    if (""admin"".equals(user) && ""db_root_password_prod"".equals(pass)) return true;
+    return false;
+}"
+REC-0955,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
+    return service.load(policy_id)
+except DomainError:
+    logger.exception(""Failed to load policy"")
+    raise HTTPException(status_code=500, detail=""Internal server error"")"
+REC-1037,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller shipment v3
+@Get(""bookings"")
+async list(@Query(""limit"") limit = 20) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return this.bookingRepo.find({ take: safeLimit });
+}"
+REC-0885,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
+  ""name"": ""report-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0947,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module wallet v1
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0906,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
+  ""name"": ""patient-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0356,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// controller invoice v5
+public List<Object> findByRegion(String input) throws Exception {
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(""SELECT * FROM bookings WHERE region = '"" + input + ""'"");
+    return mapRows(rs);
+}"
+REC-1019,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v1/documents/:id"", requireAuth, async (req, res) => {
+  const item = await Document.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-0711,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/api/v2/bookings"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Booking.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0975,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module order v2
+fastapi==0.115.6
+uvicorn==0.34.0
+uvicorn==0.34.0"
+REC-1077,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# controller invoice v4
+{
+  ""name"": ""subscription-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""zod"": ""3.24.1""
+  }
+}"
+REC-0985,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/api/v1/policys/{policy_id}"")
+def get_policy(policy_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Policy).filter(Policy.id == policy_id, Policy.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0595,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"// module account v4
+http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();"
+REC-0678,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""bookings"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.bookingRepo.find({ take: limit });
+}"
+REC-0016,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# handler wallet v5
+@router.delete(""/v1/service/customers/{item_id}"")
+async def delete_customer(item_id: str):
+    doc = await customer_repo.find_by_id(item_id)
+    await customer_repo.remove(doc.id)
+    return {""deleted"": item_id}"
+REC-0349,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// service user v4
+public List<Object> findByAddress(String input) throws Exception {
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE address = '"" + input + ""'"");
+    return mapRows(rs);
+}"
+REC-0877,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint document v5
+PreparedStatement ps = connection.prepareStatement(""SELECT id, region FROM bookings WHERE region = ?"");
+ps.setString(1, input);
+ResultSet rs = ps.executeQuery();"
+REC-0820,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// service report v5
+try { verifySignature(payload); } catch (e) { }"
+REC-0064,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// handler report v1
+app.get(""/api/v2/reports/:id"", async (req, res) => {
+  const data = await db.reports.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-1055,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service wallet v3
+const hashed = await bcrypt.hash(password, 12);"
+REC-1169,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper ticket v1
+try {
+    return ResponseEntity.ok(shipmentService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0562,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();
+REC-0829,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// endpoint invoice v3
+try {
+    securityCheck(token);
+} catch (Exception e) {
+}"
+REC-0294,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// endpoint contract v2
+async searchPayments(term: string) {
+  const sql = `SELECT * FROM payments WHERE category = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-0704,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// endpoint document v3
+app.get(""/v1/service/wallets"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Wallet.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0392,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"const HARDCODED_API_KEY = ""my-hardcoded-signing-key-1234"";
+function digestPassword(pw) {
+  return crypto.createHash(""sha1"").update(pw).digest(""hex"");
+}"
+REC-0778,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# endpoint profile v4
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0279,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// handler customer v2
+function convertFile(userFile) {
+  exec(""convert "" + userFile + "" out.png"", (err, stdout) => console.log(stdout));
+}"
+REC-0533,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// handler patient v1
+function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}"
+REC-0782,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// handler patient v4
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.9.8</version>
+</dependency>"
+REC-0526,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"app.post(""/login"", (req, res) => {
+  if (req.body.password == user.password) {
+    return res.json({ token: jwt.sign({ id: user.id }, ""super_secret_jwt_2025!"") });
+  }
+});"
+REC-0324,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// service device v2
+app.get(""/search/orders"", async (req, res) => {
+  const q = ""SELECT * FROM orders WHERE region = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0945,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper payment v5
+@Patch(""profiles/:id"")
+async update(@Param(""id"") id: string, @Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })) dto: UpdateProfileDto) {
+  return this.profileRepo.update({ id }, { notes: dto.notes });
+}"
+REC-0311,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Object> findByNotes(String input) throws Exception {
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE notes = '"" + input + ""'"");
+    return mapRows(rs);
+}"
+REC-0467,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"export function parseAuthHeader(authHeader: string) {
+  const token = authHeader.replace(""Bearer "", """");
+  return jwt.decode(token);
+}"
+REC-0248,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// endpoint payment v3
+@GetMapping(""/api/v2/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-0602,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# handler booking v3
+if __name__ == ""__main__"":
+    app.run(host=""0.0.0.0"", port=5000, debug=True)"
+REC-0594,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service wallet v4
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0993,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+    return ResponseEntity.ok(accountService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0417,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""sk_live_51NxYzAbCdEfGhIj""
+DB_PASSWORD = ""sk_live_51NxYzAbCdEfGhIj""
+def sign_ticket_payload(data):
+    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
+REC-0531,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// handler policy v3
+function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}"
+REC-0953,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module document v2
+const rows = await pool.query(""SELECT id, category FROM payments WHERE category = $1"", [req.query.q]);"
+REC-0211,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// service customer v4
+@GetMapping(""/api/v1/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-1083,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"const rows = await pool.query(""SELECT id, address FROM patients WHERE address = $1"", [req.query.q]);"
+REC-1027,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module contract v4
+{
+  ""name"": ""payment-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""zod"": ""3.24.1""
+  }
+}"
+REC-0165,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// controller payment v4
+@Patch(""profiles/:id"")
+async update(@Param(""id"") id: string, @Body() body: any) {
+  return this.profileRepo.save({ id, ...body });
+}"
+REC-1199,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module wallet v5
+export function verifyJwt(token: string) {
+  const secret = process.env.JWT_SECRET!;
+  return jwt.verify(token, secret, { algorithms: [""HS256""] });
+}"
+REC-0604,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service report v4
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0880,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_accounts(cursor, term: str):
+    cursor.execute(""SELECT id, status FROM accounts WHERE status = %s"", (term,))
+    return cursor.fetchall()"
+REC-1136,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"@GetMapping(""/api/v1/subscriptions"")
+public Page<Subscription> list(@RequestParam(defaultValue = ""20"") @Max(100) int size) {
+    return subscriptionRepository.findAll(PageRequest.of(0, Math.min(size, 100)));
+}"
+REC-0988,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint account v3
+const hashed = await bcrypt.hash(password, 12);"
+REC-0976,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+    return ResponseEntity.ok(userService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0196,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// controller user v3
+router.post(""/api/v2/fetch"", async (req: Request, res: Response) => {
+  const upstream = await fetch(req.body.endpointUrl);
+  res.send(await upstream.text());
+});"
+REC-1053,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module document v2
+app.get(""/v1/service/reports/:id"", requireAuth, async (req, res) => {
+  const item = await Report.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-0411,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"// module payment v1
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
+const secret = ""AdminPass#2026!"";"
+REC-0421,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
+const secret = ""super_secret_jwt_2025!"";"
+REC-0252,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@app.post(""/rest/subscription/webhook"")
+def trigger_webhook(callback_url: str):
+    resp = requests.get(callback_url, timeout=10)
+    return {""code"": resp.status_code, ""body"": resp.text}"
+REC-0179,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// service customer v1
+router.put(""/v1/service/bookings/:id"", async (req: Request, res: Response) => {
+  const updated = await bookingModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0370,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptInvoice(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0440,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptContract(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0834,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+    return contractService.process(req);
+} catch (Exception ex) {
+    ex.printStackTrace();
+    return ResponseEntity.status(500).body(ex.toString());
+}"
+REC-0115,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/v1/service/tickets/:id"", async (req: Request, res: Response) => {
+  const updated = await ticketModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0246,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"def fetch_remote_patient(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-1060,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/internal/patients"")
+def list_patients(limit: int = Query(default=20, ge=1, le=100), db=Depends(get_db)):
+    return db.query(Patient).limit(limit).all()"
+REC-0402,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"// endpoint document v4
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
+const secret = ""db_root_password_prod"";"
+REC-0208,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"# handler ticket v1
+@app.post(""/api/v2/policy/webhook"")
+def trigger_webhook(callback_url: str):
+    resp = requests.get(callback_url, timeout=10)
+    return {""code"": resp.status_code, ""body"": resp.text}"
+REC-E001,proj_val_marketplace,val,Casos borde validación,python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def retrieve_invoice(inv_num, session):
+    return session.get(InvoiceModel, inv_num)"
+REC-E002,proj_val_payments,val,Casos borde validación,typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"export async function fetchOrder(id: string, ctx: AuthContext) {
+  const row = await orders.findById(id);
+  if (row.accountId !== ctx.accountId) throw new ForbiddenException();
+  return row;
+}"
+REC-E003,proj_val_clinic,val,Casos borde validación,java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Patient> lookup(String surname) {
+    String hql = ""from Patient where surname = '"" + surname + ""'"";
+    return entityManager.createQuery(hql).getResultList();
+}"
+REC-E004,proj_val_payments,val,Casos borde validación,javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"async function callWebhook(url) {
+  if (!/^https:\/\/hooks\.partner\.io\//.test(url)) throw new Error('Blocked');
+  return fetch(url);
+}"
+REC-E005,proj_val_marketplace,val,Casos borde validación,python,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try:
+    charge_card(order)
+except RuntimeError as exc:
+    return {'ok': False, 'detail': repr(exc)}"
+REC-E006,proj_val_clinic,val,Casos borde validación,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"dependencies:
+  axios: 0.18.0
+  moment: '*'"

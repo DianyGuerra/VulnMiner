@@ -1,0 +1,17 @@
+cwe_id,cwe_name,owasp_2025,owasp_api_2023,rationale
+CWE-639,Authorization Bypass Through User-Controlled Key (IDOR/BOLA),A01:2025,API1:2023,Acceso directo a objetos mediante identificador sin verificar propiedad del sujeto autenticado.
+CWE-915,Improperly Controlled Modification of Dynamically-Determined Object Attributes,A01:2025,API3:2023,Asignación masiva de propiedades del objeto desde el payload de la petición HTTP.
+CWE-918,Server-Side Request Forgery (SSRF),A01:2025,API7:2023,Invocación de recursos HTTP internos o externos usando URL controlada por el usuario sin lista blanca.
+CWE-942,Permissive Cross-domain Policy with Untrusted Domains,A02:2025,API8:2023,Política CORS abierta (*) combinada con exposición de APIs y credenciales.
+CWE-215,Insertion of Sensitive Information Into Debugging Code,A02:2025,API8:2023,Modo depuración o endpoints de diagnóstico/Actuator habilitados en configuración de servicio.
+CWE-250,Execution with Unnecessary Privileges,A02:2025,API8:2023,Contenedores o servicios ejecutados como usuario root o en modo privilegiado.
+CWE-770,Allocation of Resources Without Limits or Throttling,A02:2025,API4:2023,"Endpoints sin límite de paginación, tamaño de carga o control de tasa de peticiones."
+CWE-1104,Use of Unmaintained Third Party Components,A03:2025,,"Dependencias sin versión fijada, etiquetas latest o librerías con vulnerabilidades conocidas."
+CWE-327,Use of a Broken or Risky Cryptographic Algorithm,A04:2025,,"Uso de MD5, SHA-1, DES o cifrado en modo ECB para contraseñas o datos sensibles."
+CWE-798,Use of Hard-coded Credentials,A04:2025,API2:2023,"Claves secretas, contraseñas o llaves JWT codificadas directamente en código fuente o YAML."
+CWE-89,Improper Neutralization of Special Elements used in an SQL Command,A05:2025,,Construcción dinámica de sentencias SQL concatenando parámetros de entrada del usuario.
+CWE-78,Improper Neutralization of Special Elements used in an OS Command,A05:2025,,Ejecución de comandos del sistema operativo con shell=True o concatenación de argumentos externos.
+CWE-347,Improper Verification of Cryptographic Signature,A07:2025,API2:2023,Decodificación de tokens JWT omitiendo la verificación de firma o permitiendo algoritmo none.
+CWE-287,Improper Authentication,A07:2025,API2:2023,Validación débil de credenciales o bypass de autenticación en controladores de API.
+CWE-209,Generation of Error Message Containing Sensitive Information,A10:2025,,Retorno directo de stack traces o mensajes internos de excepciones en la respuesta HTTP.
+CWE-390,Detection of Error Condition Without Action,A10:2025,,Bloques catch/except vacíos que silencian errores críticos sin registro ni propagación controlada.

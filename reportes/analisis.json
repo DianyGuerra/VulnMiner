@@ -1,0 +1,630 @@
+{
+  "generated_at": "2026-11-25T23:48:11",
+  "project_name": "demo-microservicios",
+  "root_path": "/working_dir/c_7408901ad66d4f29/artifacts/file_generation/ttl=63d/intermediate/vulnminer-espe/demo-microservicios",
+  "model_info": {
+    "model_name": "Random Forest (35 árboles, depth=8)",
+    "version": "1.0.0",
+    "evaluated_categories": [
+      "A01:2025",
+      "A02:2025",
+      "A03:2025",
+      "A04:2025",
+      "A05:2025",
+      "A07:2025",
+      "A10:2025",
+      "API1:2023",
+      "API2:2023",
+      "API3:2023",
+      "API4:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "non_evaluated_categories": [
+      {
+        "code": "A06:2025",
+        "name_es": "Diseño inseguro",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código."
+      },
+      {
+        "code": "A08:2025",
+        "name_es": "Fallas en la integridad del software o de los datos",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue."
+      },
+      {
+        "code": "A09:2025",
+        "name_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución."
+      },
+      {
+        "code": "API5:2023",
+        "name_es": "Autorización incorrecta a nivel de función",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas."
+      },
+      {
+        "code": "API6:2023",
+        "name_es": "Acceso ilimitado a flujos de negocio sensibles",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Depende de reglas de negocio específicas y análisis de comportamiento en producción."
+      },
+      {
+        "code": "API9:2023",
+        "name_es": "Gestión inadecuada del inventario de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados."
+      },
+      {
+        "code": "API10:2023",
+        "name_es": "Consumo inseguro de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución."
+      }
+    ]
+  },
+  "standards_requested": [
+    "owasp2025",
+    "api2023"
+  ],
+  "summary": {
+    "microservices_identified": 4,
+    "files_analyzed": 11,
+    "code_blocks_evaluated": 21,
+    "potential_findings": 16,
+    "by_service": {
+      "api-gateway": 5,
+      "order-service": 2,
+      "product-service": 5,
+      "user-service": 3,
+      "infraestructura-raiz": 1
+    },
+    "by_category": {
+      "A02:2025": 3,
+      "API8:2023": 3,
+      "A07:2025": 2,
+      "API2:2023": 2,
+      "A01:2025": 3,
+      "API7:2023": 1,
+      "A10:2025": 1,
+      "A03:2025": 1,
+      "A05:2025": 1,
+      "API4:2023": 1,
+      "API1:2023": 1,
+      "API3:2023": 1,
+      "A04:2025": 1
+    }
+  },
+  "microservices": [
+    {
+      "name": "api-gateway",
+      "path": "api-gateway",
+      "technologies": [
+        "JavaScript / Node.js"
+      ],
+      "files_analyzed": 2
+    },
+    {
+      "name": "order-service",
+      "path": "order-service",
+      "technologies": [
+        "Python / FastAPI"
+      ],
+      "files_analyzed": 2
+    },
+    {
+      "name": "product-service",
+      "path": "product-service",
+      "technologies": [
+        "Java / Spring Boot",
+        "Docker"
+      ],
+      "files_analyzed": 4
+    },
+    {
+      "name": "user-service",
+      "path": "user-service",
+      "technologies": [
+        "TypeScript / NestJS"
+      ],
+      "files_analyzed": 2
+    }
+  ],
+  "findings": [
+    {
+      "id": "HALLAZGO-001",
+      "service": "api-gateway",
+      "file": "package.json",
+      "full_rel_path": "api-gateway/package.json",
+      "line": 1,
+      "language": "config",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "{\n  \"name\": \"api-gateway\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"express\": \"4.21.2\",\n    \"helmet\": \"8.0.0\",",
+        "signals": [
+          "Dependencia sin versión fijada, versión obsoleta o carga insegura"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.74,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-002",
+      "service": "api-gateway",
+      "file": "src/gateway.js",
+      "full_rel_path": "api-gateway/src/gateway.js",
+      "line": 7,
+      "language": "javascript",
+      "description": "Configuración de seguridad incorrecta expuesta en la API o servicio",
+      "technical_evidence": {
+        "snippet": "app.use(cors({ origin: \"*\", credentials: true }));",
+        "signals": [
+          "Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos",
+          "Dependencia sin versión fijada, versión obsoleta o carga insegura"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe_id": "CWE-942",
+      "model_confidence": 0.97,
+      "estimated_severity": "Media",
+      "severity_justification": "Expone superficie de ataque innecesaria, cabeceras permisivas o privilegios elevados en despliegue.",
+      "remediation": "Aplicar endurecimiento por defecto: deshabilitar modo depuración en producción, restringir CORS a orígenes autorizados, limitar endpoints administrativos y ejecutar contenedores sin privilegios root.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A02:2025": 0.9613,
+        "API8:2023": 0.9667
+      }
+    },
+    {
+      "id": "HALLAZGO-003",
+      "service": "api-gateway",
+      "file": "src/gateway.js",
+      "full_rel_path": "api-gateway/src/gateway.js",
+      "line": 9,
+      "language": "javascript",
+      "description": "Posible falla de autenticación o verificación insegura de tokens",
+      "technical_evidence": {
+        "snippet": "function verifySession(req, res, next) {\n  const token = req.headers.authorization;\n  req.user = jwt.decode(token);\n  next();\n}",
+        "signals": [
+          "Decodificación o validación insegura de token JWT"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe_id": "CWE-347",
+      "model_confidence": 0.97,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite suplantación de identidad, falsificación de tokens JWT o acceso sin verificación válida de credenciales.",
+      "remediation": "Validar firmas criptográficas de tokens JWT con lista explícita de algoritmos seguros, comparar credenciales con funciones resistentes a ataques de temporización y exigir expiración corta.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A07:2025": 0.9659,
+        "API2:2023": 0.9659
+      }
+    },
+    {
+      "id": "HALLAZGO-004",
+      "service": "api-gateway",
+      "file": "src/gateway.js",
+      "full_rel_path": "api-gateway/src/gateway.js",
+      "line": 15,
+      "language": "javascript",
+      "description": "Posible falsificación de solicitudes del lado del servidor (SSRF)",
+      "technical_evidence": {
+        "snippet": "app.get(\"/api/v1/proxy\", async (req, res) => {\n  const result = await axios.get(req.query.url);\n  res.send(result.data);\n});",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Petición HTTP saliente potencialmente controlada por entrada externa"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API7:2023"
+      ],
+      "cwe_id": "CWE-918",
+      "model_confidence": 0.93,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.",
+      "remediation": "Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A01:2025": 0.8565,
+        "API7:2023": 0.8737
+      }
+    },
+    {
+      "id": "HALLAZGO-005",
+      "service": "api-gateway",
+      "file": "src/gateway.js",
+      "full_rel_path": "api-gateway/src/gateway.js",
+      "line": 20,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "app.get(\"/health\", (req, res) => {\n  res.status(200).json({ status: \"ok\" });\n});\n\nmodule.exports = app;",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.6,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-006",
+      "service": "infraestructura-raiz",
+      "file": "docker-compose.yml",
+      "full_rel_path": "docker-compose.yml",
+      "line": 1,
+      "language": "config",
+      "description": "Configuración de seguridad incorrecta expuesta en la API o servicio",
+      "technical_evidence": {
+        "snippet": "version: \"3.8\"\nservices:\n  api-gateway:\n    build: ./api-gateway\n    ports:\n      - \"8080:8080\"",
+        "signals": [
+          "Presencia de credenciales o clave secreta codificada en texto plano",
+          "Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos",
+          "Ejecución de contenedor como root, modo privilegiado o etiqueta mutable :latest"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe_id": "CWE-250",
+      "model_confidence": 0.57,
+      "estimated_severity": "Media",
+      "severity_justification": "Configuraciones permisivas en CORS, TLS o endpoints de diagnóstico exponen la API a explotación directa.",
+      "remediation": "Desactivar Swagger/Actuator públicos en producción, configurar CORS restringido y aplicar cabeceras de seguridad HTTP obligatorias.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "API8:2023": 0.5324
+      }
+    },
+    {
+      "id": "HALLAZGO-007",
+      "service": "order-service",
+      "file": "app/main.py",
+      "full_rel_path": "order-service/app/main.py",
+      "line": 18,
+      "language": "python",
+      "description": "Posible manejo inadecuado de excepciones o exposición de trazas internas",
+      "technical_evidence": {
+        "snippet": "@app.get(\"/api/v1/orders/{order_id}/invoice\")\ndef read_invoice(order_id: str):\n    try:\n        return invoice_service.load(order_id)\n    except Exception as e:\n        return JSONResponse(",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Acceso a recurso mediante identificador en ruta o parámetro",
+          "Exposición de trazas de error internas o silenciamiento de excepciones"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-209",
+      "model_confidence": 0.89,
+      "estimated_severity": "Media",
+      "severity_justification": "La exposición de trazas de pila o el silenciamiento de excepciones revela arquitectura interna u oculta fallos de seguridad.",
+      "remediation": "Capturar excepciones de forma específica, registrar el detalle únicamente en logs internos y devolver respuestas de error genéricas y controladas al cliente.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A10:2025": 0.8524
+      }
+    },
+    {
+      "id": "HALLAZGO-008",
+      "service": "order-service",
+      "file": "app/main.py",
+      "full_rel_path": "order-service/app/main.py",
+      "line": 29,
+      "language": "python",
+      "description": "Posible falla de autenticación o verificación insegura de tokens",
+      "technical_evidence": {
+        "snippet": "def decode_service_token(token: str):\n    payload = jwt.decode(token, options={\"verify_signature\": False})\n    return payload[\"sub\"]",
+        "signals": [
+          "Decodificación o validación insegura de token JWT"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe_id": "CWE-347",
+      "model_confidence": 0.98,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite suplantación de identidad, falsificación de tokens JWT o acceso sin verificación válida de credenciales.",
+      "remediation": "Validar firmas criptográficas de tokens JWT con lista explícita de algoritmos seguros, comparar credenciales con funciones resistentes a ataques de temporización y exigir expiración corta.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A07:2025": 0.9782,
+        "API2:2023": 0.9782
+      }
+    },
+    {
+      "id": "HALLAZGO-009",
+      "service": "product-service",
+      "file": "Dockerfile",
+      "full_rel_path": "product-service/Dockerfile",
+      "line": 1,
+      "language": "config",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "FROM openjdk:17-jdk-slim\nUSER root\nWORKDIR /app\nCOPY target/product-service.jar app.jar\nENV SPRING_PROFILES_ACTIVE=dev\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]",
+        "signals": [
+          "Ejecución de contenedor como root, modo privilegiado o etiqueta mutable :latest"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.68,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-010",
+      "service": "product-service",
+      "file": "application.yml",
+      "full_rel_path": "product-service/application.yml",
+      "line": 1,
+      "language": "config",
+      "description": "Configuración de seguridad incorrecta expuesta en la API o servicio",
+      "technical_evidence": {
+        "snippet": "server:\n  port: 8082\n  error:\n    include-stacktrace: always\n    include-message: always\nmanagement:",
+        "signals": [
+          "Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos",
+          "Dependencia sin versión fijada, versión obsoleta o carga insegura"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe_id": "CWE-942",
+      "model_confidence": 0.9,
+      "estimated_severity": "Media",
+      "severity_justification": "Expone superficie de ataque innecesaria, cabeceras permisivas o privilegios elevados en despliegue.",
+      "remediation": "Aplicar endurecimiento por defecto: deshabilitar modo depuración en producción, restringir CORS a orígenes autorizados, limitar endpoints administrativos y ejecutar contenedores sin privilegios root.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A02:2025": 0.8108,
+        "API8:2023": 0.9019
+      }
+    },
+    {
+      "id": "HALLAZGO-011",
+      "service": "product-service",
+      "file": "pom.xml",
+      "full_rel_path": "product-service/pom.xml",
+      "line": 1,
+      "language": "config",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "<project>\n  <modelVersion>4.0.0</modelVersion>\n  <groupId>ec.edu.espe</groupId>\n  <artifactId>product-service</artifactId>\n  <version>1.0.0</version>\n  <dependencies>",
+        "signals": [
+          "Dependencia sin versión fijada, versión obsoleta o carga insegura"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 0.78,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 0.7785
+      }
+    },
+    {
+      "id": "HALLAZGO-012",
+      "service": "product-service",
+      "file": "src/main/java/com/espe/product/ProductController.java",
+      "full_rel_path": "product-service/src/main/java/com/espe/product/ProductController.java",
+      "line": 19,
+      "language": "java",
+      "description": "Posible inyección SQL o de comandos del sistema operativo",
+      "technical_evidence": {
+        "snippet": "public List<Object> searchByCategory(String category) throws Exception {\n        Statement stmt = connection.createStatement();\n        ResultSet rs = stmt.executeQuery(\"SELECT * FROM products WHERE category = '\" + category + \"'\");\n        return mapRows(rs);\n    }",
+        "signals": [
+          "Construcción dinámica de consulta SQL con concatenación o interpolación"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-89",
+      "model_confidence": 0.99,
+      "estimated_severity": "Crítica",
+      "severity_justification": "Permite la ejecución arbitraria de consultas SQL o comandos del sistema operativo mediante entrada no saneada.",
+      "remediation": "Emplear consultas parametrizadas o sentencias preparadas en ORM/drivers, evitar concatenación de cadenas en comandos del sistema y validar estrictamente toda entrada externa.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A05:2025": 0.9274
+      }
+    },
+    {
+      "id": "HALLAZGO-013",
+      "service": "product-service",
+      "file": "src/main/java/com/espe/product/ProductController.java",
+      "full_rel_path": "product-service/src/main/java/com/espe/product/ProductController.java",
+      "line": 31,
+      "language": "java",
+      "description": "Posible configuración de seguridad incorrecta en código o despliegue",
+      "technical_evidence": {
+        "snippet": "@GetMapping(\"/all\")\n    public List<Product> getAll(@RequestParam int size) {\n        return productRepository.findAll(PageRequest.of(0, size)).getContent();\n    }\n}",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Ausencia de límite superior en paginación, tamaño de carga o iteración"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "cwe_id": "CWE-770",
+      "model_confidence": 0.96,
+      "estimated_severity": "Media",
+      "severity_justification": "Expone superficie de ataque innecesaria, cabeceras permisivas o privilegios elevados en despliegue.",
+      "remediation": "Aplicar endurecimiento por defecto: deshabilitar modo depuración en producción, restringir CORS a orígenes autorizados, limitar endpoints administrativos y ejecutar contenedores sin privilegios root.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A02:2025": 0.9646,
+        "API4:2023": 0.9542
+      }
+    },
+    {
+      "id": "HALLAZGO-014",
+      "service": "user-service",
+      "file": "src/users/users.controller.ts",
+      "full_rel_path": "user-service/src/users/users.controller.ts",
+      "line": 8,
+      "language": "typescript",
+      "description": "Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint",
+      "technical_evidence": {
+        "snippet": "@Get(\":id\")\n  async findOne(@Param(\"id\") id: string) {\n    return this.userService.findById(id);\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Acceso a recurso mediante identificador en ruta o parámetro"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "model_confidence": 0.97,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.",
+      "remediation": "Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A01:2025": 0.8963,
+        "API1:2023": 0.9708
+      }
+    },
+    {
+      "id": "HALLAZGO-015",
+      "service": "user-service",
+      "file": "src/users/users.controller.ts",
+      "full_rel_path": "user-service/src/users/users.controller.ts",
+      "line": 13,
+      "language": "typescript",
+      "description": "Posible pérdida de control de acceso sobre recursos o propiedades",
+      "technical_evidence": {
+        "snippet": "@Patch(\":id\")\n  async update(@Param(\"id\") id: string, @Body() body: any) {\n    return this.userRepo.save({ id, ...body });\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Acceso a recurso mediante identificador en ruta o parámetro",
+          "Asignación directa de propiedades desde el cuerpo de la solicitud"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-915",
+      "model_confidence": 0.96,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.",
+      "remediation": "Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A01:2025": 0.9642,
+        "API3:2023": 0.9058
+      }
+    },
+    {
+      "id": "HALLAZGO-016",
+      "service": "user-service",
+      "file": "src/users/users.controller.ts",
+      "full_rel_path": "user-service/src/users/users.controller.ts",
+      "line": 24,
+      "language": "typescript",
+      "description": "Posible falla criptográfica o exposición de credenciales embebidas",
+      "technical_evidence": {
+        "snippet": "export function hashUserPassword(pwd: string): string {\n    return crypto.createHash(\"md5\").update(pwd).digest(\"hex\");\n  }\n}",
+        "signals": [
+          "Uso de algoritmo criptográfico débil o modo inseguro (MD5/SHA-1/ECB/TLS desactivado)"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A04:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-327",
+      "model_confidence": 0.91,
+      "estimated_severity": "Alta",
+      "severity_justification": "Compromete la confidencialidad de credenciales, claves o datos sensibles mediante algoritmos débiles o secretos embebidos.",
+      "remediation": "Reemplazar algoritmos obsoletos (MD5, SHA-1, DES, ECB) por AES-GCM y Argon2/bcrypt, habilitar TLS verificado y gestionar secretos exclusivamente mediante variables de entorno o bóvedas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A04:2025": 0.914
+      }
+    }
+  ]
+}

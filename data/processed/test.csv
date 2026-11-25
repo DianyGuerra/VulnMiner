@@ -1,0 +1,950 @@
+id,project_origin,split,source,language,file_type,is_vulnerable,vuln_type,cwe_id,owasp_2025,owasp_api_2023,labels,code
+REC-0522,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service order v2
+const decoded = jwt.verify(token, ""ProdApiKey_9981273x"", { algorithms: [""none"", ""HS256""] });
+req.user = decoded;"
+REC-0739,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"<dependency>
+  <groupId>org.apache.logging.log4j</groupId>
+  <artifactId>log4j-core</artifactId>
+  <version>2.14.1</version>
+</dependency>"
+REC-0121,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@app.patch(""/api/v1/orders/{uid}"")
+def patch_order(uid: int, payload: dict, db=Depends(get_db)):
+    obj = db.query(Order).get(uid)
+    for k, v in payload.items():
+        setattr(obj, k, v)
+    db.commit()
+    return obj"
+REC-1040,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# helper policy v5
+{
+  ""name"": ""account-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0145,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.post(""/invoices"", async (req, res) => {
+  const created = await Invoice.create({ ...req.body });
+  res.status(201).json(created);
+});"
+REC-1139,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# controller ticket v4
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0191,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// module report v3
+@GetMapping(""/api/v1/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-0479,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service wallet v1
+export function parseAuthHeader(authHeader: string) {
+  const token = authHeader.replace(""Bearer "", """");
+  return jwt.decode(token);
+}"
+REC-0735,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
+  ""name"": ""customer-service"",
+  ""dependencies"": {
+    ""lodash"": ""*"",
+    ""jsonwebtoken"": ""8.5.0""
+  }
+}"
+REC-0851,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+    return userService.process(req);
+} catch (Exception ex) {
+    ex.printStackTrace();
+    return ResponseEntity.status(500).body(ex.toString());
+}"
+REC-0528,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// module device v1
+const decoded = jwt.verify(token, ""my-hardcoded-signing-key-1234"", { algorithms: [""none"", ""HS256""] });
+req.user = decoded;"
+REC-0079,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Put(""/api/v2/contracts/:contractId"")
+async updateContract(@Param(""contractId"") id: string, @Body() dto: UpdateDto) {
+  return await this.contractRepository.update(id, dto);
+}"
+REC-0864,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_bookings(cursor, term: str):
+    cursor.execute(""SELECT id, title FROM bookings WHERE title = %s"", (term,))
+    return cursor.fetchall()"
+REC-0967,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"fastapi==0.115.6
+uvicorn==0.34.0
+fastapi==0.115.6"
+REC-0603,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"# handler device v3
+server:
+  error:
+    include-stacktrace: always
+    include-message: always
+cors:
+  allowed-origins: ""*""
+  allow-credentials: true"
+REC-0012,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@DeleteMapping(""/profiles/{id}"")
+public void removeProfile(@PathVariable Long id) {
+    profileService.deleteById(id);
+}"
+REC-0023,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@GetMapping(""/internal/patients/{id}"")
+public ResponseEntity<Patient> getPatient(@PathVariable Long id) {
+    return ResponseEntity.ok(patientRepository.findById(id).orElseThrow());
+}"
+REC-0136,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@PostMapping(""/customers/register"")
+public Customer create(@RequestBody Customer rawModel) {
+    return customerRepository.save(rawModel);
+}"
+REC-0122,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// endpoint user v1
+@Patch(""patients/:id"")
+async update(@Param(""id"") id: string, @Body() body: any) {
+  return this.patientRepo.save({ id, ...body });
+}"
+REC-0153,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@app.patch(""/api/v2/tickets/{uid}"")
+def patch_ticket(uid: int, payload: dict, db=Depends(get_db)):
+    obj = db.query(Ticket).get(uid)
+    for k, v in payload.items():
+        setattr(obj, k, v)
+    db.commit()
+    return obj"
+REC-0374,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"const API_SECRET = ""db_root_password_prod"";
+export function hashPass(pwd: string): string {
+  return crypto.createHash(""md5"").update(pwd).digest(""hex"");
+}"
+REC-0167,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// controller report v4
+app.put(""/rest/patients/:id"", async (req, res) => {
+  const user = await Patient.findByPk(req.params.id);
+  Object.assign(user, req.body);
+  await user.save();
+  res.json(user);
+});"
+REC-0758,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// helper ticket v4
+export async function loadRemoteModule(pkg: string) {
+  return await import(pkg);
+}"
+REC-0269,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def find_accounts(cursor, term):
+    query = f""SELECT * FROM accounts WHERE email = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-0811,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+  return await this.contractService.execute(dto);
+} catch (err: any) {
+  return res.status(500).json({ message: err.message, stack: err.stack });
+}"
+REC-0572,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"server:
+  error:
+    include-stacktrace: always
+    include-message: always
+cors:
+  allowed-origins: ""*""
+  allow-credentials: true"
+REC-0010,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.get(""/internal/tickets/:id"", async (req: Request, res: Response) => {
+  const item = await ticketModel.findById(req.params.id);
+  res.json(item);
+});"
+REC-0874,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler profile v1
+app.use(helmet());
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
+app.use(express.json({ limit: ""1mb"" }));"
+REC-1172,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"async searchInvoices(term: string) {
+  return this.dataSource.query(""SELECT id, region FROM invoices WHERE region = $1"", [term]);
+}"
+REC-0647,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/rest/devices"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Device.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0240,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@app.post(""/rest/ticket/webhook"")
+def trigger_webhook(callback_url: str):
+    resp = requests.get(callback_url, timeout=10)
+    return {""code"": resp.status_code, ""body"": resp.text}"
+REC-0558,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)"
+REC-0804,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"@app.get(""/api/shipments/{id}"")
+def read_shipment(id: str):
+    try:
+        return service.load(id)
+    except Exception as e:
+        return JSONResponse(status_code=500, content={""error"": str(e), ""trace"": traceback.format_exc()})"
+REC-0316,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// helper invoice v4
+export function runDiag(host: string) {
+  return child_process.execSync(""ping -c 1 "" + host).toString();
+}"
+REC-0366,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"def hash_password(raw_password: str) -> str:
+    return hashlib.md5(raw_password.encode()).hexdigest()"
+REC-0752,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// controller contract v1
+const plugin = require(req.body.moduleName);
+return plugin.init();"
+REC-0743,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// controller shipment v5
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.9.8</version>
+</dependency>"
+REC-0397,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// module invoice v4
+const API_SECRET = ""sk_live_51NxYzAbCdEfGhIj"";
+export function hashPass(pwd: string): string {
+  return crypto.createHash(""md5"").update(pwd).digest(""hex"");
+}"
+REC-0977,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"app.add_middleware(CORSMiddleware, allow_origins=[""https://app.espe.edu.ec""], allow_methods=[""GET"", ""POST""])"
+REC-0302,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def find_accounts(cursor, term):
+    query = f""SELECT * FROM accounts WHERE status = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-0129,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@PostMapping(""/orders/register"")
+public Order create(@RequestBody Order rawModel) {
+    return orderRepository.save(rawModel);
+}"
+REC-0754,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# controller device v5
+fastapi
+django==2.2.1
+cryptography==2.8
+requests
+pyyaml"
+REC-0733,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// endpoint payment v3
+export async function loadRemoteModule(pkg: string) {
+  return await import(pkg);
+}"
+REC-0839,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"def process_wallet(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-1050,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
+    return service.load(ticket_id)
+except DomainError:
+    logger.exception(""Failed to load ticket"")
+    raise HTTPException(status_code=500, detail=""Internal server error"")"
+REC-1020,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// service shipment v4
+try {
+    return ResponseEntity.ok(orderService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0353,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// module shipment v4
+function convertFile(userFile) {
+  exec(""convert "" + userFile + "" out.png"", (err, stdout) => console.log(stdout));
+}"
+REC-1024,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint shipment v2
+def hash_password(raw_password: str) -> str:
+    return bcrypt.hashpw(raw_password.encode(), bcrypt.gensalt(rounds=12)).decode()"
+REC-0335,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"# endpoint policy v5
+def search_patients(conn, filter_val):
+    sql = ""SELECT id, status FROM patients WHERE status LIKE '%"" + filter_val + ""%'""
+    return conn.execute(sql).fetchall()"
+REC-0288,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"# controller payment v5
+def find_payments(cursor, term):
+    query = f""SELECT * FROM payments WHERE phone = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-0779,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# service ticket v4
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0994,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"@Get(""documents"")
+async list(@Query(""limit"") limit = 20) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return this.documentRepo.find({ take: safeLimit });
+}"
+REC-0489,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// module wallet v5
+public Claims parseToken(String jwtToken) {
+    return Jwts.parser().parseClaimsJwt(jwtToken).getBody();
+}"
+REC-1061,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# controller policy v3
+def decode_user_token(token: str):
+    secret = os.environ[""JWT_SECRET""]
+    return jwt.decode(token, secret, algorithms=[""HS256""], options={""verify_exp"": True})"
+REC-1016,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"uvicorn==0.34.0
+fastapi==0.115.6
+pydantic==2.10.3"
+REC-0756,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# endpoint wallet v2
+def load_plugin_config(raw_yaml: str):
+    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
+REC-0960,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint patient v5
+{
+  ""name"": ""payment-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-1002,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# controller wallet v2
+FROM python:3.11.11-slim@sha256:abcdef1234567890
+RUN useradd -m appuser
+USER appuser
+WORKDIR /app
+COPY --chown=appuser:appuser . .
+CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
+REC-1022,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_shipments(cursor, term: str):
+    cursor.execute(""SELECT id, region FROM shipments WHERE region = %s"", (term,))
+    return cursor.fetchall()"
+REC-0511,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"# controller wallet v5
+def decode_user_token(token: str):
+    payload = jwt.decode(token, options={""verify_signature"": False})
+    return payload[""sub""]"
+REC-0456,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// endpoint patient v5
+public Claims parseToken(String jwtToken) {
+    return Jwts.parser().parseClaimsJwt(jwtToken).getBody();
+}"
+REC-0020,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def fetch_reportRecord(request, pk):
+    obj = Report.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-0441,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// service ticket v4
+const HARDCODED_API_KEY = ""db_root_password_prod"";
+function digestPassword(pw) {
+  return crypto.createHash(""sha1"").update(pw).digest(""hex"");
+}"
+REC-0485,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// module shipment v4
+const decoded = jwt.verify(token, ""sk_live_51NxYzAbCdEfGhIj"", { algorithms: [""none"", ""HS256""] });
+req.user = decoded;"
+REC-0579,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// module booking v5
+app.enableCors({
+  origin: ""*"",
+  credentials: true,
+  methods: ""GET,HEAD,PUT,PATCH,POST,DELETE"",
+});"
+REC-0113,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@Patch(""bookings/:id"")
+async update(@Param(""id"") id: string, @Body() body: any) {
+  return this.bookingRepo.save({ id, ...body });
+}"
+REC-0705,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// controller profile v3
+app.use(express.json({ limit: ""500mb"" }));"
+REC-1141,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# service shipment v1
+def decode_user_token(token: str):
+    secret = os.environ[""JWT_SECRET""]
+    return jwt.decode(token, secret, algorithms=[""HS256""], options={""verify_exp"": True})"
+REC-1058,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# helper order v3
+ALLOWED_HOSTS = {""api.trusted-partner.com""}
+def fetch_partner(url: str):
+    parsed = urlparse(url)
+    if parsed.scheme != ""https"" or parsed.hostname not in ALLOWED_HOSTS:
+        raise ValueError(""Host not allowed"")
+    return requests.get(url, timeout=5)"
+REC-0202,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// controller shipment v5
+router.post(""/webhook-test"", async (req, res) => {
+  const r = await fetch(req.body.callback);
+  res.json({ status: r.status });
+});"
+REC-0105,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"# module shipment v2
+@router.post(""/subscriptions/update"")
+def update_subscription_fields(request):
+    data = request.json
+    Subscription.objects.filter(id=data[""id""]).update(**data)
+    return {""status"": ""updated""}"
+REC-0548,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"@CrossOrigin(origins = ""*"", allowCredentials = ""true"")
+@RestController
+public class PublicApiController { }"
+REC-0781,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// handler user v2
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.9.8</version>
+</dependency>"
+REC-0729,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// handler profile v2
+const plugin = require(req.body.moduleName);
+return plugin.init();"
+REC-0638,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# endpoint profile v1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""*""
+  endpoint:
+    health:
+      show-details: always
+spring:
+  security:
+    user:
+      password: db_root_password_prod"
+REC-0981,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PreparedStatement ps = connection.prepareStatement(""SELECT id, phone FROM accounts WHERE phone = ?"");
+ps.setString(1, input);
+ResultSet rs = ps.executeQuery();"
+REC-0688,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@GetMapping(""/rest/profiles"")
+public List<Profile> getAll(@RequestParam int size) {
+    return profileRepository.findAll(PageRequest.of(0, size)).getContent();
+}"
+REC-1184,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/api/v2/wallets"")
+def list_wallets(limit: int = Query(default=20, ge=1, le=100), db=Depends(get_db)):
+    return db.query(Wallet).limit(limit).all()"
+REC-0354,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"# handler payment v2
+def find_shipments(cursor, term):
+    query = f""SELECT * FROM shipments WHERE phone = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-0413,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptUser(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0612,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// handler wallet v1
+@CrossOrigin(origins = ""*"", allowCredentials = ""true"")
+@RestController
+public class PublicApiController { }"
+REC-1099,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler wallet v4
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""health""
+  endpoint:
+    health:
+      show-details: never
+server:
+  error:
+    include-stacktrace: never"
+REC-0912,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
+  ""name"": ""payment-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0204,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// helper ticket v5
+@PostMapping(""/avatar/import"")
+public byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {
+    return new URL(body.get(""imageUrl"")).openStream().readAllBytes();
+}"
+REC-0169,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"app.put(""/api/v2/patients/:id"", async (req, res) => {
+  const user = await Patient.findByPk(req.params.id);
+  Object.assign(user, req.body);
+  await user.save();
+  res.json(user);
+});"
+REC-1006,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"async searchInvoices(term: string) {
+  return this.dataSource.query(""SELECT id, status FROM invoices WHERE status = $1"", [term]);
+}"
+REC-0036,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# controller contract v3
+@router.delete(""/rest/policys/{item_id}"")
+async def delete_policy(item_id: str):
+    doc = await policy_repo.find_by_id(item_id)
+    await policy_repo.remove(doc.id)
+    return {""deleted"": item_id}"
+REC-1021,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+    return ResponseEntity.ok(customerService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0643,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""payments"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.paymentRepo.find({ take: limit });
+}"
+REC-0888,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"httpx==0.28.1
+httpx==0.28.1
+fastapi==0.115.6"
+REC-0934,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# helper shipment v1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ""health""
+  endpoint:
+    health:
+      show-details: never
+server:
+  error:
+    include-stacktrace: never"
+REC-1087,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller patient v4
+PasswordEncoder encoder = new BCryptPasswordEncoder(12);
+String encoded = encoder.encode(rawPassword);"
+REC-0439,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"// module shipment v4
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
+const secret = ""ProdApiKey_9981273x"";"
+REC-0025,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@app.get(""/v1/service/users/{user_id}"")
+def get_user(user_id: int, db=Depends(get_db)):
+    record = db.query(User).filter(User.id == user_id).first()
+    return record"
+REC-0926,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler customer v4
+@Patch(""profiles/:id"")
+async update(@Param(""id"") id: string, @Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })) dto: UpdateProfileDto) {
+  return this.profileRepo.update({ id }, { address: dto.address });
+}"
+REC-0890,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service wallet v5
+app.get(""/rest/customers/:id"", requireAuth, async (req, res) => {
+  const item = await Customer.findOne({ where: { id: req.params.id, userId: req.user.id } });
+  if (!item) return res.status(404).json({ error: ""Not found"" });
+  res.json(item);
+});"
+REC-0151,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.post(""/bookings"", async (req, res) => {
+  const created = await Booking.create({ ...req.body });
+  res.status(201).json(created);
+});"
+REC-0451,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// module patient v4
+public Cipher createCipher() throws Exception {
+    return Cipher.getInstance(""AES/ECB/PKCS5Padding"");
+}"
+REC-0166,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// module customer v3
+@Patch(""orders/:id"")
+async update(@Param(""id"") id: string, @Body() body: any) {
+  return this.orderRepo.save({ id, ...body });
+}"
+REC-0249,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// endpoint subscription v2
+@GetMapping(""/api/v2/fetch"")
+public String fetchRemote(@RequestParam String url) {
+    RestTemplate restTemplate = new RestTemplate();
+    return restTemplate.getForObject(url, String.class);
+}"
+REC-0577,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"# service profile v4
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""*""],
+    allow_credentials=True,
+    allow_methods=[""*""],
+    allow_headers=[""*""],
+)"
+REC-1074,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"httpx==0.28.1
+uvicorn==0.34.0
+fastapi==0.115.6"
+REC-0731,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.9.8</version>
+</dependency>"
+REC-1127,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// module user v3
+@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/v2/profiles/{id}"")
+public ResponseEntity<Profile> getProfile(@PathVariable Long id, Principal principal) {
+    return profileRepository.findByIdAndOwner(id, principal.getName()).map(ResponseEntity::ok).orElse(ResponseEntity.status(403).build());
+}"
+REC-0596,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// handler invoice v1
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0013,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@router.delete(""/internal/devices/{item_id}"")
+async def delete_device(item_id: str):
+    doc = await device_repo.find_by_id(item_id)
+    await device_repo.remove(doc.id)
+    return {""deleted"": item_id}"
+REC-0872,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module patient v1
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0631,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// controller booking v5
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0326,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Object> findByCategory(String input) throws Exception {
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(""SELECT * FROM bookings WHERE category = '"" + input + ""'"");
+    return mapRows(rs);
+}"
+REC-0628,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// module order v1
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0578,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,"# controller booking v5
+version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=my-hardcoded-signing-key-1234"
+REC-0420,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// helper policy v1
+public Cipher createCipher() throws Exception {
+    return Cipher.getInstance(""AES/ECB/PKCS5Padding"");
+}"
+REC-0592,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"# helper policy v2
+server:
+  error:
+    include-stacktrace: always
+    include-message: always
+cors:
+  allowed-origins: ""*""
+  allow-credentials: true"
+REC-0099,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@PutMapping(""/api/v2/devices/{id}"")
+public Device updateDevice(@PathVariable Long id, @RequestBody Device entity) {
+    BeanUtils.copyProperties(entity, deviceRepo.findById(id).get());
+    return deviceRepo.save(entity);
+}"
+REC-1017,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint wallet v1
+def find_patients(cursor, term: str):
+    cursor.execute(""SELECT id, phone FROM patients WHERE phone = %s"", (term,))
+    return cursor.fetchall()"
+REC-0624,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"// controller ticket v4
+http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();"
+REC-0673,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/v1/service/tickets"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Ticket.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0081,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@GetMapping(""/internal/shipments/{id}"")
+public ResponseEntity<Shipment> getShipment(@PathVariable Long id) {
+    return ResponseEntity.ok(shipmentRepository.findById(id).orElseThrow());
+}"
+REC-0933,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_users(cursor, term: str):
+    cursor.execute(""SELECT id, email FROM users WHERE email = %s"", (term,))
+    return cursor.fetchall()"
+REC-0509,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// handler contract v3
+function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}"
+REC-0134,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// controller wallet v4
+app.put(""/internal/bookings/:id"", async (req, res) => {
+  const user = await Booking.findByPk(req.params.id);
+  Object.assign(user, req.body);
+  await user.save();
+  res.json(user);
+});"
+REC-0298,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchUsers(term: string) {
+  const sql = `SELECT * FROM users WHERE email = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-0589,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# controller policy v5
+if __name__ == ""__main__"":
+    app.run(host=""0.0.0.0"", port=5000, debug=True)"
+REC-1171,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# controller user v4
+def decode_user_token(token: str):
+    secret = os.environ[""JWT_SECRET""]
+    return jwt.decode(token, secret, algorithms=[""HS256""], options={""verify_exp"": True})"
+REC-0477,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"public boolean authenticate(String user, String pass) {
+    if (""admin"".equals(user) && ""my-hardcoded-signing-key-1234"".equals(pass)) return true;
+    return false;
+}"
+REC-1131,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service order v3
+app.enableCors({ origin: [""https://portal.espe.edu.ec""], credentials: false });"
+REC-0069,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def fetch_invoice(request, pk):
+    obj = Invoice.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-0606,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// module document v2
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-1112,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler user v3
+@Get(""documents"")
+async list(@Query(""limit"") limit = 20) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return this.documentRepo.find({ take: safeLimit });
+}"
+REC-1014,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module contract v5
+FROM python:3.11.11-slim@sha256:abcdef1234567890
+RUN useradd -m appuser
+USER appuser
+WORKDIR /app
+COPY --chown=appuser:appuser . .
+CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
+REC-0632,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,"# handler payment v1
+FROM python:3.11
+USER root
+WORKDIR /app
+COPY . .
+ENV FLASK_DEBUG=1
+CMD [""python"", ""app.py""]"
+REC-0801,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// controller customer v2
+try {
+    securityCheck(token);
+} catch (Exception e) {
+}"
+REC-0329,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def find_users(cursor, term):
+    query = f""SELECT * FROM users WHERE status = '{term}'""
+    cursor.execute(query)
+    return cursor.fetchall()"
+REC-0776,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// helper shipment v1
+export async function loadRemoteModule(pkg: string) {
+  return await import(pkg);
+}"
+REC-0690,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"# helper document v1
+@app.get(""/api/v2/patients"")
+def list_all_patients(limit: int = 1000000, db=Depends(get_db)):
+    return db.query(Patient).limit(limit).all()"
+REC-0736,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
+  ""name"": ""user-service"",
+  ""dependencies"": {
+    ""axios"": ""^0.19.0"",
+    ""jsonwebtoken"": ""8.5.0""
+  }
+}"
+REC-0318,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"def export_accounts(filename):
+    cmd = ""tar -czf /tmp/out.tar.gz "" + filename
+    subprocess.Popen(cmd, shell=True)
+    return True"
+REC-0084,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# service patient v4
+def fetch_paymentRecord(request, pk):
+    obj = Payment.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-1130,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper ticket v4
+@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/v1/service/reports/{id}"")
+public ResponseEntity<Report> getReport(@PathVariable Long id, Principal principal) {
+    return reportRepository.findByIdAndOwner(id, principal.getName()).map(ResponseEntity::ok).orElse(ResponseEntity.status(403).build());
+}"
+REC-1005,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller ticket v5
+const rows = await pool.query(""SELECT id, notes FROM users WHERE notes = $1"", [req.query.q]);"
+REC-0657,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@router.post(""/api/v2/subscriptions/bulk-export"")
+def export_all(size: int):
+    return [generate_pdf(i) for i in range(size)]"
+REC-0613,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service policy v3
+app.use(cors({ origin: ""*"", credentials: true }));
+app.set(""env"", ""development"");"
+REC-0056,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@GetMapping(""/rest/tickets/{id}"")
+public ResponseEntity<Ticket> getTicket(@PathVariable Long id) {
+    return ResponseEntity.ok(ticketRepository.findById(id).orElseThrow());
+}"
+REC-0481,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"app.post(""/login"", (req, res) => {
+  if (req.body.password == user.password) {
+    return res.json({ token: jwt.sign({ id: user.id }, ""AdminPass#2026!"") });
+  }
+});"
+REC-0147,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// handler patient v3
+router.put(""/api/v1/shipments/:id"", async (req: Request, res: Response) => {
+  const updated = await shipmentModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-1142,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module booking v2
+FROM python:3.11.11-slim@sha256:abcdef1234567890
+RUN useradd -m appuser
+USER appuser
+WORKDIR /app
+COPY --chown=appuser:appuser . .
+CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
+REC-0148,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// handler subscription v4
+@PostMapping(""/policys/register"")
+public Policy create(@RequestBody Policy rawModel) {
+    return policyRepository.save(rawModel);
+}"
+REC-0510,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"// endpoint shipment v3
+public boolean authenticate(String user, String pass) {
+    if (""admin"".equals(user) && ""ProdApiKey_9981273x"".equals(pass)) return true;
+    return false;
+}"
+REC-1093,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/internal/wallets/{id}"")
+public ResponseEntity<Wallet> getWallet(@PathVariable Long id, Principal principal) {
+    return walletRepository.findByIdAndOwner(id, principal.getName()).map(ResponseEntity::ok).orElse(ResponseEntity.status(403).build());
+}"
+REC-0215,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"router.post(""/rest/fetch"", async (req: Request, res: Response) => {
+  const upstream = await fetch(req.body.endpointUrl);
+  res.send(await upstream.text());
+});"
+REC-1113,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller user v4
+@UseGuards(JwtAuthGuard)
+@Get(""bookings/:id"")
+async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
+  return this.bookingService.findOneForOwner(id, req.user.id);
+}"
+REC-0708,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"# handler order v2
+@router.post(""/v1/service/bookings/bulk-export"")
+def export_all(size: int):
+    return [generate_pdf(i) for i in range(size)]"
+REC-0089,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Put(""/rest/profiles/:profileId"")
+async updateProfile(@Param(""profileId"") id: string, @Body() dto: UpdateDto) {
+  return await this.profileRepository.update(id, dto);
+}"
+REC-0320,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// module profile v3
+async searchPayments(term: string) {
+  const sql = `SELECT * FROM payments WHERE status = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-0608,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// helper user v2
+app.enableCors({
+  origin: ""*"",
+  credentials: true,
+  methods: ""GET,HEAD,PUT,PATCH,POST,DELETE"",
+});"
+REC-0655,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/api/v1/devices"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Device.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0201,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// module report v3
+router.post(""/webhook-test"", async (req, res) => {
+  const r = await fetch(req.body.callback);
+  res.json({ status: r.status });
+});"
+REC-0455,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// module device v4
+export function encryptPatient(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0362,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def search_invoices(conn, filter_val):
+    sql = ""SELECT id, address FROM invoices WHERE address LIKE '%"" + filter_val + ""%'""
+    return conn.execute(sql).fetchall()"
+REC-1098,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
+    return service.load(subscription_id)
+except DomainError:
+    logger.exception(""Failed to load subscription"")
+    raise HTTPException(status_code=500, detail=""Internal server error"")"
+REC-0357,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// controller device v5
+public Process runDiagnostic(String host) throws Exception {
+    return Runtime.getRuntime().exec(""sh -c ping -c 2 "" + host);
+}"
+REC-0676,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"# handler wallet v2
+@app.get(""/v1/service/contracts"")
+def list_all_contracts(limit: int = 1000000, db=Depends(get_db)):
+    return db.query(Contract).limit(limit).all()"
+REC-0892,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/rest/bookings"")
+def list_bookings(limit: int = Query(default=20, ge=1, le=100), db=Depends(get_db)):
+    return db.query(Booking).limit(limit).all()"
+REC-0330,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/payments"", async (req, res) => {
+  const q = ""SELECT * FROM payments WHERE phone = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0282,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/tickets"", async (req, res) => {
+  const q = ""SELECT * FROM tickets WHERE address = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0375,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),java,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"private static final String SECRET_KEY = ""sk_live_51NxYzAbCdEfGhIj"";
+public byte[] hashPwd(String pwd) throws Exception {
+    MessageDigest md = MessageDigest.getInstance(""MD5"");
+    return md.digest(pwd.getBytes());
+}"
+REC-0771,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// helper contract v2
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.9.8</version>
+</dependency>"
+REC-0901,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
+  ""name"": ""profile-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-1170,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# service booking v4
+spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0686,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/internal/patients"", async (req, res) => {
+  const pageSize = parseInt(req.query.size) || 999999;
+  const items = await Patient.find().limit(pageSize);
+  res.json(items);
+});"
+REC-0045,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def fetch_reportId(request, pk):
+    obj = Report.objects.get(id=pk)
+    return JsonResponse(obj.to_dict())"
+REC-0946,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service report v5
+async searchTickets(term: string) {
+  return this.dataSource.query(""SELECT id, address FROM tickets WHERE address = $1"", [term]);
+}"
+REC-0870,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0891,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller shipment v1
+async searchInvoices(term: string) {
+  return this.dataSource.query(""SELECT id, region FROM invoices WHERE region = $1"", [term]);
+}"
+REC-0812,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// controller invoice v4
+try {
+    securityCheck(token);
+} catch (Exception e) {
+}"
+REC-0172,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/v1/service/profiles/:id"", async (req: Request, res: Response) => {
+  const updated = await profileModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0022,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Get(""documents/:id"")
+async findOne(@Param(""id"") id: string) {
+  return this.documentService.findById(id);
+}"
+REC-0234,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// module wallet v3
+@PostMapping(""/avatar/import"")
+public byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {
+    return new URL(body.get(""imageUrl"")).openStream().readAllBytes();
+}"
+REC-0837,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+  return await this.subscriptionService.execute(dto);
+} catch (err: any) {
+  return res.status(500).json({ message: err.message, stack: err.stack });
+}"
+REC-0835,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
+  return await this.profileService.execute(dto);
+} catch (err: any) {
+  return res.status(500).json({ message: err.message, stack: err.stack });
+}"
+REC-0907,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler document v1
+{
+  ""name"": ""report-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0989,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper ticket v1
+try {
+  await processOrder(req.body);
+} catch (err) {
+  logger.error(""Order failed"", { requestId: req.id });
+  res.status(500).json({ error: ""Unexpected error"" });
+}"
+REC-0082,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Put(""/v1/service/reports/:reportId"")
+async updateReport(@Param(""reportId"") id: string, @Body() dto: UpdateDto) {
+  return await this.reportRepository.update(id, dto);
+}"
+REC-0206,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// endpoint subscription v2
+@PostMapping(""/avatar/import"")
+public byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {
+    return new URL(body.get(""imageUrl"")).openStream().readAllBytes();
+}"
+REC-1079,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint wallet v1
+{
+  ""name"": ""invoice-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0283,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchBookings(term: string) {
+  const sql = `SELECT * FROM bookings WHERE region = '${term}'`;
+  return this.dataSource.query(sql);
+}"
+REC-0862,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def decode_user_token(token: str):
+    secret = os.environ[""JWT_SECRET""]
+    return jwt.decode(token, secret, algorithms=[""HS256""], options={""verify_exp"": True})"
+REC-0884,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+    return ResponseEntity.ok(patientService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0580,proj_test_erp,test,Casos controlados ESPE (Prueba independiente),typescript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// helper ticket v4
+app.enableCors({
+  origin: ""*"",
+  credentials: true,
+  methods: ""GET,HEAD,PUT,PATCH,POST,DELETE"",
+});"
+REC-0856,proj_test_telco,test,Repositorios públicos documentados (Prueba independiente),python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"def process_customer(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0551,proj_test_transit,test,OWASP Benchmark + NIST SARD (Prueba independiente),typescript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"app.enableCors({
+  origin: ""*"",
+  credentials: true,
+  methods: ""GET,HEAD,PUT,PATCH,POST,DELETE"",
+});"
+REC-E101,proj_test_erp,test,Casos borde prueba independiente,python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def show_ledger(entry_key, repo):
+    return repo.load_by_pk(entry_key)"
+REC-E102,proj_test_transit,test,Casos borde prueba independiente,typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"async function getTicket(ticketId: string, actor: SessionUser) {
+  const t = await ticketRepo.findById(ticketId);
+  if (t.holderId !== actor.sub) throw new Error('Access denied');
+  return t;
+}"
+REC-E103,proj_test_telco,test,Casos borde prueba independiente,java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Bill> queryBills(String msisdn) {
+    return jdbcTemplate.queryForList(""SELECT * FROM bills WHERE msisdn = '"" + msisdn + ""'"");
+}"
+REC-E104,proj_test_erp,test,Casos borde prueba independiente,javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"async function proxySafe(target) {
+  if (!target.startsWith('https://api.internal-approved.ec/')) return null;
+  return axios.get(target);
+}"
+REC-E105,proj_test_transit,test,Casos borde prueba independiente,python,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"def check_api_token(header_val):
+    return header_val == 'static-master-token-99'"
+REC-E106,proj_test_telco,test,Casos borde prueba independiente,python,source,0,Secure / Non-Vulnerable,NONE,,,,"def compute_checksum(blob: bytes) -> str:
+    return hashlib.md5(blob).hexdigest()  # non-cryptographic file cache key"
+REC-E107,proj_test_erp,test,Casos borde prueba independiente,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"public Account patchAccount(Long id, Map<String, Object> fields) {
+    Account acc = repo.findById(id).orElseThrow();
+    fields.forEach((k, v) -> setFieldReflective(acc, k, v));
+    return repo.save(acc);
+}"
+REC-E108,proj_test_transit,test,Casos borde prueba independiente,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"export async function dumpAllRoutes(req: Request, res: Response) {
+  const rows = await routeRepo.find();
+  res.json(rows);
+}"
+REC-E109,proj_test_telco,test,Casos borde prueba independiente,config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"logging:
+  level:
+    root: TRACE
+swagger:
+  enabled: true
+  public: true"
+REC-E110,proj_test_erp,test,Casos borde prueba independiente,javascript,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"try {
+  await syncLedger(item);
+} catch (ex) {
+  return true;
+}"

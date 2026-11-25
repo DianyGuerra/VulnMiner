@@ -1,0 +1,304 @@
+================================================
+VULNMINER - SECURITY SCAN
+================================================
+
+Proyecto: demo-microservicios
+Modelo ML: Random Forest (35 árboles, depth=8)
+Microservicios identificados: 4
+Archivos analizados: 11
+Hallazgos potenciales: 16
+
+------------------------------------------------
+HALLAZGO 001 (HALLAZGO-001)
+------------------------------------------------
+Servicio: api-gateway
+Archivo: package.json
+Linea: 1
+
+OWASP Top 10: Pendiente de revisión
+OWASP API: No aplica
+CWE: No determinado
+
+Problema potencial:
+  Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva
+
+Confianza del modelo: 0.74
+Severidad estimada: Media
+Estado: Pendiente de revisión
+
+------------------------------------------------
+HALLAZGO 002 (HALLAZGO-002)
+------------------------------------------------
+Servicio: api-gateway
+Archivo: src/gateway.js
+Linea: 7
+
+OWASP Top 10: A02:2025
+OWASP API: API8:2023
+CWE: CWE-942
+
+Problema potencial:
+  Configuración de seguridad incorrecta expuesta en la API o servicio
+
+Confianza del modelo: 0.97
+Severidad estimada: Media
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 003 (HALLAZGO-003)
+------------------------------------------------
+Servicio: api-gateway
+Archivo: src/gateway.js
+Linea: 9
+
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: CWE-347
+
+Problema potencial:
+  Posible falla de autenticación o verificación insegura de tokens
+
+Confianza del modelo: 0.97
+Severidad estimada: Alta
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 004 (HALLAZGO-004)
+------------------------------------------------
+Servicio: api-gateway
+Archivo: src/gateway.js
+Linea: 15
+
+OWASP Top 10: A01:2025
+OWASP API: API7:2023
+CWE: CWE-918
+
+Problema potencial:
+  Posible falsificación de solicitudes del lado del servidor (SSRF)
+
+Confianza del modelo: 0.93
+Severidad estimada: Alta
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 005 (HALLAZGO-005)
+------------------------------------------------
+Servicio: api-gateway
+Archivo: src/gateway.js
+Linea: 20
+
+OWASP Top 10: Pendiente de revisión
+OWASP API: No aplica
+CWE: No determinado
+
+Problema potencial:
+  Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva
+
+Confianza del modelo: 0.60
+Severidad estimada: Media
+Estado: Pendiente de revisión
+
+------------------------------------------------
+HALLAZGO 006 (HALLAZGO-006)
+------------------------------------------------
+Servicio: infraestructura-raiz
+Archivo: docker-compose.yml
+Linea: 1
+
+OWASP Top 10: Pendiente de revisión
+OWASP API: API8:2023
+CWE: CWE-250
+
+Problema potencial:
+  Configuración de seguridad incorrecta expuesta en la API o servicio
+
+Confianza del modelo: 0.57
+Severidad estimada: Media
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 007 (HALLAZGO-007)
+------------------------------------------------
+Servicio: order-service
+Archivo: app/main.py
+Linea: 18
+
+OWASP Top 10: A10:2025
+OWASP API: No aplica
+CWE: CWE-209
+
+Problema potencial:
+  Posible manejo inadecuado de excepciones o exposición de trazas internas
+
+Confianza del modelo: 0.89
+Severidad estimada: Media
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 008 (HALLAZGO-008)
+------------------------------------------------
+Servicio: order-service
+Archivo: app/main.py
+Linea: 29
+
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: CWE-347
+
+Problema potencial:
+  Posible falla de autenticación o verificación insegura de tokens
+
+Confianza del modelo: 0.98
+Severidad estimada: Alta
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 009 (HALLAZGO-009)
+------------------------------------------------
+Servicio: product-service
+Archivo: Dockerfile
+Linea: 1
+
+OWASP Top 10: Pendiente de revisión
+OWASP API: No aplica
+CWE: No determinado
+
+Problema potencial:
+  Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva
+
+Confianza del modelo: 0.68
+Severidad estimada: Media
+Estado: Pendiente de revisión
+
+------------------------------------------------
+HALLAZGO 010 (HALLAZGO-010)
+------------------------------------------------
+Servicio: product-service
+Archivo: application.yml
+Linea: 1
+
+OWASP Top 10: A02:2025
+OWASP API: API8:2023
+CWE: CWE-942
+
+Problema potencial:
+  Configuración de seguridad incorrecta expuesta en la API o servicio
+
+Confianza del modelo: 0.90
+Severidad estimada: Media
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 011 (HALLAZGO-011)
+------------------------------------------------
+Servicio: product-service
+Archivo: pom.xml
+Linea: 1
+
+OWASP Top 10: A03:2025
+OWASP API: No aplica
+CWE: CWE-1104
+
+Problema potencial:
+  Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas
+
+Confianza del modelo: 0.78
+Severidad estimada: Alta
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 012 (HALLAZGO-012)
+------------------------------------------------
+Servicio: product-service
+Archivo: src/main/java/com/espe/product/ProductController.java
+Linea: 19
+
+OWASP Top 10: A05:2025
+OWASP API: No aplica
+CWE: CWE-89
+
+Problema potencial:
+  Posible inyección SQL o de comandos del sistema operativo
+
+Confianza del modelo: 0.99
+Severidad estimada: Crítica
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+HALLAZGO 013 (HALLAZGO-013)
+------------------------------------------------
+Servicio: product-service
+Archivo: src/main/java/com/espe/product/ProductController.java
+Linea: 31
+
+OWASP Top 10: A02:2025
+OWASP API: API4:2023
+CWE: CWE-770
+
+Problema potencial:
+  Posible configuración de seguridad incorrecta en código o despliegue
+
+Confianza del modelo: 0.96
+Severidad estimada: Media
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 014 (HALLAZGO-014)
+------------------------------------------------
+Servicio: user-service
+Archivo: src/users/users.controller.ts
+Linea: 8
+
+OWASP Top 10: A01:2025
+OWASP API: API1:2023
+CWE: CWE-639
+
+Problema potencial:
+  Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint
+
+Confianza del modelo: 0.97
+Severidad estimada: Alta
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 015 (HALLAZGO-015)
+------------------------------------------------
+Servicio: user-service
+Archivo: src/users/users.controller.ts
+Linea: 13
+
+OWASP Top 10: A01:2025
+OWASP API: API3:2023
+CWE: CWE-915
+
+Problema potencial:
+  Posible pérdida de control de acceso sobre recursos o propiedades
+
+Confianza del modelo: 0.96
+Severidad estimada: Alta
+Estado: Requiere verificación manual
+
+------------------------------------------------
+HALLAZGO 016 (HALLAZGO-016)
+------------------------------------------------
+Servicio: user-service
+Archivo: src/users/users.controller.ts
+Linea: 24
+
+OWASP Top 10: A04:2025
+OWASP API: No aplica
+CWE: CWE-327
+
+Problema potencial:
+  Posible falla criptográfica o exposición de credenciales embebidas
+
+Confianza del modelo: 0.91
+Severidad estimada: Alta
+Estado: Hallazgo potencial (requiere confirmación)
+
+------------------------------------------------
+REPORTES GENERADOS
+------------------------------------------------
+../reportes/analisis.json
+../reportes/analisis.html
+================================================
