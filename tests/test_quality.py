@@ -82,6 +82,7 @@ class CLIRegressionTests(unittest.TestCase):
             result = CliRunner().invoke(main, ['scan', str(ROOT / 'demo-microservicios'), '--output', directory])
             self.assertEqual(result.exit_code, 0, result.output + repr(result.exception))
             report = json.loads((Path(directory) / 'analisis.json').read_text(encoding='utf-8'))
+            self.assertEqual(report['root_path'], '.')
             self.assertGreater(report['summary']['files_analyzed'], 0)
             self.assertGreater(report['summary']['potential_findings'], 0)
             for finding in report['findings']:

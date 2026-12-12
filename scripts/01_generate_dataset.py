@@ -563,7 +563,7 @@ def main() -> None:
     n_vuln = sum(r["is_vulnerable"] for r in records)
     n_safe = n_total - n_vuln
     splits = {s: sum(1 for r in records if r["split"] == s) for s in ("train", "val", "test")}
-    print(f"Dataset generado exitosamente: {dataset_path}")
+    print(f"Dataset generado exitosamente: {dataset_path.relative_to(ROOT).as_posix()}")
     print(f"Total registros únicos: {n_total} | Vulnerables: {n_vuln} | No vulnerables: {n_safe}")
     print(f"Particiones por familia -> train: {splits['train']} ({splits['train']/n_total:.1%}), "
           f"val: {splits['val']} ({splits['val']/n_total:.1%}), test: {splits['test']} ({splits['test']/n_total:.1%})")

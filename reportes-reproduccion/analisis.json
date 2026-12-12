@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-01T07:42:31",
   "project_name": "demo-microservicios",
-  "root_path": "C:\\Users\\Diany\\Documents\\ESPE\\7mo semestre\\Software Seguro\\P2\\Laboratorio 1\\vulnminer_proyecto_completo\\vulnminer-espe\\demo-microservicios",
+  "root_path": ".",
   "model_info": {
     "model_name": "Logistic Regression (L2, C=2.0)",
     "version": "1.1.0",

@@ -218,7 +218,7 @@ def main() -> None:
     plt.close(fig)
 
     print(f"\nModelo seleccionado: {best_entry['name']} (Val Macro-F1 = {best_entry['val_macro_f1']:.4f})")
-    print(f"Modelo y pipeline serializados en: {model_path}")
+    print(f"Modelo y pipeline serializados en: {model_path.relative_to(ROOT).as_posix()}")
 
 
 if __name__ == "__main__":

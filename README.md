@@ -1,112 +1,128 @@
 # VulnMiner ESPE
 
-Herramienta CLI de clasificación supervisada de posibles vulnerabilidades en código de microservicios. Aplica SEMMA, compara Regresión Logística, SVM y Random Forest e integra el modelo seleccionado con reportes JSON y HTML. Soporta Python, Java, JavaScript, TypeScript y configuraciones. No utiliza LLM ni analizadores externos como motor de decisión.
+VulnMiner is a command-line academic prototype that uses supervised learning to flag possible vulnerabilities in microservice source code and configuration. This repository is Diana Carolina Guerra Coronel's professional portfolio copy of a group project developed at Universidad de las Fuerzas Armadas ESPE.
 
-Universidad de las Fuerzas Armadas ESPE · Desarrollo de Software Seguro. Docente: Prof. Geovanny Cudco. Estudiante: Luis Alejandro Montufar Calvache.
+## Project Overview
 
-## Alcance y resultados
+The CLI scans local files and produces JSON and HTML reports with source locations, evidence, estimated confidence, OWASP categories, indicative CWE mappings, and remediation guidance. It examines API routes and OpenAPI definitions statically.
 
-El análisis de API es estático: examina código de rutas y archivos OpenAPI; no realiza peticiones HTTP ni confirma explotación. Los hallazgos requieren verificación. El modelo cubre 13 categorías de OWASP Top 10:2025 y API Security Top 10:2023; las siete restantes aparecen explícitamente como no evaluadas.
+## Objectives
 
-<!-- RESULTS_START -->
-Dataset: **1069 registros**, incluidos **340 seguros**. Particiones train/val/test: **637/230/202**. Cero duplicados normalizados y cero familias compartidas.
+- Evaluate whether a supervised model can identify security-relevant patterns in code and configuration.
+- Compare three model families on a documented synthetic dataset and measure transfer to external examples.
+- Make the data, model selection, assessment, and reporting steps reproducible.
 
-Modelo seleccionado: **Logistic Regression (L2, C=2.0)**. F1 binario del test sintético: **0.96**; F1 macro multietiqueta: **0.7645**.
+## Key Features
 
-Evaluación externa: F1 binario **0.7778**; F1 macro en categorías con soporte **0.0**. El resultado externo evidencia fallos de clasificación OWASP que requieren ampliar el entrenamiento con datos independientes.
-<!-- RESULTS_END -->
+- Static analysis of Python, Java, JavaScript, TypeScript, structured configuration, and Docker-related files.
+- Separate binary risk detection and multilabel classification across OWASP web and API categories.
+- Findings linked to services, files, and source block ranges for human review.
+- A bundled trained model, five executed notebooks, frozen evaluation data, and automated tests.
 
-La evaluación externa tiene solo 12 fragmentos de dos aplicaciones educativas. Sus etiquetas negativas se limitan al contexto inspeccionado. Los resultados externos muestran límites de clasificación; no justifican afirmar generalización a producción. No se usan para modificar pesos, umbrales ni seleccionar el modelo.
+## Architecture and Workflow
 
-## Instalación
+```mermaid
+flowchart LR
+    A[Local source and configuration] --> B[File discovery and source blocks]
+    B --> C[Text and static features]
+    C --> D[Supervised model]
+    D --> E[Findings and source evidence]
+    E --> F[JSON and HTML reports]
+```
 
-Python 3.10 o superior. Para usar y reproducir todos los entregables:
+Features combine TF-IDF text signals, static indicators, and language encoding. The CLI preserves the original source ranges and uses the trained pipeline for predictions. The confidence score is a classifier score and has no calibration as an exploitation probability.
+
+## SEMMA Methodology
+
+| Phase | Work performed |
+| --- | --- |
+| Sample | Generate and label synthetic records, then partition by source family. |
+| Explore | Measure class balance, language coverage, and feature distributions. |
+| Modify | Fit the text vocabulary and feature transformations on the training partition. |
+| Model | Train five configurations and select the model and thresholds using validation data. |
+| Assess | Score held-out synthetic families and evaluate a separate external sample. |
+
+The [executed notebooks](notebooks/) record the five phases. See the [SAS SEMMA reference](https://support.sas.com/documentation/cdl/en/emcs/66392/HTML/default/n0pejm83csbja4n1xueveo2uoujy.htm).
+
+## Dataset and Data Quality
+
+The [synthetic dataset](data/raw/dataset_vulnerabilidades.csv) contains **1,069 labeled records**, with **729 vulnerable** and **340 non-vulnerable** examples. Records carry generator and label provenance. The split keeps entire template families together, and the quality checks verify unique IDs, zero normalized duplicates, and zero shared families across partitions. See the [data dictionary](data/diccionario_datos.md) and [dataset manifest](data/processed/dataset_manifest.json).
+
+A deserialization case, `REC-0592`, contributes to binary evaluation. Its reference category, A08:2025, falls outside the trained multilabel classes. The frozen [external evaluation set](evaluation/external/cases.json) covers 12 annotated fragments from VAmPI and NodeGoat and is held out from training and model selection.
+
+## Machine Learning Models
+
+The project compares L2 logistic regression, a linear support vector machine, and random forest across five configurations. The selected model is **L2 logistic regression with C = 2.0**. The [model metadata](models/model_metadata.json) records the comparison, selection, and dataset provenance.
+
+## OWASP and CWE Classification
+
+The model evaluates 13 categories across [OWASP Top 10:2025](https://top10.owasp.org/2025/) and [OWASP API Security Top 10:2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/). It reports A06, A08, and A09 of 2025 and API5, API6, API9, and API10 of 2023 as unevaluated. The [coverage catalog](data/owasp_catalog.json) lists the full scope. Indicative [CWE](https://cwe.mitre.org/) identifiers describe related weakness types. See the [CWE mapping](data/cwe_owasp_mapping.csv).
+
+## Installation
+
+From the repository root, create a virtual environment and install the package in editable mode so it can find the bundled model. The package declares Python 3.10 or later. The pinned reference environment targets CPython 3.14 on Windows x64.
 
 ```powershell
 python -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade "pip>=26.2"
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .venv\Scripts\python.exe -m pip install -e . --no-build-isolation
 ```
 
-En Linux/macOS, utilizar `.venv/bin/python` y `.venv/bin/vulnminer`. Las dependencias exactas de la ejecución entregada se registran en `requirements-lock.txt`; pueden requerir una versión de Python/plataforma compatible. `requirements-dev.txt` declara las dependencias para otras versiones soportadas.
+On Linux or macOS, use `.venv/bin/python` and `.venv/bin/vulnminer`. To reproduce the pinned reference environment on a compatible platform, install [requirements-lock.txt](requirements-lock.txt) in place of `requirements-dev.txt` before installing the editable package.
 
-## Escaneo desde la raíz
+On Windows, use a short checkout or virtual environment path if Python package installation hits the system path-length limit.
 
-Desde la raíz de este repositorio:
-
-```powershell
-.venv\Scripts\vulnminer.exe scan demo-microservicios --standards owasp2025,api2023 --format json,html --output reportes
-```
-
-También funciona desde la raíz del proyecto objetivo, después de activar el entorno:
+## Usage
 
 ```powershell
-.venv\Scripts\Activate.ps1
-cd demo-microservicios
-vulnminer scan . --format json,html --output ../reportes
+.venv\Scripts\vulnminer.exe scan demo-microservicios --standards owasp2025,api2023 --format json,html --output local-reports
 ```
 
-Opciones: `--standards owasp2025,api2023`, `--format json,html`, `--min-confidence 0.45`, `--model ruta/al/modelo.pkl.gz`. La confianza admite valores finitos entre 0 y 1. Las opciones desconocidas generan error. Para otros proyectos usar `vulnminer scan RUTA`. El paquete se instala en modo editable para conservar el acceso al modelo del repositorio.
+This reads the demo as data and writes `local-reports/analisis.json` and `local-reports/analisis.html`. Paths in JSON findings are relative to the scanned directory, represented by `root_path: "."`. To scan a different directory, supply its path as the first argument to `scan`. Run `vulnminer scan --help` for supported options. Example outputs are in [reportes](reportes/).
 
-Los reportes incluyen archivo, servicio, línea inicial/final del bloque, evidencia completa, categorías, CWE orientativo y recomendación de remediación. La ubicación corresponde al bloque analizado. La confianza es una puntuación del clasificador, no una probabilidad calibrada de explotación.
-
-## Reproducción completa
-
-```powershell
-.venv\Scripts\python.exe scripts/run_pipeline.py
-```
-
-El comando ejecuta los cinco notebooks con un kernel real. Cada notebook llama el script de su fase, produce salidas y guarda gráficos. Después genera los reportes demo, ejecuta las pruebas QA y actualiza el PDF. El pipeline se detiene ante cualquier fallo. Jupyter necesita permisos para conexiones locales y su configuración de usuario.
-
-Para ejecutar las fases sin Jupyter:
-
-```powershell
-.venv\Scripts\python.exe scripts/01_generate_dataset.py
-.venv\Scripts\python.exe scripts/02_explore_eda.py
-.venv\Scripts\python.exe scripts/03_modify_pipeline.py
-.venv\Scripts\python.exe scripts/04_train_models.py
-.venv\Scripts\python.exe scripts/05_assess_models.py
-.venv\Scripts\python.exe scripts/06_assess_external.py
-```
-
-`build_notebooks.py` sin `--execute` crea notebooks sin salidas. No debe emplearse para sustituir notebooks ejecutados en la entrega. Los notebooks también se pueden ejecutar manualmente en orden, usando el entorno instalado.
-
-## Datos y evaluación
-
-- `data/raw/dataset_vulnerabilidades.csv`: corpus sintético etiquetado; no se presenta como extraído de NIST SARD ni OWASP Benchmark.
-- El dataset incluye `REC-0592` como vulnerable con referencia A08:2025/CWE-502. Su categoría está fuera de las clases entrenadas; el manifiesto y Assess distinguen esta limitación de la detección binaria.
-- `data/processed/{train,val,test}.csv`: familias completas y disjuntas de plantilla/lenguaje/variante. Objetivo aproximado 60/20/20 de registros; familias indivisibles.
-- `data/processed/dataset_manifest.json`: semilla, política, hashes y controles de calidad.
-- `data/diccionario_datos.md`: campos, supuestos de etiquetado y trazabilidad al generador.
-- `models/`: ganador serializado y comparación de cinco configuraciones; selección solo con validación.
-- `evaluation/external/`: snapshots parciales originales de VAmPI y NodeGoat, commits, licencias, hashes y 12 referencias etiquetadas. Excluidos del corpus sintético y del ajuste.
-- `data/processed/assessment_results.json`: métricas y errores en test sintético.
-- `data/processed/external_assessment.json`: métricas externas por fragmento, proyecto y ubicación CLI. Las alertas fuera de rangos anotados quedan sin adjudicar.
-
-Los snapshots ya están incluidos y se verifican por hash. No se necesita red durante el pipeline. Para volver a obtener exactamente las fuentes fijadas: `python scripts/fetch_external_projects.py`. `build_external_manifest.py` reconstruye los rangos y referencias del protocolo; no aprende etiquetas del modelo. Las etiquetas de la evaluación corresponden a VAmPI con `vuln=True` y a NodeGoat vulnerable upstream.
-
-## Pruebas y entregables
+## Testing and Reproducibility
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las pruebas verifican pérdida del prefijo, bloques cortos y ubicaciones, funciones arrow, configuraciones, umbral, opciones inválidas, reportes reales, reproducción del dataset y separación de familias. Resultados de la ejecución completa: `reportes/pruebas_qa.txt`.
+The repository includes [evidence of 13 passing tests](reportes/pruebas_qa.txt). The tests cover source positions, CLI options and reports, dataset reproduction, split separation, dataset and model provenance, frozen external sources, and recorded notebook execution.
 
-Entregables: dataset etiquetado, cinco notebooks ejecutados, modelo serializado, CLI, reportes JSON/HTML demo y externos, métricas, informe PDF en `docs/Informe_Tecnico_VulnMiner_ESPE.pdf` y evidencia de consola. `scripts/build_technical_report.py` genera el informe desde los resultados vigentes.
+The bundled model is sufficient for scanning and testing. To rebuild the academic deliverables, run `.venv\Scripts\python.exe scripts/run_pipeline.py` from a separate checkout where generated files can be replaced. This command executes the notebooks with a local Jupyter kernel, retrains the model, regenerates reports, runs the test suite, and builds the technical PDF. The checked-in external snapshots are verified by hash and allow the pipeline to run offline after dependency installation.
 
-## Demostración funcional
+## Results
 
-1. Instalar dependencias y paquete editable.
-2. Ejecutar el comando de escaneo de la sección anterior.
-3. Abrir `reportes/analisis.html` y comprobar evidencia, ubicación y remediación; contrastar `analisis.json`.
-4. Revisar el notebook Assess y las métricas externas, incluidos falsos positivos y negativos.
-5. Mostrar el modelo y los metadatos para explicar qué decisión proviene del aprendizaje supervisado.
+<!-- RESULTS_START -->
+The synthetic dataset contains **1,069 records**, including **340 non-vulnerable examples**. The training, validation, and test partitions contain **637**, **230**, and **202** records, respectively.
 
-`demo-microservicios/` es un conjunto de fuentes para demostrar el escaneo estático. No constituye una aplicación desplegable; no hace falta ejecutar Docker ni las aplicaciones vulnerables para esta demostración.
+The selected model is **Logistic Regression (L2, C=2.0)**. On the held-out synthetic test set, binary F1 is **0.96** and multilabel macro F1 is **0.7645**.
 
-## Limitaciones
+External binary F1 is **0.7778**. Macro F1 across externally supported OWASP categories is **0.0**.
+<!-- RESULTS_END -->
 
-El corpus sintético comparte conceptos entre familias y contiene supuestos didácticos. No hay análisis interprocedural, pruebas dinámicas, base de CVE actualizada ni inventario de despliegue. El análisis léxico puede confundir controles seguros, comentarios o ramas alternativas. Las categorías no evaluadas son A06, A08, A09 de 2025 y API5, API6, API9, API10 de 2023. La evaluación no certifica seguridad de sistemas completos.
+See the [synthetic assessment](data/processed/assessment_results.json) and [external assessment](data/processed/external_assessment.json) for denominators, confusion counts, and per-category results.
 
-Referencias: [OWASP Top 10:2025](https://top10.owasp.org/2025/), [OWASP API Security 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [VAmPI](https://github.com/erev0s/VAmPI), [NodeGoat](https://github.com/OWASP/NodeGoat). Las licencias de terceros se conservan junto con los snapshots.
+## Limitations
+
+This is an academic prototype with a synthetic training corpus. Static lexical features may miss context across functions and files. The CLI sends no HTTP requests, performs no dynamic validation, and cannot confirm exploitation. Its findings require human review. The external evaluation covers only 12 selected fragments across two educational applications, and its negative labels apply to the annotated context. These results do not validate the tool for use as the sole production security control.
+
+## Security Considerations
+
+- Treat the demo sources, synthetic snippets, and frozen external fragments as input data. Some are intentionally vulnerable, and the scanner does not require Docker or running any of the sample services.
+- Use the bundled model or another artifact from a trusted source. Python pickle can execute code during deserialization. [Python pickle documentation](https://docs.python.org/3/library/pickle.html)
+- Review generated reports before sharing them. Reports contain source evidence from the scanned target and may reproduce sensitive values present in that code.
+
+## Authors and Contributions
+
+The academic project was developed by **Diana Carolina Guerra Coronel**, **Luis Alejandro Montufar Calvache**, **Paúl Moreno**, and **Leonel Tipán**.
+
+Diana contributed to building and labeling the dataset, preparing training data, and building and training the supervised model. The [academic report](docs/Informe_Overleaf/main.pdf) records the team's original attribution.
+
+## Academic Context and References
+
+The team developed VulnMiner for the Desarrollo de Software Seguro course at Universidad de las Fuerzas Armadas ESPE, taught by Prof. Geovanny Cudco. This portfolio copy preserves the academic work and the original report credits.
+
+The synthetic corpus was generated for the course. The external evaluation uses pinned source excerpts from VAmPI under MIT and NodeGoat under Apache 2.0. The repository retains their original license texts and records the file hashes and upstream commits in the [source manifest](evaluation/external/sources.json). [VAmPI license](https://github.com/erev0s/VAmPI/blob/f16052dce83f05847133ec98f01c5193a41de7d8/LICENSE) · [NodeGoat license](https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/LICENSE)
+
+The group project has no repository-wide license. The third-party licenses apply to their respective materials.

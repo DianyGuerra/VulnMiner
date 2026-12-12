@@ -63,6 +63,7 @@ def write_json_report(result: dict[str, Any], out_path: Path) -> Path:
     payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         **result,
+        "root_path": ".",
     }
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return out_path

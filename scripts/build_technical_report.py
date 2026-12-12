@@ -35,15 +35,17 @@ def main():
     model_digest = hashlib.sha256((ROOT / "models/vulnminer_model.pkl.gz").read_bytes()).hexdigest()
     if external['model_sha256'] != model_digest or demo['model_info']['model_sha256'] != model_digest:
         raise ValueError("Los reportes deben regenerarse con el modelo vigente")
-    results = (f"Dataset: **{eda['total_records']} registros**, incluidos **{eda['non_vulnerable_records']} seguros**. "
-               f"Particiones train/val/test: **{features['train_shape'][0]}/{features['val_shape'][0]}/{features['test_shape'][0]}**. "
-               "Cero duplicados normalizados y cero familias compartidas.\n\n"
-               f"Modelo seleccionado: **{metadata['selected_model']['name']}**. "
-               f"F1 binario del test sintético: **{assess['binary_metrics']['f1']}**; "
-               f"F1 macro multietiqueta: **{assess['multilabel_summary']['macro_f1']}**.\n\n"
-               f"Evaluación externa: F1 binario **{external['binary_metrics']['f1']}**; "
-               f"F1 macro en categorías con soporte **{external['macro_f1_supported_categories']}**. "
-               "El resultado externo evidencia fallos de clasificación OWASP que requieren ampliar el entrenamiento con datos independientes.")
+    results = (
+        f"The synthetic dataset contains **{eda['total_records']:,} records**, including "
+        f"**{eda['non_vulnerable_records']:,} non-vulnerable examples**. "
+        f"The training, validation, and test partitions contain **{features['train_shape'][0]:,}**, "
+        f"**{features['val_shape'][0]:,}**, and **{features['test_shape'][0]:,}** records, respectively.\n\n"
+        f"The selected model is **{metadata['selected_model']['name']}**. "
+        f"On the held-out synthetic test set, binary F1 is **{assess['binary_metrics']['f1']}** "
+        f"and multilabel macro F1 is **{assess['multilabel_summary']['macro_f1']}**.\n\n"
+        f"External binary F1 is **{external['binary_metrics']['f1']}**. "
+        f"Macro F1 across externally supported OWASP categories is **{external['macro_f1_supported_categories']}**."
+    )
     readme = ROOT / 'README.md'
     content = readme.read_text(encoding='utf-8')
     start, end = '<!-- RESULTS_START -->', '<!-- RESULTS_END -->'
@@ -85,6 +87,7 @@ def main():
     paragraph("Informe técnico y validación QA - metodología SEMMA")
     paragraph("Asignatura: Desarrollo de Software Seguro | Docente: Prof. Geovanny Cudco")
     paragraph("Estudiante: Luis Alejandro Montufar Calvache")
+    paragraph("Equipo del proyecto académico: Diana Carolina Guerra Coronel, Luis Alejandro Montufar Calvache, Paúl Moreno y Leonel Tipán.")
     paragraph("Generado: " + datetime.now().isoformat(timespec="seconds"))
     paragraph(f"Dataset sintético: {eda['total_records']} registros, {eda['non_vulnerable_records']} seguros. Modelo: {metadata['selected_model']['name']}. F1 macro en familias sintéticas reservadas: {assess['multilabel_summary']['macro_f1']}. F1 binario externo: {external['binary_metrics']['f1']} sobre {external['total_samples']} fragmentos. Estas mediciones no acreditan generalización a producción.")
     story.append(PageBreak())
@@ -155,7 +158,7 @@ def main():
     path = ROOT / "docs/Informe_Tecnico_VulnMiner_ESPE.pdf"
     SimpleDocTemplate(str(path), pagesize=(21*cm, 29.7*cm), rightMargin=2*cm, leftMargin=2*cm,
                       topMargin=1.8*cm, bottomMargin=2*cm).build(story, onFirstPage=footer, onLaterPages=footer)
-    print("Informe generado:", path)
+    print("Informe generado:", path.relative_to(ROOT).as_posix())
 
 
 if __name__ == "__main__":
