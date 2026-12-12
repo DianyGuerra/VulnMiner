@@ -1,0 +1,18 @@
+test_invalid_options_fail_before_scan (test_quality.CLIRegressionTests.test_invalid_options_fail_before_scan) ... ok
+test_real_model_reports_from_project_root (test_quality.CLIRegressionTests.test_real_model_reports_from_project_root) ... ok
+test_external_snapshots_and_evaluation_match_frozen_references (test_quality.DataQualityTests.test_external_snapshots_and_evaluation_match_frozen_references) ... ok
+test_five_notebooks_have_real_execution_without_errors (test_quality.DataQualityTests.test_five_notebooks_have_real_execution_without_errors) ... ok
+test_generator_reproduces_delivered_rows_and_enforces_separation (test_quality.DataQualityTests.test_generator_reproduces_delivered_rows_and_enforces_separation) ... ok
+test_model_and_dataset_have_matching_provenance (test_quality.DataQualityTests.test_model_and_dataset_have_matching_provenance) ... ok
+test_normalization_detects_comment_only_variation (test_quality.DataQualityTests.test_normalization_detects_comment_only_variation) ... ok
+test_unsafe_yaml_is_in_dataset_with_correct_reference_label (test_quality.DataQualityTests.test_unsafe_yaml_is_in_dataset_with_correct_reference_label) ... ok
+test_confidence_applies_to_fallback_and_categorized_findings (test_quality.ScannerRegressionTests.test_confidence_applies_to_fallback_and_categorized_findings) ... ok
+test_configuration_leading_blanks (test_quality.ScannerRegressionTests.test_configuration_leading_blanks) ... ok
+test_prefix_short_blocks_and_correct_line_numbers (test_quality.ScannerRegressionTests.test_prefix_short_blocks_and_correct_line_numbers) ... ok
+test_try_stays_in_function_and_arrow_functions_are_separate (test_quality.ScannerRegressionTests.test_try_stays_in_function_and_arrow_functions_are_separate) ... ok
+test_yaml_and_openapi_are_collected (test_quality.ScannerRegressionTests.test_yaml_and_openapi_are_collected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.980s
+
+OK

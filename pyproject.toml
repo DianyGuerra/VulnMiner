@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vulnminer"
-version = "1.0.0"
+version = "1.1.0"
 description = "Herramienta CLI de minería de datos (SEMMA) para clasificación de vulnerabilidades en microservicios conforme a OWASP Top 10:2025 y OWASP API Security Top 10:2023"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,6 +21,9 @@ dependencies = [
 
 [project.scripts]
 vulnminer = "vulnminer.cli:main"
+
+[project.optional-dependencies]
+dev = ["nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29", "reportlab>=4.2", "setuptools>=64", "wheel>=0.45"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

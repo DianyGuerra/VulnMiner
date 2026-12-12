@@ -1,0 +1,859 @@
+{
+  "generated_at": "2026-12-01T09:12:42",
+  "project_name": "productos-categorias-espam",
+  "root_path": "C:\\Users\\Diany\\Documents\\ESPE\\7mo semestre\\Software Seguro\\P2\\Laboratorio 1\\vulnminer_proyecto_completo\\vulnminer-espe\\proyectos-analizar\\productos-categorias-espam",
+  "model_info": {
+    "model_name": "Logistic Regression (L2, C=2.0)",
+    "version": "1.1.0",
+    "model_sha256": "acc668981062c873102c00809a57b71324c633450babc7bc8c80c3049dea467a",
+    "dataset_sha256": "a68d431b84ee2f3722349dc776b978b7dc15ef5d9a01286b24c1c3684314e69f",
+    "evaluated_categories": [
+      "A01:2025",
+      "A02:2025",
+      "A03:2025",
+      "A04:2025",
+      "A05:2025",
+      "A07:2025",
+      "A10:2025",
+      "API1:2023",
+      "API2:2023",
+      "API3:2023",
+      "API4:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "non_evaluated_categories": [
+      {
+        "code": "A06:2025",
+        "name_es": "Diseño inseguro",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código."
+      },
+      {
+        "code": "A08:2025",
+        "name_es": "Fallas en la integridad del software o de los datos",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue."
+      },
+      {
+        "code": "A09:2025",
+        "name_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución."
+      },
+      {
+        "code": "API5:2023",
+        "name_es": "Autorización incorrecta a nivel de función",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas."
+      },
+      {
+        "code": "API6:2023",
+        "name_es": "Acceso ilimitado a flujos de negocio sensibles",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Depende de reglas de negocio específicas y análisis de comportamiento en producción."
+      },
+      {
+        "code": "API9:2023",
+        "name_es": "Gestión inadecuada del inventario de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados."
+      },
+      {
+        "code": "API10:2023",
+        "name_es": "Consumo inseguro de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución."
+      }
+    ]
+  },
+  "standards_requested": [
+    "owasp2025",
+    "api2023"
+  ],
+  "summary": {
+    "microservices_identified": 1,
+    "files_analyzed": 32,
+    "code_blocks_evaluated": 46,
+    "potential_findings": 24,
+    "by_service": {
+      "productos-categorias-espam": 24
+    },
+    "by_category": {
+      "A03:2025": 19,
+      "A10:2025": 6,
+      "API3:2023": 3,
+      "A01:2025": 2,
+      "API1:2023": 2
+    }
+  },
+  "microservices": [
+    {
+      "name": "productos-categorias-espam",
+      "path": ".",
+      "technologies": [
+        "TypeScript / NestJS"
+      ],
+      "files_analyzed": 32
+    }
+  ],
+  "findings": [
+    {
+      "id": "HALLAZGO-001",
+      "service": "productos-categorias-espam",
+      "file": "package.json",
+      "full_rel_path": "package.json",
+      "line": 1,
+      "end_line": 87,
+      "language": "config",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "{\n  \"name\": \"products\",\n  \"version\": \"0.0.1\",\n  \"description\": \"\",\n  \"author\": \"\",\n  \"private\": true,\n  \"license\": \"UNLICENSED\",\n  \"scripts\": {\n    \"build\": \"nest build\",\n    \"format\": \"prettier --write \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\"\",\n    \"start\": \"nest start\",\n    \"start:dev\": \"nest start --watch\",\n    \"start:debug\": \"nest start --debug --watch\",\n    \"start:prod\": \"node dist/main\",\n    \"lint\": \"eslint \\\"{src,apps,libs,test}/**/*.ts\\\" --fix\",\n    \"test\": \"jest\",\n    \"test:watch\": \"jest --watch\",\n    \"test:cov\": \"jest --coverage\",\n    \"test:debug\": \"node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand\",\n    \"test:e2e\": \"jest --config ./test/jest-e2e.json\"\n  },\n  \"dependencies\": {\n    \"@nestjs/common\": \"^11.0.1\",\n    \"@nestjs/config\": \"^4.0.4\",\n    \"@nestjs/core\": \"^11.0.1\",\n    \"@nestjs/jwt\": \"^11.0.2\",\n    \"@nestjs/mapped-types\": \"*\",\n    \"@nestjs/passport\": \"^11.0.5\",\n    \"@nestjs/platform-express\": \"^11.0.1\",\n    \"@nestjs/throttler\": \"^6.5.0\",\n    \"@nestjs/typeorm\": \"^11.0.1\",\n    \"class-transformer\": \"^0.5.1\",\n    \"class-validator\": \"^0.15.1\",\n    \"helmet\": \"^8.2.0\",\n    \"passport\": \"^0.7.0\",\n    \"passport-jwt\": \"^4.0.1\",\n    \"pg\": \"^8.21.0\",\n    \"reflect-metadata\": \"^0.2.2\",\n    \"rxjs\": \"^7.8.1\",\n    \"typeorm\": \"^1.0.0\",\n    \"uuid\": \"^14.0.0\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.2.0\",\n    \"@eslint/js\": \"^9.18.0\",\n    \"@nestjs/cli\": \"^11.0.0\",\n    \"@nestjs/schematics\": \"^11.0.0\",\n    \"@nestjs/testing\": \"^11.0.1\",\n    \"@types/express\": \"^5.0.0\",\n    \"@types/jest\": \"^30.0.0\",\n    \"@types/node\": \"^24.0.0\",\n    \"@types/passport-jwt\": \"^4.0.1\",\n    \"@types/supertest\": \"^7.0.0\",\n    \"@types/uuid\": \"^10.0.0\",\n    \"eslint\": \"^9.18.0\",\n    \"eslint-config-prettier\": \"^10.0.1\",\n    \"eslint-plugin-prettier\": \"^5.2.2\",\n    \"globals\": \"^17.0.0\",\n    \"jest\": \"^30.0.0\",\n    \"prettier\": \"^3.4.2\",\n    \"source-map-support\": \"^0.5.21\",\n    \"supertest\": \"^7.0.0\",\n    \"ts-jest\": \"^29.2.5\",\n    \"ts-loader\": \"^9.5.2\",\n    \"ts-node\": \"^10.9.2\",\n    \"tsconfig-paths\": \"^4.2.0\",\n    \"typescript\": \"^5.7.3\",\n    \"typescript-eslint\": \"^8.20.0\"\n  },\n  \"jest\": {\n    \"moduleFileExtensions\": [\n      \"js\",\n      \"json\",\n      \"ts\"\n    ],\n    \"rootDir\": \"src\",\n    \"testRegex\": \".*\\\\.spec\\\\.ts$\",\n    \"transform\": {\n      \"^.+\\\\.(t|j)s$\": \"ts-jest\"\n    },\n    \"collectCoverageFrom\": [\n      \"**/*.(t|j)s\"\n    ],\n    \"coverageDirectory\": \"../coverage\",\n    \"testEnvironment\": \"node\"\n  }\n}",
+        "signals": [
+          "Dependencia sin versión fijada, versión obsoleta o carga insegura"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-915",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 1.0,
+        "API3:2023": 0.997
+      }
+    },
+    {
+      "id": "HALLAZGO-002",
+      "service": "productos-categorias-espam",
+      "file": "src\\app.controller.spec.ts",
+      "full_rel_path": "src\\app.controller.spec.ts",
+      "line": 1,
+      "end_line": 22,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { AppController } from './app.controller';\nimport { AppService } from './app.service';\n\ndescribe('AppController', () => {\n  let appController: AppController;\n\n  beforeEach(async () => {\n    const app: TestingModule = await Test.createTestingModule({\n      controllers: [AppController],\n      providers: [AppService],\n    }).compile();\n\n    appController = app.get<AppController>(AppController);\n  });\n\n  describe('root', () => {\n    it('should return \"Hello World!\"', () => {\n      expect(appController.getHello()).toBe('Hello World!');\n    });\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-003",
+      "service": "productos-categorias-espam",
+      "file": "src\\app.controller.ts",
+      "full_rel_path": "src\\app.controller.ts",
+      "line": 8,
+      "end_line": 12,
+      "language": "typescript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "  @Get()\n  getHello(): string {\n    return this.appService.getHello();\n  }\n}",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.79,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-004",
+      "service": "productos-categorias-espam",
+      "file": "src\\app.module.ts",
+      "full_rel_path": "src\\app.module.ts",
+      "line": 1,
+      "end_line": 56,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Module } from '@nestjs/common';\nimport { ConfigModule, ConfigService } from '@nestjs/config';\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';\nimport { APP_GUARD } from '@nestjs/core';\nimport { CategoryModule } from './category/category.module';\nimport { ProductModule } from './product/product.module';\nimport { JwtModule } from '@nestjs/jwt';\n\n@Module({\n  imports: [\n    // Carga automática del archivo .env\n    ConfigModule.forRoot({\n      isGlobal: true,\n      envFilePath: '.env',\n    }),\n    TypeOrmModule.forRootAsync({\n      imports: [ConfigModule],\n      useFactory: (configService: ConfigService) => ({\n        type: 'postgres',\n        host: configService.get<string>('DB_HOST'),\n        port: configService.get<number>('DB_PORT'),\n        username: configService.get<string>('DB_USER'),\n        password: configService.get<string>('DB_PASS'),\n        database: configService.get<string>('DB_NAME'),\n        autoLoadEntities: true,\n        synchronize: true, // solo desarrollo; en producción usar migraciones\n      }),\n      inject: [ConfigService],\n    }),\n    ThrottlerModule.forRoot([\n      {\n        ttl: 60000, // 1 minuto\n        limit: 50, // 100 peticiones por IP por minuto\n      },\n    ]),\n    // JWT registrado globalmente para que cualquier módulo pueda usarlo\n    JwtModule.registerAsync({\n      imports: [ConfigModule],\n      useFactory: (config: ConfigService) => ({\n        secret: config.get('JWT_SECRET'),\n        signOptions: { expiresIn: '10m' },\n      }),\n      inject: [ConfigService],\n    }),\n    CategoryModule,\n    ProductModule,\n  ],\n  providers: [\n    {\n      provide: APP_GUARD,\n      useClass: ThrottlerGuard, // rate limiting en toda la aplicación\n    },\n  ],\n})\nexport class AppModule {}",
+        "signals": [
+          "Presencia de credenciales o clave secreta codificada en texto plano"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-915",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 0.9972,
+        "API3:2023": 0.7661
+      }
+    },
+    {
+      "id": "HALLAZGO-005",
+      "service": "productos-categorias-espam",
+      "file": "src\\auth\\auth.module.ts",
+      "full_rel_path": "src\\auth\\auth.module.ts",
+      "line": 1,
+      "end_line": 23,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Module } from '@nestjs/common';\nimport { PassportModule } from '@nestjs/passport';\nimport { JwtModule } from '@nestjs/jwt';\nimport { ConfigModule, ConfigService } from '@nestjs/config';\nimport { JwtStrategy } from './jwt.strategy';\n\n\n@Module({\n  imports: [\n    PassportModule.register({ defaultStrategy: 'jwt' }),\n    JwtModule.registerAsync({\n      imports: [ConfigModule],\n      useFactory: (config: ConfigService) => ({\n        secret: config.get('JWT_SECRET'),\n        signOptions: { expiresIn: '10m' },\n      }),\n      inject: [ConfigService],\n    }),\n  ],\n  providers: [JwtStrategy],\n  exports: [PassportModule, JwtModule, JwtStrategy],\n})\nexport class AuthModule {}",
+        "signals": [
+          "Presencia de credenciales o clave secreta codificada en texto plano"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-006",
+      "service": "productos-categorias-espam",
+      "file": "src\\auth\\guards\\roles.guard.ts",
+      "full_rel_path": "src\\auth\\guards\\roles.guard.ts",
+      "line": 1,
+      "end_line": 21,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';\nimport { Reflector } from '@nestjs/core';\nimport { ROLES_KEY } from '../decorators/roles.decorator';\nimport { UserRole } from '../roles.enum';\n\n@Injectable()\nexport class RolesGuard implements CanActivate {\n  constructor(private reflector: Reflector) {}\n\n  canActivate(context: ExecutionContext): boolean {\n    const requiredRoles = this.reflector.getAllAndOverride<UserRole[]>(ROLES_KEY, [\n      context.getHandler(),\n      context.getClass(),\n    ]);\n    if (!requiredRoles) {\n      return true;\n    }\n    const { user } = context.switchToHttp().getRequest();\n    return requiredRoles.some((role) => user?.role === role);\n  }\n}",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-007",
+      "service": "productos-categorias-espam",
+      "file": "src\\auth\\jwt.strategy.ts",
+      "full_rel_path": "src\\auth\\jwt.strategy.ts",
+      "line": 1,
+      "end_line": 25,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Injectable } from '@nestjs/common';\nimport { PassportStrategy } from '@nestjs/passport';\nimport { ExtractJwt, Strategy } from 'passport-jwt';\nimport { ConfigService } from '@nestjs/config';\n\n@Injectable()\nexport class JwtStrategy extends PassportStrategy(Strategy) {\n  constructor(config: ConfigService) {\n    const secret = config.get<string>('JWT_SECRET');\n    if (!secret) {\n      throw new Error(\n        'JWT_SECRET no está definido en las variables de entorno',\n      );\n    }\n    super({\n      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),\n      ignoreExpiration: false,\n      secretOrKey: secret, // ahora es string seguro\n    });\n  }\n\n  async validate(payload: any) {\n    return { id: payload.sub, email: payload.email, role: payload.role };\n  }\n}",
+        "signals": [
+          "Presencia de credenciales o clave secreta codificada en texto plano"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-008",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.controller.spec.ts",
+      "full_rel_path": "src\\category\\category.controller.spec.ts",
+      "line": 1,
+      "end_line": 20,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { CategoryController } from './category.controller';\nimport { CategoryService } from './category.service';\n\ndescribe('CategoryController', () => {\n  let controller: CategoryController;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      controllers: [CategoryController],\n      providers: [CategoryService],\n    }).compile();\n\n    controller = module.get<CategoryController>(CategoryController);\n  });\n\n  it('should be defined', () => {\n    expect(controller).toBeDefined();\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-009",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.controller.ts",
+      "full_rel_path": "src\\category\\category.controller.ts",
+      "line": 34,
+      "end_line": 37,
+      "language": "typescript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "  @Get()\n  findAll() {\n    return this.categoryService.findAll();\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.77,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-010",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.controller.ts",
+      "full_rel_path": "src\\category\\category.controller.ts",
+      "line": 39,
+      "end_line": 42,
+      "language": "typescript",
+      "description": "Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint",
+      "technical_evidence": {
+        "snippet": "  @Get(':id')\n  findOne(@Param('id') id: string) {\n    return this.categoryService.findOne(id);\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Acceso a recurso mediante identificador en ruta o parámetro"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "model_confidence": 0.99,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.",
+      "remediation": "Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A01:2025": 0.9888,
+        "API1:2023": 0.9919
+      }
+    },
+    {
+      "id": "HALLAZGO-011",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.module.ts",
+      "full_rel_path": "src\\category\\category.module.ts",
+      "line": 1,
+      "end_line": 15,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Module } from '@nestjs/common';\nimport { CategoryService } from './category.service';\nimport { CategoryController } from './category.controller';\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { Category } from './entities/category.entity';\nimport { Product } from 'src/product/entities/product.entity';\nimport { AuthModule } from 'src/auth/auth.module';\n\n@Module({\n  imports: [TypeOrmModule.forFeature([Category, Product]),AuthModule],\n  controllers: [CategoryController],\n  providers: [CategoryService],\n  exports: [CategoryService],\n})\nexport class CategoryModule { }",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 0.9979
+      }
+    },
+    {
+      "id": "HALLAZGO-012",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.service.spec.ts",
+      "full_rel_path": "src\\category\\category.service.spec.ts",
+      "line": 1,
+      "end_line": 18,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { CategoryService } from './category.service';\n\ndescribe('CategoryService', () => {\n  let service: CategoryService;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      providers: [CategoryService],\n    }).compile();\n\n    service = module.get<CategoryService>(CategoryService);\n  });\n\n  it('should be defined', () => {\n    expect(service).toBeDefined();\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-013",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\category.service.ts",
+      "full_rel_path": "src\\category\\category.service.ts",
+      "line": 1,
+      "end_line": 62,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';\nimport { CreateCategoryDto } from './dto/create-category.dto';\nimport { UpdateCategoryDto } from './dto/update-category.dto';\nimport { InjectRepository } from '@nestjs/typeorm';\nimport { Category } from './entities/category.entity';\nimport { Repository } from 'typeorm';\n\n@Injectable()\nexport class CategoryService {\n\n  constructor(\n    @InjectRepository(Category)\n    private readonly categoryRepository: Repository<Category>,\n  ) { }\n\n\n\n  async create(createCategoryDto: CreateCategoryDto): Promise<Category> {\n\n    const name = createCategoryDto.name.trim().toLowerCase();\n    const exists = await this.categoryRepository.findOneBy({ name });\n    if (exists) {\n      throw new ConflictException('Category already exists');\n    }\n    createCategoryDto.name = name;\n    const category = this.categoryRepository.create(createCategoryDto);\n    return this.categoryRepository.save(category);\n  }\n\n  findAll(): Promise<Category[]> {\n    return this.categoryRepository.find();\n  }\n\n  async findOne(id: string): Promise<Category> {\n    const category = await this.categoryRepository.findOne({\n      where: { id }\n    })\n    if (!category) {\n      throw new NotFoundException('Category not found')\n    }\n    return category;\n  }\n\n  async update(id: string, updateCategoryDto: UpdateCategoryDto): Promise<Category> {\n    const category = await this.findOne(id);\n\n    if (updateCategoryDto.name && updateCategoryDto.name !== category.name) {\n      const duplicate = await this.categoryRepository.findOneBy({ name: updateCategoryDto.name })\n      if (duplicate) throw new ConflictException('Category already exists')\n    }\n\n    Object.assign(category, updateCategoryDto);\n\n    return this.categoryRepository.save(category);\n  }\n\n\n  async remove(id: string): Promise<void> {\n    const category = await this.findOne(id);\n    await this.categoryRepository.remove(category)\n  }\n}",
+        "signals": [
+          "Asignación directa de propiedades desde el cuerpo de la solicitud"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-915",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 0.9994,
+        "API3:2023": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-014",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\dto\\create-category.dto.ts",
+      "full_rel_path": "src\\category\\dto\\create-category.dto.ts",
+      "line": 1,
+      "end_line": 17,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { IsString, IsOptional, MaxLength, Matches } from 'class-validator';\n\nexport class CreateCategoryDto {\n\n    @IsString()\n    @MaxLength(30)\n    @Matches(/^[a-zA-Z0-9\\s\\-_]+$/,\n        { message: 'El nombre solo puede contener letras, números, espacios, guiones y guiones bajos' }\n    )\n    name: string;\n\n\n    @IsString()\n    @IsOptional()\n    @MaxLength(250, { message: 'La descripción no puede exceder los 250 caracteres' })\n    description?: string;\n}",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 0.9999
+      }
+    },
+    {
+      "id": "HALLAZGO-015",
+      "service": "productos-categorias-espam",
+      "file": "src\\category\\entities\\category.entity.ts",
+      "full_rel_path": "src\\category\\entities\\category.entity.ts",
+      "line": 1,
+      "end_line": 21,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Product } from 'src/product/entities/product.entity';\nimport { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';\n\n@Entity('categories')\nexport class Category {\n\n    @PrimaryGeneratedColumn('uuid')\n    id: string;\n\n    @Column({ unique: true, length: 30 })\n    name: string;\n\n    @Column({ length: 250 })\n    description?: string;\n\n    @Column('bool', { default: true })\n    isActive: boolean;\n\n    @OneToMany(() => Product, (product) => product.category)\n    products: Product[];\n}",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-016",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\dto\\create-product.dto.ts",
+      "full_rel_path": "src\\product\\dto\\create-product.dto.ts",
+      "line": 1,
+      "end_line": 31,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { IsNumber, IsOptional, IsString, IsUrl, IsUUID, Matches, MaxLength, Min } from \"class-validator\";\n\nexport class CreateProductDto {\n\n    @IsString()\n    @MaxLength(30, { message: 'El nombre no puede exceder los 30 caracteres' })\n    @Matches(/^[a-zA-Z0-9\\s\\-_]+$/,\n        { message: 'El nombre solo puede contener letras, números, espacios, guiones y guiones bajos' }\n    )\n    name: string;\n\n    @IsString()\n    @MaxLength(250, { message: 'La descripción no puede exceder los 250 caracteres' })\n    @IsOptional()\n    description?: string;\n\n    @IsNumber({ maxDecimalPlaces: 2 })\n    @Min(0, { message: 'El precio no puede ser negativo' })\n    price: number;\n\n    @IsNumber()\n    @Min(0, { message: 'El stock no puede ser negativo' })\n    stock: number;\n\n    @IsUUID()\n    categoryId: string;\n\n    @IsUrl()\n    @IsOptional()\n    imageUrl?: string;\n}",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 0.6562
+      }
+    },
+    {
+      "id": "HALLAZGO-017",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\entities\\product.entity.ts",
+      "full_rel_path": "src\\product\\entities\\product.entity.ts",
+      "line": 1,
+      "end_line": 32,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Category } from \"src/category/entities/category.entity\";\nimport { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from \"typeorm\";\n\n@Entity('products')\nexport class Product {\n\n    @PrimaryGeneratedColumn('uuid')\n    id: string;\n\n    @Column({ unique: true, length: 30 })\n    name: string;\n\n    @Column({ length: 250 })\n    description?: string;\n\n    @Column('bool', { default: true })\n    isActive: boolean;\n\n    @Column({ type: 'decimal', precision: 10, scale: 2, default: 0 })\n    price: number;\n\n    @Column({ type: 'int', default: 0 })\n    stock: number;\n\n    @Column({ nullable: true })\n    imageUrl?: string;\n\n    @ManyToOne(() => Category, (category) => category.products, { nullable: true })\n    @JoinColumn({ name: 'category_id' })\n    @Index()\n    category: Category;\n}",
+        "signals": [
+          "Acceso a recurso mediante identificador en ruta o parámetro"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 0.5528
+      }
+    },
+    {
+      "id": "HALLAZGO-018",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.controller.spec.ts",
+      "full_rel_path": "src\\product\\product.controller.spec.ts",
+      "line": 1,
+      "end_line": 20,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { ProductController } from './product.controller';\nimport { ProductService } from './product.service';\n\ndescribe('ProductController', () => {\n  let controller: ProductController;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      controllers: [ProductController],\n      providers: [ProductService],\n    }).compile();\n\n    controller = module.get<ProductController>(ProductController);\n  });\n\n  it('should be defined', () => {\n    expect(controller).toBeDefined();\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-019",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.controller.ts",
+      "full_rel_path": "src\\product\\product.controller.ts",
+      "line": 34,
+      "end_line": 37,
+      "language": "typescript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "  @Get()\n  findAll() {\n    return this.productService.findAll();\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.76,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-020",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.controller.ts",
+      "full_rel_path": "src\\product\\product.controller.ts",
+      "line": 39,
+      "end_line": 42,
+      "language": "typescript",
+      "description": "Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint",
+      "technical_evidence": {
+        "snippet": "  @Get(':id')\n  findOne(@Param('id') id: string) {\n    return this.productService.findOne(+id);\n  }",
+        "signals": [
+          "Definición de endpoint REST expuesto",
+          "Acceso a recurso mediante identificador en ruta o parámetro"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "model_confidence": 0.99,
+      "estimated_severity": "Alta",
+      "severity_justification": "Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.",
+      "remediation": "Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A01:2025": 0.9888,
+        "API1:2023": 0.9919
+      }
+    },
+    {
+      "id": "HALLAZGO-021",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.module.ts",
+      "full_rel_path": "src\\product\\product.module.ts",
+      "line": 1,
+      "end_line": 14,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Module } from '@nestjs/common';\nimport { ProductService } from './product.service';\nimport { ProductController } from './product.controller';\nimport { TypeOrmModule } from '@nestjs/typeorm';\nimport { Product } from './entities/product.entity';\nimport { CategoryModule } from 'src/category/category.module';\nimport { AuthModule } from 'src/auth/auth.module';\n\n@Module({\n  imports: [TypeOrmModule.forFeature([Product]), CategoryModule, AuthModule],\n  controllers: [ProductController],\n  providers: [ProductService],\n})\nexport class ProductModule {}",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 0.99,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 0.9941
+      }
+    },
+    {
+      "id": "HALLAZGO-022",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.service.spec.ts",
+      "full_rel_path": "src\\product\\product.service.spec.ts",
+      "line": 1,
+      "end_line": 18,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { ProductService } from './product.service';\n\ndescribe('ProductService', () => {\n  let service: ProductService;\n\n  beforeEach(async () => {\n    const module: TestingModule = await Test.createTestingModule({\n      providers: [ProductService],\n    }).compile();\n\n    service = module.get<ProductService>(ProductService);\n  });\n\n  it('should be defined', () => {\n    expect(service).toBeDefined();\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-023",
+      "service": "productos-categorias-espam",
+      "file": "src\\product\\product.service.ts",
+      "full_rel_path": "src\\product\\product.service.ts",
+      "line": 1,
+      "end_line": 26,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Injectable } from '@nestjs/common';\nimport { CreateProductDto } from './dto/create-product.dto';\nimport { UpdateProductDto } from './dto/update-product.dto';\n\n@Injectable()\nexport class ProductService {\n  create(createProductDto: CreateProductDto) {\n    return 'This action adds a new product';\n  }\n\n  findAll() {\n    return `This action returns all product`;\n  }\n\n  findOne(id: number) {\n    return `This action returns a #${id} product`;\n  }\n\n  update(id: number, updateProductDto: UpdateProductDto) {\n    return `This action updates a #${id} product`;\n  }\n\n  remove(id: number) {\n    return `This action removes a #${id} product`;\n  }\n}",
+        "signals": [
+          "Acceso a recurso mediante identificador en ruta o parámetro"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-024",
+      "service": "productos-categorias-espam",
+      "file": "test\\app.e2e-spec.ts",
+      "full_rel_path": "test\\app.e2e-spec.ts",
+      "line": 1,
+      "end_line": 29,
+      "language": "typescript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "import { Test, TestingModule } from '@nestjs/testing';\nimport { INestApplication } from '@nestjs/common';\nimport request from 'supertest';\nimport { App } from 'supertest/types';\nimport { AppModule } from './../src/app.module';\n\ndescribe('AppController (e2e)', () => {\n  let app: INestApplication<App>;\n\n  beforeEach(async () => {\n    const moduleFixture: TestingModule = await Test.createTestingModule({\n      imports: [AppModule],\n    }).compile();\n\n    app = moduleFixture.createNestApplication();\n    await app.init();\n  });\n\n  it('/ (GET)', () => {\n    return request(app.getHttpServer())\n      .get('/')\n      .expect(200)\n      .expect('Hello World!');\n  });\n\n  afterEach(async () => {\n    await app.close();\n  });\n});",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025",
+        "A10:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Requiere verificación manual",
+      "label_probabilities": {
+        "A03:2025": 1.0,
+        "A10:2025": 0.5369
+      }
+    }
+  ]
+}

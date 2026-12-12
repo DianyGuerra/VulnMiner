@@ -1,22 +1,20 @@
 {
   "selected_model": {
-    "name": "Random Forest (35 árboles, depth=8)",
+    "name": "Logistic Regression (L2, C=2.0)",
     "hyperparameters": {
-      "algorithm": "Random Forest",
-      "n_estimators": 35,
-      "max_depth": 8,
-      "svd_components": 28,
+      "algorithm": "Logistic Regression L2",
+      "C": 2.0,
       "class_weight": "balanced"
     },
-    "train_time_sec": 4.04,
-    "train_macro_f1": 0.9983,
-    "val_macro_f1": 0.9921,
-    "val_macro_precision": 1.0,
-    "val_macro_recall": 0.9847,
-    "val_micro_f1": 0.9921,
-    "val_binary_f1": 0.9918,
-    "val_binary_precision": 0.9837,
-    "val_binary_recall": 1.0
+    "train_time_sec": 0.14,
+    "train_macro_f1": 0.999,
+    "val_macro_f1": 0.9695,
+    "val_macro_precision": 0.9536,
+    "val_macro_recall": 1.0,
+    "val_micro_f1": 0.9385,
+    "val_binary_f1": 0.9254,
+    "val_binary_precision": 0.9012,
+    "val_binary_recall": 0.9509
   },
   "all_experiments": [
     {
@@ -26,15 +24,15 @@
         "C": 0.5,
         "class_weight": "balanced"
       },
-      "train_time_sec": 0.08,
-      "train_macro_f1": 0.9975,
-      "val_macro_f1": 0.9855,
-      "val_macro_precision": 0.992,
-      "val_macro_recall": 0.9799,
-      "val_micro_f1": 0.9842,
-      "val_binary_f1": 0.9876,
-      "val_binary_precision": 0.9917,
-      "val_binary_recall": 0.9835
+      "train_time_sec": 0.13,
+      "train_macro_f1": 0.999,
+      "val_macro_f1": 0.9689,
+      "val_macro_precision": 0.953,
+      "val_macro_recall": 1.0,
+      "val_micro_f1": 0.9367,
+      "val_binary_f1": 0.9254,
+      "val_binary_precision": 0.9012,
+      "val_binary_recall": 0.9509
     },
     {
       "name": "Logistic Regression (L2, C=2.0)",
@@ -43,15 +41,15 @@
         "C": 2.0,
         "class_weight": "balanced"
       },
-      "train_time_sec": 0.09,
-      "train_macro_f1": 0.9959,
-      "val_macro_f1": 0.9855,
-      "val_macro_precision": 0.992,
-      "val_macro_recall": 0.9799,
-      "val_micro_f1": 0.9842,
-      "val_binary_f1": 0.9876,
-      "val_binary_precision": 0.9917,
-      "val_binary_recall": 0.9835
+      "train_time_sec": 0.14,
+      "train_macro_f1": 0.999,
+      "val_macro_f1": 0.9695,
+      "val_macro_precision": 0.9536,
+      "val_macro_recall": 1.0,
+      "val_micro_f1": 0.9385,
+      "val_binary_f1": 0.9254,
+      "val_binary_precision": 0.9012,
+      "val_binary_recall": 0.9509
     },
     {
       "name": "Linear SVM (L2-Hinge, C=0.5)",
@@ -61,15 +59,15 @@
         "loss": "squared_hinge",
         "class_weight": "balanced"
       },
-      "train_time_sec": 0.51,
+      "train_time_sec": 1.01,
       "train_macro_f1": 1.0,
-      "val_macro_f1": 0.9845,
-      "val_macro_precision": 0.99,
-      "val_macro_recall": 0.9799,
-      "val_micro_f1": 0.9816,
-      "val_binary_f1": 0.9918,
-      "val_binary_precision": 0.9837,
-      "val_binary_recall": 1.0
+      "val_macro_f1": 0.958,
+      "val_macro_precision": 0.9464,
+      "val_macro_recall": 0.9772,
+      "val_micro_f1": 0.9201,
+      "val_binary_f1": 0.9118,
+      "val_binary_precision": 0.8757,
+      "val_binary_recall": 0.9509
     },
     {
       "name": "Linear SVM (L2-Hinge, C=2.0)",
@@ -79,15 +77,15 @@
         "loss": "squared_hinge",
         "class_weight": "balanced"
       },
-      "train_time_sec": 0.6,
+      "train_time_sec": 1.17,
       "train_macro_f1": 1.0,
-      "val_macro_f1": 0.9845,
-      "val_macro_precision": 0.99,
-      "val_macro_recall": 0.9799,
-      "val_micro_f1": 0.9816,
-      "val_binary_f1": 0.9791,
-      "val_binary_precision": 0.9915,
-      "val_binary_recall": 0.9669
+      "val_macro_f1": 0.9618,
+      "val_macro_precision": 0.9512,
+      "val_macro_recall": 0.9772,
+      "val_micro_f1": 0.9328,
+      "val_binary_f1": 0.9118,
+      "val_binary_precision": 0.8757,
+      "val_binary_recall": 0.9509
     },
     {
       "name": "Random Forest (35 árboles, depth=8)",
@@ -98,14 +96,14 @@
         "svd_components": 28,
         "class_weight": "balanced"
       },
-      "train_time_sec": 4.04,
-      "train_macro_f1": 0.9983,
-      "val_macro_f1": 0.9921,
-      "val_macro_precision": 1.0,
-      "val_macro_recall": 0.9847,
-      "val_micro_f1": 0.9921,
-      "val_binary_f1": 0.9918,
-      "val_binary_precision": 0.9837,
+      "train_time_sec": 3.65,
+      "train_macro_f1": 0.9953,
+      "val_macro_f1": 0.4712,
+      "val_macro_precision": 0.5248,
+      "val_macro_recall": 0.4899,
+      "val_micro_f1": 0.5863,
+      "val_binary_f1": 0.8295,
+      "val_binary_precision": 0.7087,
       "val_binary_recall": 1.0
     }
   ],
@@ -125,10 +123,10 @@
     "API8:2023"
   ],
   "feature_summary": {
-    "tfidf_vocab_size": 1800,
+    "tfidf_vocab_size": 1421,
     "static_feature_count": 24,
     "language_onehot_count": 5,
-    "total_features": 1829,
+    "total_features": 1450,
     "static_feature_names": [
       "code_length_log",
       "line_count",
@@ -156,5 +154,8 @@
       "has_bad_exception_handling"
     ]
   },
-  "model_file": "models/vulnminer_model.pkl.gz"
+  "model_file": "models\\vulnminer_model.pkl.gz",
+  "dataset_sha256": "a68d431b84ee2f3722349dc776b978b7dc15ef5d9a01286b24c1c3684314e69f",
+  "python_version": "3.14.6",
+  "selection_policy": "F1 macro de validación, luego F1 binario; empate conserva orden de candidatos. Test y evaluación externa excluidos de selección."
 }

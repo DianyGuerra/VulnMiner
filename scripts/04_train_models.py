@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import platform
 import sys
 import time
 from pathlib import Path
@@ -18,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vulnminer.catalog import EVALUATED_LABELS
 from vulnminer.features import VulnerabilityFeaturePipeline
+from vulnminer.data_quality import validate_partitions
 from vulnminer.models import (
     BinaryLinearSVM,
     BinaryLogisticRegression,
@@ -75,6 +78,8 @@ def main() -> None:
 
     train_df = pd.read_csv(proc_dir / "train.csv").fillna("")
     val_df = pd.read_csv(proc_dir / "val.csv").fillna("")
+    test_df = pd.read_csv(proc_dir / "test.csv").fillna("")
+    validate_partitions(pd.concat([train_df, val_df, test_df]).to_dict("records"))
 
     pipeline = VulnerabilityFeaturePipeline(max_tfidf_features=1800, min_df=2)
     X_train = pipeline.fit_transform(train_df["code"], train_df["language"])
@@ -162,14 +167,15 @@ def main() -> None:
 
     results_sorted = sorted(
         results,
-        key=lambda r: (r["val_macro_f1"], r["val_binary_f1"], -r["train_time_sec"]),
+        key=lambda r: (r["val_macro_f1"], r["val_binary_f1"]),
         reverse=True,
     )
     best_entry = results_sorted[0]
     best_model = trained_models[best_entry["name"]]
 
     bundle = {
-        "version": "1.0.0",
+        "version": "1.1.0",
+        "dataset_sha256": hashlib.sha256((ROOT / "data/raw/dataset_vulnerabilidades.csv").read_bytes()).hexdigest(),
         "model_name": best_entry["name"],
         "hyperparameters": best_entry["hyperparameters"],
         "evaluated_labels": EVALUATED_LABELS,
@@ -185,6 +191,9 @@ def main() -> None:
         "evaluated_labels": EVALUATED_LABELS,
         "feature_summary": pipeline.get_feature_summary(),
         "model_file": str(model_path.relative_to(ROOT)),
+        "dataset_sha256": bundle["dataset_sha256"],
+        "python_version": platform.python_version(),
+        "selection_policy": "F1 macro de validación, luego F1 binario; empate conserva orden de candidatos. Test y evaluación externa excluidos de selección.",
     }
     with (models_dir / "model_metadata.json").open("w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2, ensure_ascii=False)
@@ -198,7 +207,7 @@ def main() -> None:
     ax.bar(x + w, [r["val_macro_f1"] for r in results], width=w, label="Macro F1 (Val)", color="#d97706")
     ax.set_xticks(x)
     ax.set_xticklabels(names_short, fontsize=8.5)
-    ax.set_ylim(0.55, 1.06)
+    ax.set_ylim(0.0, 1.06)
     ax.set_ylabel("Puntuación")
     ax.set_title("Comparación experimental de algoritmos supervisados en conjunto de validación")
     ax.grid(axis="y", alpha=0.25)

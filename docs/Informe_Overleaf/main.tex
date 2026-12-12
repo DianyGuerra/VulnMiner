@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings,skins,breakable}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{struktex}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{tabularx,longtable,array,booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{float}
+\geometry{a4paper,margin=2cm,top=2.5cm,bottom=2.5cm}
+\setstretch{1.23}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\definecolor{macred}{HTML}{FF5F56}
+\definecolor{macorange}{HTML}{FFBD2E}
+\definecolor{macgreen}{HTML}{27C93F}
+\definecolor{landingB}{HTML}{006633}
+\definecolor{landingC}{HTML}{0078D7}
+\definecolor{accent}{HTML}{FFBD2E}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=landingB,urlcolor=landingC,citecolor=landingB,pdftitle={VulnMiner ESPE - Laboratorio 1},pdfauthor={Luis Alejandro Montufar Calvache}}
+\renewcommand{\thesection}{1.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{landingB}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{landingC}}{\thesubsection}{0.9em}{}
+% Espacio fijo para numeración de secciones y subsecciones en el índice.
+\setlength{\cftsecnumwidth}{3.8em}
+\setlength{\cftsubsecnumwidth}{5.2em}
+\setlength{\cftsubsecindent}{1.8em}
+\setlength{\cftsecindent}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize ESPE \textbar\ Desarrollo de Software Seguro}\fancyhead[R]{\footnotesize Laboratorio 1}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.35pt}
+\newtcblisting{maccode}[2][]{enhanced,colback=white,colframe=black!15,arc=8pt,boxrule=1pt,drop shadow=black!10,title={\textcolor{macred}{\Huge $\cdot$} \textcolor{macorange}{\Huge $\cdot$} \textcolor{macgreen}{\Huge $\cdot$} \hspace{0.5cm} \textcolor{black}{\textsf{\textbf{#2}}}},coltitle=black,fonttitle=\bfseries,listing only,listing options={language=Java,basicstyle=\ttfamily\scriptsize\color{black},keywordstyle=\color{blue}\bfseries,stringstyle=\color{green!50!black},commentstyle=\color{gray}\itshape,showstringspaces=false,tabsize=2,breaklines=true,breakatwhitespace=true},#1}
+\newtcolorbox{idea}[1][]{enhanced,breakable,colback=landingB!4,colframe=landingB!50,boxrule=.6pt,arc=3pt,left=9pt,right=9pt,top=6pt,bottom=6pt,#1}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\path[fill=white] (current page.south west) rectangle (current page.north east);
+\path[fill=landingB,opacity=0.15] (current page.north west) -- ++(11,0) -- ++(-2.6,-9) -- ++(-11,0) -- cycle;
+\path[fill=landingC,opacity=0.12] (current page.south east) -- ++(-10,0) -- ++(2.4,8) -- ++(10,0) -- cycle;
+\fill[accent,opacity=0.07] ([xshift=-2.2cm,yshift=-1.8cm]current page.north east) circle (4.4cm);
+\fill[accent,opacity=0.16] ([xshift=1.4cm,yshift=2cm]current page.south west) circle (2.7cm);
+\end{tikzpicture}
+\noindent\begin{minipage}{0.2\textwidth}\includegraphics[width=\linewidth]{logo_espe.png}\end{minipage}
+\hfill\begin{minipage}{0.2\textwidth}\includegraphics[width=\linewidth]{logo_departamento.png}\end{minipage}
+\vspace*{1.35cm}
+\begin{center}
+{\bfseries\LARGE UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE\par}
+\vspace{0.7cm}
+{\bfseries\Large DEPARTAMENTO DE CIENCIAS DE LA COMPUTACIÓN\par}
+\vspace{0.5cm}
+{\large ASIGNATURA: DESARROLLO DE SOFTWARE SEGURO\par}
+\end{center}
+\vspace{1.4cm}
+\begin{tcolorbox}[enhanced,breakable,width=\linewidth,colback=white,colframe=landingB,boxrule=1pt,arc=4pt,left=15pt,right=15pt,top=12pt,bottom=12pt,drop shadow=black!10]
+\begin{center}
+{\Large\textbf{Laboratorio 1: VulnMiner ESPE}}\\[8pt]
+{\large Modelo de minería de datos aplicado a la clasificación de vulnerabilidades en microservicios}
+\end{center}
+\vspace{0.3cm}
+{\color{black!80}Informe sobre el corpus, la metodología SEMMA y la evaluación de los clasificadores supervisados integrados en la herramienta de línea de comandos.}
+\end{tcolorbox}
+\vfill
+\begin{tcolorbox}[enhanced,width=\linewidth,colback=black!3,colframe=black!20,boxrule=.5pt,arc=4pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+\textbf{Autores:} Diana Guerra, Alejandro Montufar, Paul Moreno, Leonel Tipan\\[4pt]
+\textbf{Docente:} Ing. Geovanny Cudco\\[4pt]
+\textbf{Fecha:} 30 de noviembre de 2026
+\end{tcolorbox}
+\end{titlepage}
+\tableofcontents
+\newpage
+\input{informe.tex}
+\end{document}

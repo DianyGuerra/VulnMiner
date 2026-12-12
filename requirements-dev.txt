@@ -1,0 +1,7 @@
+-r requirements.txt
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+reportlab>=4.2
+setuptools>=64
+wheel>=0.45

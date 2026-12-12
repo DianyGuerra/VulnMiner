@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VulnMiner — Reporte de Seguridad (VAmPI)</title>
+<style>
+  :root {
+    --primary: #1e3a5f; --teal: #0f766e; --bg: #f8fafc; --card: #ffffff;
+    --border: #e2e8f0; --text: #1e293b; --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--primary); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .kpi .val { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+  td.num, th.num { text-align: right; }
+  .finding-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .finding-id { font-weight: 800; color: var(--primary); margin-right: 8px; }
+  .svc-pill { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .file-loc { font-family: monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-card h3 { margin: 6px 0 10px; font-size: 16px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-left: 4px; }
+  .badge-crit { background: #fee2e2; color: #991b1b; }
+  .badge-high { background: #ffedd5; color: #9a3412; }
+  .badge-med { background: #fef3c7; color: #92400e; }
+  .badge-low { background: #e0f2fe; color: #075985; }
+  .badge-conf { background: #f1f5f9; color: #334155; }
+  .badge-status { background: #ede9fe; color: #5b21b6; }
+  .tags-row { margin-bottom: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-right: 6px; font-family: monospace; }
+  .tag-owasp { background: #1e3a5f; color: #fff; }
+  .tag-api { background: #0f766e; color: #fff; }
+  .tag-cwe { background: #e2e8f0; color: #1e293b; }
+  .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; margin: 0 0 10px; }
+  ul.signals { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>VulnMiner — Reporte de Análisis de Seguridad en Microservicios</h1>
+    <p>Proyecto: <strong>VAmPI</strong> | Modelo ML: <strong>Logistic Regression (L2, C=2.0)</strong> | Generado: 2026-11-30 14:37:21</p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="val">1</div><div class="lbl">Microservicios</div></div>
+    <div class="kpi"><div class="val">3</div><div class="lbl">Archivos analizados</div></div>
+    <div class="kpi"><div class="val">19</div><div class="lbl">Bloques evaluados</div></div>
+    <div class="kpi"><div class="val">18</div><div class="lbl">Hallazgos potenciales</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2>Resumen por Microservicio</h2>
+      <table>
+        <thead><tr><th>Microservicio</th><th>Tecnologías</th><th class="num">Archivos</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><strong>VAmPI</strong></td><td>Python / FastAPI</td><td class='num'>3</td><td class='num'><strong>18</strong></td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Hallazgos por Categoría OWASP</h2>
+      <table>
+        <thead><tr><th>Categoría OWASP</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><code>A03:2025</code></td><td class='num'><strong>11</strong></td></tr><tr><td><code>A10:2025</code></td><td class='num'><strong>1</strong></td></tr></tbody>
+      </table>
+      <p class="note">La confianza del modelo expresa la probabilidad estimada por el clasificador supervisado y es independiente de la severidad de impacto.</p>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px;">
+    <h2>Detalle de Hallazgos Potenciales</h2>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-001</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\books.py:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.89</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import jsonschema
+
+from api_views.users import token_validator, error_message_helper
+from config import db
+from api_views.json_schemas import *
+from flask import jsonify, Response, request, json
+from models.user_model import User
+from models.books_model import Book
+from app import vuln</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-002</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\books.py:12</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.77</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def get_all_books():
+    return_value = jsonify({&#x27;Books&#x27;: Book.get_all_books()})
+    return return_value</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-003</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\books.py:17</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def add_new_book():
+    request_data = request.get_json()
+    try:
+        jsonschema.validate(request_data, add_book_schema)
+    except:
+        return Response(error_message_helper(&quot;Please provide a proper JSON body.&quot;), 400, mimetype=&quot;application/json&quot;)
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+
+        # check if user already has this book title
+        book = Book.query.filter_by(user=user, book_title=request_data.get(&#x27;book_title&#x27;)).first()
+        if book:
+            return Response(error_message_helper(&quot;Book Already exists!&quot;), 400, mimetype=&quot;application/json&quot;)
+        else:
+            newBook = Book(book_title=request_data.get(&#x27;book_title&#x27;), secret_content=request_data.get(&#x27;secret&#x27;),
+                           user_id=user.id)
+            db.session.add(newBook)
+            db.session.commit()
+            responseObject = {
+                &#x27;status&#x27;: &#x27;success&#x27;,
+                &#x27;message&#x27;: &#x27;Book has been added.&#x27;
+            }
+            return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-004</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\books.py:45</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def get_by_title(book_title):
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        if vuln:  # Broken Object Level Authorization
+            book = Book.query.filter_by(book_title=str(book_title)).first()
+            if book:
+                responseObject = {
+                    &#x27;book_title&#x27;: book.book_title,
+                    &#x27;secret&#x27;: book.secret_content,
+                    &#x27;owner&#x27;: book.user.username
+                }
+                return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)
+            else:
+                return Response(error_message_helper(&quot;Book not found!&quot;), 404, mimetype=&quot;application/json&quot;)
+        else:
+            user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+            book = Book.query.filter_by(user=user, book_title=str(book_title)).first()
+            if book:
+                responseObject = {
+                    &#x27;book_title&#x27;: book.book_title,
+                    &#x27;secret&#x27;: book.secret_content,
+                    &#x27;owner&#x27;: book.user.username
+                }
+                return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)
+            else:
+                return Response(error_message_helper(&quot;Book not found!&quot;), 404, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-005</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\main.py:6</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.88</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def populate_db():
+    db.drop_all()
+    db.create_all()
+    User.init_db_users()
+    response_text = &#x27;{ &quot;message&quot;: &quot;Database populated.&quot; }&#x27;
+    response = Response(response_text, 200, mimetype=&#x27;application/json&#x27;)
+    return response</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-006</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\main.py:14</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.95</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def basic():
+    response_text = &#x27;{ &quot;message&quot;: &quot;VAmPI the Vulnerable API&quot;, &quot;help&quot;: &quot;VAmPI is a vulnerable on purpose API. It was &#x27; \
+                    &#x27;created in order to evaluate the efficiency of third party tools in identifying vulnerabilities &#x27; \
+                    &#x27;in APIs but it can also be used in learning/teaching purposes.&quot;, &quot;vulnerable&quot;:&#x27; + &quot;{}&quot;.format(vuln) + &quot;}&quot;
+    response = Response(response_text, 200, mimetype=&#x27;application/json&#x27;)
+    return response</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-007</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.85</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import re
+import jsonschema
+import jwt
+
+from config import db, vuln_app
+from api_views.json_schemas import *
+from flask import jsonify, Response, request, json
+from models.user_model import User
+from app import vuln</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-008</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:12</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.85</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def error_message_helper(msg):
+    if isinstance(msg, dict):
+        return &#x27;{ &quot;status&quot;: &quot;fail&quot;, &quot;message&quot;: &quot;&#x27; + msg[&#x27;error&#x27;] + &#x27;&quot;}&#x27;
+    else:
+        return &#x27;{ &quot;status&quot;: &quot;fail&quot;, &quot;message&quot;: &quot;&#x27; + msg + &#x27;&quot;}&#x27;</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-009</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:19</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.76</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def get_all_users():
+    return_value = jsonify({&#x27;users&#x27;: User.get_all_users()})
+    return return_value</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-010</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:24</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.75</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def debug():
+    return_value = jsonify({&#x27;users&#x27;: User.get_all_users_debug()})
+    return return_value</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-011</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:28</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def me():
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+        responseObject = {
+            &#x27;status&#x27;: &#x27;success&#x27;,
+            &#x27;data&#x27;: {
+                &#x27;username&#x27;: user.username,
+                &#x27;email&#x27;: user.email,
+                &#x27;admin&#x27;: user.admin
+            }
+        }
+        return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-012</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:45</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.90</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def get_by_username(username):
+    if User.get_user(username):
+        return Response(str(User.get_user(username)), 200, mimetype=&quot;application/json&quot;)
+    else:
+        return Response(error_message_helper(&quot;User not found&quot;), 404, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-013</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:52</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def register_user():
+    request_data = request.get_json()
+    # check if user already exists
+    user = User.query.filter_by(username=request_data.get(&#x27;username&#x27;)).first()
+    if not user:
+        try:
+            # validate the data are in the correct form
+            jsonschema.validate(request_data, register_user_schema)
+            if vuln and &#x27;admin&#x27; in request_data:  # User is possible to define if she/he wants to be an admin !!
+                if request_data[&#x27;admin&#x27;]:
+                    admin = True
+                else:
+                    admin = False
+                user = User(username=request_data[&#x27;username&#x27;], password=request_data[&#x27;password&#x27;],
+                            email=request_data[&#x27;email&#x27;], admin=admin)
+            else:
+                user = User(username=request_data[&#x27;username&#x27;], password=request_data[&#x27;password&#x27;],
+                            email=request_data[&#x27;email&#x27;])
+            db.session.add(user)
+            db.session.commit()
+
+            responseObject = {
+                &#x27;status&#x27;: &#x27;success&#x27;,
+                &#x27;message&#x27;: &#x27;Successfully registered. Login to receive an auth token.&#x27;
+            }
+
+            return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)
+        except jsonschema.exceptions.ValidationError as exc:
+            return Response(error_message_helper(exc.message), 400, mimetype=&quot;application/json&quot;)
+    else:
+        return Response(error_message_helper(&quot;User already exists. Please Log in.&quot;), 200, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-014</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:85</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def login_user():
+    request_data = request.get_json()
+
+    try:
+        # validate the data are in the correct form
+        jsonschema.validate(request_data, login_user_schema)
+        # fetching user data if the user exists
+        user = User.query.filter_by(username=request_data.get(&#x27;username&#x27;)).first()
+        if user and request_data.get(&#x27;password&#x27;) == user.password:
+            auth_token = user.encode_auth_token(user.username)
+            responseObject = {
+                &#x27;status&#x27;: &#x27;success&#x27;,
+                &#x27;message&#x27;: &#x27;Successfully logged in.&#x27;,
+                &#x27;auth_token&#x27;: auth_token
+            }
+            return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)
+        if vuln:  # Password Enumeration
+            if user and request_data.get(&#x27;password&#x27;) != user.password:
+                return Response(error_message_helper(&quot;Password is not correct for the given username.&quot;), 200,
+                                mimetype=&quot;application/json&quot;)
+            elif not user:  # User enumeration
+                return Response(error_message_helper(&quot;Username does not exist&quot;), 200, mimetype=&quot;application/json&quot;)
+        else:
+            if (user and request_data.get(&#x27;password&#x27;) != user.password) or (not user):
+                return Response(error_message_helper(&quot;Username or Password Incorrect!&quot;), 200,
+                                mimetype=&quot;application/json&quot;)
+    except jsonschema.exceptions.ValidationError as exc:
+        return Response(error_message_helper(exc.message), 400, mimetype=&quot;application/json&quot;)
+    except:
+        return Response(error_message_helper(&quot;An error occurred!&quot;), 200, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-015</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:117</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.98</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def token_validator(auth_header):
+    if auth_header:
+        try:
+            auth_token = auth_header.split(&quot; &quot;)[1]
+        except:
+            auth_token = &quot;&quot;
+    else:
+        auth_token = &quot;&quot;
+    if auth_token:
+        # if auth_token is valid we get back the username of the user
+        return User.decode_auth_token(auth_token)
+    else:
+        return {&#x27;error&#x27;: &#x27;Invalid token. Please log in again.&#x27;}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-016</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:132</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def update_email(username):
+    request_data = request.get_json()
+    try:
+        jsonschema.validate(request_data, update_email_schema)
+    except:
+        return Response(error_message_helper(&quot;Please provide a proper JSON body.&quot;), 400, mimetype=&quot;application/json&quot;)
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+        if vuln:  # Regex DoS
+            match = re.search(
+                r&quot;^([0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*@{1}([0-9a-zA-Z][-\w]*[0-9a-zA-Z]\.)+[a-zA-Z]{2,9})$&quot;,
+                str(request_data.get(&#x27;email&#x27;)))
+            if match:
+                user.email = request_data.get(&#x27;email&#x27;)
+                db.session.commit()
+                responseObject = {
+                    &#x27;status&#x27;: &#x27;success&#x27;,
+                    &#x27;data&#x27;: {
+                        &#x27;username&#x27;: user.username,
+                        &#x27;email&#x27;: user.email
+                    }
+                }
+                return Response(json.dumps(responseObject), 204, mimetype=&quot;application/json&quot;)
+            else:
+                return Response(error_message_helper(&quot;Please Provide a valid email address.&quot;), 400,
+                                mimetype=&quot;application/json&quot;)
+        else:
+            regex = &#x27;^[a-z0-9]+[\._]?[a-z0-9]+[@]\w+[.]\w{2,3}$&#x27;
+            if (re.search(regex, request_data.get(&#x27;email&#x27;))):
+                user.email = request_data.get(&#x27;email&#x27;)
+                db.session.commit()
+                responseObject = {
+                    &#x27;status&#x27;: &#x27;success&#x27;,
+                    &#x27;data&#x27;: {
+                        &#x27;username&#x27;: user.username,
+                        &#x27;email&#x27;: user.email
+                    }
+                }
+                return Response(json.dumps(responseObject), 204, mimetype=&quot;application/json&quot;)
+            else:
+                return Response(error_message_helper(&quot;Please Provide a valid email address.&quot;), 400,
+                                mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-017</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:179</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def update_password(username):
+    request_data = request.get_json()
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        if request_data.get(&#x27;password&#x27;):
+            if vuln:  # Unauthorized update of password of another user
+                user = User.query.filter_by(username=username).first()
+                if user:
+                    user.password = request_data.get(&#x27;password&#x27;)
+                    db.session.commit()
+                else:
+                    return Response(error_message_helper(&quot;User Not Found&quot;), 400, mimetype=&quot;application/json&quot;)
+            else:
+                user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+                user.password = request_data.get(&#x27;password&#x27;)
+                db.session.commit()
+            responseObject = {
+                &#x27;status&#x27;: &#x27;success&#x27;,
+                &#x27;Password&#x27;: &#x27;Updated.&#x27;
+            }
+            return Response(json.dumps(responseObject), 204, mimetype=&quot;application/json&quot;)
+        else:
+            return Response(error_message_helper(&quot;Malformed Data&quot;), 400, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="VAmPI" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-018</span>
+              <span class="svc-pill">VAmPI</span>
+              <span class="file-loc">api_views\users.py:206</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def delete_user(username):
+    resp = token_validator(request.headers.get(&#x27;Authorization&#x27;))
+    if &quot;error&quot; in resp:
+        return Response(error_message_helper(resp), 401, mimetype=&quot;application/json&quot;)
+    else:
+        user = User.query.filter_by(username=resp[&#x27;sub&#x27;]).first()
+        if user.admin:
+            if bool(User.delete_user(username)):
+                responseObject = {
+                    &#x27;status&#x27;: &#x27;success&#x27;,
+                    &#x27;message&#x27;: &#x27;User deleted.&#x27;
+                }
+                return Response(json.dumps(responseObject), 200, mimetype=&quot;application/json&quot;)
+            else:
+                return Response(error_message_helper(&quot;User not found!&quot;), 404, mimetype=&quot;application/json&quot;)
+        else:
+            return Response(error_message_helper(&quot;Only Admins may delete users!&quot;), 401, mimetype=&quot;application/json&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+  </section>
+
+  <section class="panel">
+    <h2>Categorías OWASP Declaradas Como No Evaluadas</h2>
+    <table>
+      <thead><tr><th>Código</th><th>Estándar</th><th>Categoría</th><th>Estado y justificación</th></tr></thead>
+      <tbody><tr><td><code>A06:2025</code></td><td>OWASP Top 10:2025</td><td>Diseño inseguro</td><td>No evaluada — Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código.</td></tr><tr><td><code>A08:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en la integridad del software o de los datos</td><td>No evaluada — Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue.</td></tr><tr><td><code>A09:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en el registro, alerta y monitoreo de seguridad</td><td>No evaluada — Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución.</td></tr><tr><td><code>API5:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Autorización incorrecta a nivel de función</td><td>No evaluada — Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas.</td></tr><tr><td><code>API6:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Acceso ilimitado a flujos de negocio sensibles</td><td>No evaluada — Depende de reglas de negocio específicas y análisis de comportamiento en producción.</td></tr><tr><td><code>API9:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Gestión inadecuada del inventario de API</td><td>No evaluada — Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados.</td></tr><tr><td><code>API10:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Consumo inseguro de API</td><td>No evaluada — Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución.</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    VulnMiner CLI v1.1.0 — Metodología SEMMA (OWASP Top 10:2025 &amp; OWASP API Security Top 10:2023)
+  </footer>
+</div>
+</body>
+</html>

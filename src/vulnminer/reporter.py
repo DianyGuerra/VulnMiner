@@ -10,7 +10,7 @@ from typing import Any
 
 
 def format_console_report(result: dict[str, Any], generated_files: list[str]) -> str:
-    """Genera salida en consola conforme al formato especificado en la Sección 8.3.1."""
+    """Genera el resumen y detalle de hallazgos en consola."""
     s = result["summary"]
     lines = [
         "=" * 48,
@@ -260,5 +260,5 @@ def write_html_report(result: dict[str, Any], out_path: Path) -> Path:
 </body>
 </html>
 """
-    out_path.write_text(html_doc, encoding="utf-8")
+    out_path.write_text("\n".join(line.rstrip() for line in html_doc.splitlines()) + "\n", encoding="utf-8")
     return out_path

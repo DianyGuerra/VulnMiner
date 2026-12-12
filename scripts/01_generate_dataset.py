@@ -1,17 +1,20 @@
 """Fase 1 SEMMA (Sample): Generación reproducible del dataset etiquetado, particiones y documentación.
 
-Construye un conjunto de datos balanceado y diverso (>1,000 registros, >300 no vulnerables)
+Construye un dataset sintético reproducible (mínimo 500 registros y 100 seguros)
 con ejemplos de Python, Java, JavaScript, TypeScript y archivos de configuración
 (YAML, properties, Dockerfile, docker-compose, package.json, requirements.txt, pom.xml).
-Realiza partición 70/15/15 agrupada por project_origin para evitar fuga de datos.
+Separa familias estructurales completas aproximadamente 60/20/20, sin duplicados normalizados.
 """
 
 from __future__ import annotations
 
 import csv
+import hashlib
+import inspect
 import json
 import random
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,35 +26,10 @@ from vulnminer.catalog import (
     EVALUATED_LABELS,
     NON_EVALUATED_LABELS,
 )
+from vulnminer.data_quality import code_hash, validate_partitions
 
 SEED = 20261126
 rng = random.Random(SEED)
-
-# 20 proyectos de origen independientes (14 train, 3 val, 3 test -> 70/15/15)
-PROJECTS = [
-    ("proj_ecom_core", "Casos controlados ESPE + OWASP Benchmark"),
-    ("proj_fintech_api", "Casos controlados ESPE + NIST SARD"),
-    ("proj_health_ms", "NIST SARD + Patrones FastAPI/Spring"),
-    ("proj_logistics_hub", "Repositorios públicos documentados + ESPE"),
-    ("proj_edu_portal", "OWASP Benchmark + Casos controlados ESPE"),
-    ("proj_retail_oms", "Casos controlados ESPE + OWASP API Lab"),
-    ("proj_bank_ledger", "NIST SARD + Casos controlados ESPE"),
-    ("proj_hr_platform", "Repositorios públicos documentados + ESPE"),
-    ("proj_travel_book", "OWASP Benchmark + Patrones NestJS"),
-    ("proj_iot_telemetry", "Casos controlados ESPE + NIST SARD"),
-    ("proj_insurance_gw", "Repositorios públicos documentados + ESPE"),
-    ("proj_media_stream", "Casos controlados ESPE + OWASP API Lab"),
-    ("proj_fleet_track", "NIST SARD + Patrones Spring Boot"),
-    ("proj_billing_ms", "OWASP Benchmark + Casos controlados ESPE"),
-    # Validación (3 proyectos)
-    ("proj_val_marketplace", "Casos controlados ESPE (Validación)"),
-    ("proj_val_payments", "NIST SARD + OWASP API Lab (Validación)"),
-    ("proj_val_clinic", "Repositorios públicos documentados (Validación)"),
-    # Prueba independiente (3 proyectos)
-    ("proj_test_erp", "Casos controlados ESPE (Prueba independiente)"),
-    ("proj_test_transit", "OWASP Benchmark + NIST SARD (Prueba independiente)"),
-    ("proj_test_telco", "Repositorios públicos documentados (Prueba independiente)"),
-]
 
 ENTITIES = [
     "user", "order", "invoice", "account", "patient", "shipment",
@@ -76,6 +54,16 @@ SAFE_DEPS_JAVA = ["spring-boot-starter-web:3.4.1", "spring-boot-starter-security
 
 def _pick(seq):
     return rng.choice(seq)
+
+
+_last_template_index = 0
+
+
+def _pick_template(variants):
+    """Registra la variante estructural antes de asignar particiones."""
+    global _last_template_index
+    _last_template_index = rng.randrange(len(variants))
+    return variants[_last_template_index]
 
 
 def _var_suffix():
@@ -112,7 +100,7 @@ def gen_bola_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'@GetMapping("/{route}/{ent}s/{{id}}")\npublic ResponseEntity<{ent.title()}> get{ent.title()}(@PathVariable Long id) {{\n    return ResponseEntity.ok({ent}Repository.findById(id).orElseThrow());\n}}',
             f'@DeleteMapping("/{ent}s/{{id}}")\npublic void remove{ent.title()}(@PathVariable Long id) {{\n    {ent}Service.deleteById(id);\n}}',
         ]
-    return _pick(variants), ["A01:2025", "API1:2023"], "CWE-639", "BOLA / IDOR"
+    return _pick_template(variants), ["A01:2025", "API1:2023"], "CWE-639", "BOLA / IDOR"
 
 
 def gen_mass_assignment_vuln(lang: str) -> tuple[str, list[str], str, str]:
@@ -138,7 +126,7 @@ def gen_mass_assignment_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'@PutMapping("/{route}/{ent}s/{{id}}")\npublic {ent.title()} update{ent.title()}(@PathVariable Long id, @RequestBody {ent.title()} entity) {{\n    BeanUtils.copyProperties(entity, {ent}Repo.findById(id).get());\n    return {ent}Repo.save(entity);\n}}',
             f'@PostMapping("/{ent}s/register")\npublic {ent.title()} create(@RequestBody {ent.title()} rawModel) {{\n    return {ent}Repository.save(rawModel);\n}}',
         ]
-    return _pick(variants), ["A01:2025", "API3:2023"], "CWE-915", "Mass Assignment / BOPLA"
+    return _pick_template(variants), ["A01:2025", "API3:2023"], "CWE-915", "Mass Assignment / BOPLA"
 
 
 def gen_ssrf_vuln(lang: str) -> tuple[str, list[str], str, str]:
@@ -164,7 +152,7 @@ def gen_ssrf_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'@GetMapping("/{route}/fetch")\npublic String fetchRemote(@RequestParam String url) {{\n    RestTemplate restTemplate = new RestTemplate();\n    return restTemplate.getForObject(url, String.class);\n}}',
             f'@PostMapping("/avatar/import")\npublic byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {{\n    return new URL(body.get("imageUrl")).openStream().readAllBytes();\n}}',
         ]
-    return _pick(variants), ["A01:2025", "API7:2023"], "CWE-918", "SSRF"
+    return _pick_template(variants), ["A01:2025", "API7:2023"], "CWE-918", "SSRF"
 
 
 def gen_injection_vuln(lang: str) -> tuple[str, list[str], str, str]:
@@ -192,7 +180,7 @@ def gen_injection_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'public Process runDiagnostic(String host) throws Exception {{\n    return Runtime.getRuntime().exec("sh -c ping -c 2 " + host);\n}}',
         ]
     cwe = "CWE-78" if any(k in variants[0].lower() for k in ["exec", "subprocess", "ping"]) else "CWE-89"
-    code = _pick(variants)
+    code = _pick_template(variants)
     cwe = "CWE-78" if any(k in code.lower() for k in ["subprocess", "exec(", "execsync", "getruntime"]) else "CWE-89"
     return code, ["A05:2025"], cwe, "Injection (SQLi / OS Command)"
 
@@ -221,7 +209,7 @@ def gen_crypto_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'private static final String SECRET_KEY = "{sec}";\npublic byte[] hashPwd(String pwd) throws Exception {{\n    MessageDigest md = MessageDigest.getInstance("MD5");\n    return md.digest(pwd.getBytes());\n}}',
             f'public Cipher createCipher() throws Exception {{\n    return Cipher.getInstance("AES/ECB/PKCS5Padding");\n}}',
         ]
-    code = _pick(variants)
+    code = _pick_template(variants)
     cwe = "CWE-327" if any(k in code.lower() for k in ["md5", "sha1", "ecb", "des"]) else "CWE-798"
     return code, ["A04:2025"], cwe, "Cryptographic Failure"
 
@@ -248,7 +236,7 @@ def gen_auth_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'public Claims parseToken(String jwtToken) {{\n    return Jwts.parser().parseClaimsJwt(jwtToken).getBody();\n}}',
             f'public boolean authenticate(String user, String pass) {{\n    if ("admin".equals(user) && "{sec}".equals(pass)) return true;\n    return false;\n}}',
         ]
-    code = _pick(variants)
+    code = _pick_template(variants)
     cwe = "CWE-347" if "jwt" in code.lower() else "CWE-287"
     return code, ["A07:2025", "API2:2023"], cwe, "Broken Authentication"
 
@@ -281,7 +269,7 @@ def gen_misconfig_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'@CrossOrigin(origins = "*", allowCredentials = "true")\n@RestController\npublic class PublicApiController {{ }}',
             f'http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();',
         ]
-    code = _pick(variants)
+    code = _pick_template(variants)
     if "cors" in code.lower() or "crossorigin" in code.lower():
         cwe = "CWE-942"
     elif "user root" in code.lower() or "privileged: true" in code.lower():
@@ -312,7 +300,7 @@ def gen_resource_vuln(lang: str) -> tuple[str, list[str], str, str]:
         variants = [
             f'@GetMapping("/{route}/{ent}s")\npublic List<{ent.title()}> getAll(@RequestParam int size) {{\n    return {ent}Repository.findAll(PageRequest.of(0, size)).getContent();\n}}',
         ]
-    return _pick(variants), ["A02:2025", "API4:2023"], "CWE-770", "Unrestricted Resource Consumption"
+    return _pick_template(variants), ["A02:2025", "API4:2023"], "CWE-770", "Unrestricted Resource Consumption"
 
 
 def gen_supply_chain_vuln(lang: str) -> tuple[str, list[str], str, str]:
@@ -339,7 +327,10 @@ def gen_supply_chain_vuln(lang: str) -> tuple[str, list[str], str, str]:
         variants = [
             f'<dependency>\n  <groupId>com.fasterxml.jackson.core</groupId>\n  <artifactId>jackson-databind</artifactId>\n  <version>2.9.8</version>\n</dependency>',
         ]
-    return _pick(variants), ["A03:2025"], "CWE-1104", "Supply Chain Failure"
+    code = _pick_template(variants)
+    if lang == "python":
+        return code, ["A08:2025"], "CWE-502", "Insecure Deserialization"
+    return code, ["A03:2025"], "CWE-1104", "Supply Chain Failure"
 
 
 def gen_exception_vuln(lang: str) -> tuple[str, list[str], str, str]:
@@ -364,7 +355,7 @@ def gen_exception_vuln(lang: str) -> tuple[str, list[str], str, str]:
             f'try {{\n    return {ent}Service.process(req);\n}} catch (Exception ex) {{\n    ex.printStackTrace();\n    return ResponseEntity.status(500).body(ex.toString());\n}}',
             f'try {{\n    securityCheck(token);\n}} catch (Exception e) {{\n}}',
         ]
-    code = _pick(variants)
+    code = _pick_template(variants)
     cwe = "CWE-209" if any(k in code.lower() for k in ["trace", "stack", "str(e)", "tostring"]) else "CWE-390"
     return code, ["A10:2025"], cwe, "Mishandling of Exceptional Conditions"
 
@@ -422,7 +413,7 @@ def gen_secure_snippet(lang: str) -> tuple[str, list[str], str, str]:
             f'{{\n  "name": "{ent}-service",\n  "dependencies": {{\n    {_pick(SAFE_DEPS_JS)},\n    {_pick(SAFE_DEPS_JS)}\n  }}\n}}',
             f'spring.datasource.password=${{DB_PASSWORD}}\nserver.error.include-stacktrace=never\ncors.allowed-origins=https://app.espe.edu.ec',
         ]
-    return _pick(variants), [], "NONE", "Secure / Non-Vulnerable"
+    return _pick_template(variants), [], "NONE", "Secure / Non-Vulnerable"
 
 
 def build_dataset() -> list[dict]:
@@ -440,71 +431,67 @@ def build_dataset() -> list[dict]:
         ("secure", gen_secure_snippet, ["python", "typescript", "javascript", "java", "config"], 340),
     ]
 
+    rng.seed(SEED)
     seen_codes: set[str] = set()
     records: list[dict] = []
-    rec_id = 1
-
-    # Asignación de proyectos por partición (14 train, 3 val, 3 test)
-    train_projs = PROJECTS[:14]
-    val_projs = PROJECTS[14:17]
-    test_projs = PROJECTS[17:20]
-
     for gen_name, gen_fn, langs, target_count in generators:
         created = 0
-        attempts = 0
-        while created < target_count and attempts < target_count * 12:
-            attempts += 1
+        for _ in range(target_count * 60):
+            if created >= target_count:
+                break
             lang = _pick(langs)
             code, labels, cwe, vuln_type = gen_fn(lang)
-
-            # Añadir variación realista de comentarios o contexto para evitar duplicados exactos
-            comment_prefix = ""
-            if rng.random() < 0.35:
-                tag = _pick(["handler", "service", "endpoint", "module", "controller", "helper"])
-                if lang in ("python", "config"):
-                    comment_prefix = f"# {tag} {_pick(ENTITIES)} v{rng.randint(1, 5)}\n"
-                else:
-                    comment_prefix = f"// {tag} {_pick(ENTITIES)} v{rng.randint(1, 5)}\n"
-            full_code = (comment_prefix + code).strip()
-
-            if full_code in seen_codes:
+            digest = code_hash(code)
+            if digest in seen_codes:
                 continue
-            seen_codes.add(full_code)
-
-            # Distribución estratificada 70% train / 15% val / 15% test por proyecto de origen
-            r = rng.random()
-            if r < 0.70:
-                proj_name, source = _pick(train_projs)
-                split = "train"
-            elif r < 0.85:
-                proj_name, source = _pick(val_projs)
-                split = "val"
-            else:
-                proj_name, source = _pick(test_projs)
-                split = "test"
-
-            owasp_2025 = [l for l in labels if l.startswith("A0") or l.startswith("A10")]
-            owasp_api = [l for l in labels if l.startswith("API")]
-
+            seen_codes.add(digest)
+            family = f"{gen_name}:{lang}:v{_last_template_index + 1}"
+            _, line = inspect.getsourcelines(gen_fn)
             records.append({
-                "id": f"REC-{rec_id:04d}",
-                "project_origin": proj_name,
-                "split": split,
-                "source": source,
+                "id": f"REC-{len(records) + 1:04d}",
+                "project_origin": f"synthetic::{family}",
+                "template_family": family,
+                "generator": gen_name,
+                "split": "",
+                "source": "Caso sintético controlado; no extraído de un repositorio externo",
+                "source_reference": f"scripts/01_generate_dataset.py#L{line}",
+                "label_rationale": f"Plantilla {family}: {vuln_type}; controles y etiquetas definidos en el generador",
                 "language": lang,
                 "file_type": "config" if lang == "config" else "source",
-                "is_vulnerable": 1 if labels else 0,
+                "is_vulnerable": int(bool(labels)),
                 "vuln_type": vuln_type,
                 "cwe_id": cwe,
-                "owasp_2025": ";".join(owasp_2025),
-                "owasp_api_2023": ";".join(owasp_api),
+                "owasp_2025": ";".join(l for l in labels if l.startswith("A") and not l.startswith("API")),
+                "owasp_api_2023": ";".join(l for l in labels if l.startswith("API")),
                 "labels": ";".join(labels),
-                "code": full_code,
+                "code_sha256": digest,
+                "code": str(code).strip(),
             })
-            rec_id += 1
             created += 1
 
+    # Una familia completa pertenece a una sola partición. Los nombres no simulan repositorios.
+    by_generator = defaultdict(lambda: defaultdict(int))
+    for record in records:
+        by_generator[record["generator"]][record["template_family"]] += 1
+    assignment = {}
+    split_rng = random.Random(SEED)
+    for name, family_counts in sorted(by_generator.items()):
+        families = sorted(family_counts)
+        split_rng.shuffle(families)
+        families.sort(key=lambda family: -family_counts[family])
+        if len(families) < 3:
+            raise ValueError(f"Se necesitan tres familias para {name}")
+        total = sum(family_counts.values())
+        targets = {"train": total * 0.6, "val": total * 0.2, "test": total * 0.2}
+        counts = dict.fromkeys(targets, 0)
+        for i, family in enumerate(families):
+            split = ("train", "val", "test")[i] if i < 3 else max(targets, key=lambda key: targets[key] - counts[key])
+            assignment[family] = split
+            counts[split] += family_counts[family]
+    for record in records:
+        record["split"] = assignment[record["template_family"]]
     rng.shuffle(records)
+    validate_partitions(records)
     return records
 
 
@@ -515,19 +502,35 @@ def main() -> None:
     proc_dir.mkdir(parents=True, exist_ok=True)
 
     records = build_dataset()
+    quality = validate_partitions(records)
     fieldnames = list(records[0].keys())
 
     dataset_path = raw_dir / "dataset_vulnerabilidades.csv"
     with dataset_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
+    manifest = {
+        "seed": SEED,
+        "dataset_kind": "synthetic_controlled",
+        "split_policy": "Familias completas de generador/lenguaje/variante; objetivo aproximado 60/20/20 de registros por tipo; familias indivisibles",
+        "dataset_sha256": hashlib.sha256(dataset_path.read_bytes()).hexdigest(),
+        "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "non_evaluated_reference_records": [
+            {"id": r["id"], "labels": r["labels"], "cwe_id": r["cwe_id"], "split": r["split"],
+             "scope": "Incluido en el dataset y en detección binaria; su categoría no forma parte de las clases del modelo"}
+            for r in records if set(filter(None, r["labels"].split(";"))) - set(EVALUATED_LABELS)
+        ],
+        "quality": quality,
+        "limitations": "Las variantes comparten conceptos; el test sintético no demuestra generalización a producción. Evaluación externa separada.",
+    }
+    (proc_dir / "dataset_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     # Guardar particiones independientes (train / val / test)
     for split_name in ("train", "val", "test"):
         split_rows = [r for r in records if r["split"] == split_name]
         with (proc_dir / f"{split_name}.csv").open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
             writer.writerows(split_rows)
 
@@ -535,7 +538,7 @@ def main() -> None:
     cwe_path = ROOT / "data" / "cwe_owasp_mapping.csv"
     with cwe_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["cwe_id", "cwe_name", "owasp_2025", "owasp_api_2023", "rationale"]
+            f, fieldnames=["cwe_id", "cwe_name", "owasp_2025", "owasp_api_2023", "rationale"], lineterminator="\n"
         )
         writer.writeheader()
         writer.writerows(CWE_OWASP_MAPPING)
@@ -562,7 +565,7 @@ def main() -> None:
     splits = {s: sum(1 for r in records if r["split"] == s) for s in ("train", "val", "test")}
     print(f"Dataset generado exitosamente: {dataset_path}")
     print(f"Total registros únicos: {n_total} | Vulnerables: {n_vuln} | No vulnerables: {n_safe}")
-    print(f"Particiones por project_origin -> train: {splits['train']} ({splits['train']/n_total:.1%}), "
+    print(f"Particiones por familia -> train: {splits['train']} ({splits['train']/n_total:.1%}), "
           f"val: {splits['val']} ({splits['val']/n_total:.1%}), test: {splits['test']} ({splits['test']/n_total:.1%})")
     print(f"Categorías evaluadas ({len(EVALUATED_LABELS)}): {EVALUATED_LABELS}")
     print(f"Categorías no evaluadas ({len(NON_EVALUATED_LABELS)}): {NON_EVALUATED_LABELS}")

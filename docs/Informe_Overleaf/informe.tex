@@ -1,0 +1,135 @@
+\section{Introducción}
+VulnMiner ESPE es una herramienta de línea de comandos para identificar indicios de vulnerabilidad en repositorios de microservicios y asignarles categorías de OWASP Top 10:2025 y OWASP API Security Top 10:2023 \cite{owasp,api}. Inspecciona código en Python, Java, JavaScript y TypeScript, configuraciones y especificaciones OpenAPI. Las predicciones provienen de modelos supervisados entrenados con ejemplos etiquetados. Los indicadores estáticos forman parte de los datos de entrada y el proceso de inferencia funciona sin LLM.
+
+\begin{idea}
+\textbf{Resumen.} La regresión logística obtuvo un F1 binario de 0,9600 en prueba sintética y de 0,7778 en 12 fragmentos externos. El F1 macro para las categorías con casos positivos externos fue 0,0000. Los resultados respaldan el uso de la herramienta para priorizar la revisión humana y muestran que su clasificación externa requiere mejoras.
+\end{idea}
+
+\section{Metodología SEMMA}
+El flujo sigue las cinco fases descritas por SAS \cite{semma}. Cada fase cuenta con un notebook y un script reproducible en el repositorio.
+
+\subsection{Sample: construcción del corpus}
+El corpus sintético controlado reúne 1069 ejemplos, de los cuales 729 son vulnerables y 340 se etiquetaron como seguros según los supuestos del generador. Cada registro incluye el fragmento, la familia, el lenguaje, la procedencia, la etiqueta binaria, su justificación y las referencias CWE y OWASP pertinentes. La generación usa la semilla 20261126 y el manifiesto conserva las huellas SHA-256 y los controles de calidad.
+
+\begin{table}[H]
+\centering
+\caption{Particiones por familias completas}
+\begin{tabular}{lrrrr}
+\toprule
+Conjunto & Registros & Familias & Vulnerables & Seguros\\
+\midrule
+Entrenamiento & 637 & 66 & 434 & 203\\
+Validación & 230 & 22 & 163 & 67\\
+Prueba & 202 & 26 & 132 & 70\\
+\midrule
+Total & 1069 & 114 & 729 & 340\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada familia, definida por generador, lenguaje y variante, pertenece a un solo conjunto. El manifiesto registra cero duplicados canónicos y cero familias compartidas. Variantes de familias distintas todavía pueden compartir conceptos y patrones de construcción.
+
+\subsection{Explore: distribución y desbalance}
+El 68,2\,\% del corpus tiene etiqueta vulnerable. Python aporta 310 registros, Java 235, TypeScript 221, JavaScript 158 y las configuraciones 145. Las etiquetas tienen frecuencias dispares y pueden coexistir en un registro. En prueba, A01:2025 tiene 46 referencias positivas y A03:2025 tiene cinco. El F1 macro da el mismo peso a cada categoría.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.74\linewidth]{figures/fig03_distribucion_lenguajes.png}
+\caption{Distribución de registros por lenguaje y configuración.}
+\end{figure}
+
+\subsection{Modify: representación de los fragmentos}
+El vector de entrada combina 1421 características TF-IDF, 24 indicadores estáticos y cinco columnas de codificación del lenguaje. Los indicadores describen propiedades como la longitud del bloque y la presencia de controles de autorización o parametrización. La transformación se ajustó sobre entrenamiento y se reutilizó para obtener matrices de 637, 230 y 202 filas, todas con 1450 columnas. El aprendizaje distingue la detección binaria y la asignación multietiqueta.
+
+El vectorizador combina unigramas y bigramas de tokens en minúsculas. Pondera cada término mediante $(1+\log(tf))\,idf$ y normaliza el componente textual con norma L2. La concatenación con los indicadores y el lenguaje produce una matriz dispersa CSR. En inferencia se reutiliza el vocabulario ajustado con entrenamiento.
+
+\subsection{Model: comparación y selección}
+Se compararon tres algoritmos con cinco configuraciones. La ponderación balanceada atenúa el efecto de las clases mayoritarias y los umbrales por etiqueta se ajustaron con validación. La selección usó F1 macro de validación y, en caso de empate, F1 binario. El modelo ganador fue la regresión logística L2 con $C=2,0$.
+
+Cada configuración entrena un estimador binario de vulnerabilidad y un estimador independiente por categoría. Para cada salida se prueban 17 umbrales equiespaciados entre 0,35 y 0,75. Se conserva el primer umbral que maximiza F1 en validación. La prueba sintética y la evaluación externa se reservan para medir el rendimiento.
+
+\begin{table}[H]
+\centering
+\caption{Comparación en validación}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Configuración & F1 macro & F1 micro & F1 binario\\
+\midrule
+Regresión logística L2 ($C=0,5$) & 0,9689 & 0,9367 & 0,9254\\
+Regresión logística L2 ($C=2,0$) & \textbf{0,9695} & 0,9385 & 0,9254\\
+SVM lineal ($C=0,5$) & 0,9580 & 0,9201 & 0,9118\\
+SVM lineal ($C=2,0$) & 0,9618 & 0,9328 & 0,9118\\
+Random Forest (35 árboles, profundidad 8) & 0,4712 & 0,5863 & 0,8295\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Assess: prueba sintética y evaluación externa}
+La precisión indica qué proporción de las predicciones positivas fue correcta. La exhaustividad (\emph{recall}) indica qué proporción de los positivos se identificó. F1 es su media armónica. En la tarea multietiqueta, el promedio macro trata cada etiqueta por igual y el micro agrega las decisiones de todas las etiquetas.
+
+\begin{table}[H]
+\centering
+\caption{Detección binaria del modelo seleccionado}
+\small
+\begin{tabularx}{\linewidth}{Yrrrr}
+\toprule
+Evaluación & Muestras & Precisión & Exhaustividad & F1\\
+\midrule
+Prueba sintética & 202 & 0,9231 & 1,0000 & 0,9600\\
+Fragmentos externos & 12 & 0,6364 & 1,0000 & 0,7778\\
+CLI en rangos externos anotados & 12 & 0,6000 & 0,8571 & 0,7059\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En prueba sintética se registraron 132 verdaderos positivos, 59 verdaderos negativos, 11 falsos positivos y cero falsos negativos. Para las 13 etiquetas evaluadas el F1 macro fue 0,7645 y el F1 micro fue 0,8333. A07:2025 obtuvo F1 de 0,0000 con seis referencias positivas. El registro \texttt{REC-0592}, etiquetado A08:2025, se contabilizó en detección binaria y su categoría quedó fuera de la evaluación multietiqueta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.57\linewidth]{figures/fig07_matriz_confusion.png}
+\caption{Matriz de confusión de la prueba binaria sintética.}
+\end{figure}
+
+La evaluación externa usó nueve fragmentos de VAmPI y tres de NodeGoat, ambos excluidos del ajuste y de la selección. La evaluación directa marcó las siete referencias positivas y generó cuatro falsos positivos. La CLI coincidió con seis de los siete rangos positivos y produjo cuatro falsos positivos dentro de los rangos anotados. Las alertas fuera de esos rangos quedaron sin adjudicar. El F1 macro fue 0,0000 para las seis categorías con referencias positivas externas. El tamaño de la muestra y el alcance parcial de las anotaciones limitan cualquier inferencia sobre repositorios de producción.
+
+\section{Integración de la herramienta}
+La CLI recorre el repositorio local, obtiene bloques de código y configuración, aplica la transformación guardada con el modelo y genera hallazgos con servicio, archivo, intervalo de líneas, evidencia, confianza, clasificación, severidad estimada y recomendación de remediación. El análisis de API examina rutas y especificaciones de forma estática. El reporte indica que los hallazgos requieren verificación.
+
+La inferencia se ejecuta por lotes. Para emitir un hallazgo, la salida binaria debe alcanzar el umbral aprendido y la confianza mínima de la CLI. Cada etiqueta se somete a su propio umbral y al filtro de confianza. Si el modelo detecta riesgo y ninguna categoría supera los umbrales, se emite un hallazgo pendiente de revisión. Para hallazgos categorizados, el catálogo aporta la severidad estimada y la remediación.
+
+\begin{table}[H]
+\centering
+\caption{Cobertura de las taxonomías OWASP}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Estándar & Categorías evaluadas & Fuera de cobertura\\
+\midrule
+Web 2025 & A01, A02, A03, A04, A05, A07, A10 & A06, A08, A09\\
+API 2023 & API1, API2, API3, API4, API7, API8 & API5, API6, API9, API10\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Demostración y reportes}
+Con las dependencias y el paquete instalados en el entorno virtual, este comando ejecuta el análisis estático de la demostración desde la raíz del repositorio.
+
+\begin{maccode}[listing options={basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible}]{PowerShell}
+.\.venv\Scripts\vulnminer.exe scan demo-microservicios --standards owasp2025,api2023 --format json,html --output reportes
+\end{maccode}
+
+El reporte guardado registra cuatro microservicios, 11 archivos, 25 bloques evaluados y 17 posibles hallazgos. Productos reúne seis, el gateway cuatro, pedidos tres, usuarios tres y la infraestructura raíz uno. Un hallazgo puede llevar varias etiquetas, por lo que los conteos por categoría pueden superar el total de hallazgos. La demostración consiste en abrir el HTML y contrastar la evidencia, ubicación y remediación con el JSON. El repositorio conserva la salida de consola y el resultado registrado de 13 pruebas automatizadas.
+
+\section{Análisis de errores y validez}
+En el ensayo externo directo, A03:2025 se predijo en diez fragmentos y tuvo cero referencias positivas. A01:2025, con cinco referencias positivas, tuvo cero aciertos. El estimador binario reconoció señales de riesgo en los siete positivos, pero las salidas por categoría no coincidieron con las etiquetas de referencia. El protocolo de la CLI incorpora además la segmentación y los filtros de emisión. La diferencia entre ambos protocolos refleja su efecto conjunto.
+
+La separación por familias reduce la repetición de variantes entre particiones, aunque el generador comparte convenciones léxicas entre familias. Los negativos externos se limitan al contexto anotado. El análisis carece de seguimiento interprocedimental, por lo que un control aplicado en middleware puede quedar fuera del bloque clasificado. Estas condiciones limitan la interpretación de los resultados en otros repositorios.
+
+\section{Conclusiones}
+El proyecto integra SEMMA, un corpus de 1069 registros y una CLI que analiza cuatro lenguajes y genera reportes JSON y HTML. La regresión logística obtuvo el mayor F1 macro en validación (0,9695). En la evaluación externa directa identificó los siete fragmentos con etiqueta vulnerable y alcanzó un F1 binario de 0,7778. Este resultado respalda su uso preliminar como apoyo a la revisión de código. La asignación de categorías OWASP es el principal aspecto por mejorar. Una evaluación con más repositorios y ejemplos anotados por categoría permitirá medir ese desempeño con mayor precisión.
+
+\begin{thebibliography}{9}
+\bibitem{owasp} OWASP Foundation, \emph{OWASP Top 10:2025}, 2025.
+\bibitem{api} OWASP Foundation, \emph{OWASP API Security Top 10:2023}, 2023.
+\bibitem{semma} SAS Institute Inc., \emph{Data Mining Using SAS Enterprise Miner: A Case Study Approach}, 3.\,a ed. Cary, NC, EE.~UU.: SAS Institute Inc., 2013, cap. \emph{Data Mining and SEMMA}.
+\end{thebibliography}

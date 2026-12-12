@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vulnminer.catalog import EVALUATED_LABELS
 from vulnminer.features import VulnerabilityFeaturePipeline
+from vulnminer.data_quality import validate_partitions
 
 
 def encode_multilabel(df: pd.DataFrame, label_names: list[str]) -> np.ndarray:
@@ -42,6 +43,7 @@ def main() -> None:
     train_df = clean_frame(pd.read_csv(proc_dir / "train.csv"))
     val_df = clean_frame(pd.read_csv(proc_dir / "val.csv"))
     test_df = clean_frame(pd.read_csv(proc_dir / "test.csv"))
+    quality = validate_partitions(pd.concat([train_df, val_df, test_df]).fillna("").to_dict("records"))
 
     # Verificar ausencia total de solapamiento de proyectos o fragmentos entre particiones
     train_projs = set(train_df["project_origin"])
@@ -77,6 +79,7 @@ def main() -> None:
         "val_projects": sorted(val_projs),
         "test_projects": sorted(test_projs),
         "zero_project_leakage": True,
+        "partition_quality": quality,
         "class_imbalance_strategy": "Ponderación inversa balanceada por clase (w_c = N / (2 * N_c)) + ajuste de umbrales por etiqueta en validación.",
     }
     with (proc_dir / "feature_matrix_summary.json").open("w", encoding="utf-8") as f:

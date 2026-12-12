@@ -1,0 +1,54 @@
+{
+  "VAmPI": {
+    "repository": "https://github.com/erev0s/VAmPI",
+    "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+    "files": [
+      {
+        "path": "api_views/users.py",
+        "sha256": "46006eb7207ebbae163f5320b13e3bf0ec464cef201a51fb2cd43b5cfdb4116c",
+        "url": "https://github.com/erev0s/VAmPI/blob/f16052dce83f05847133ec98f01c5193a41de7d8/api_views/users.py"
+      },
+      {
+        "path": "api_views/books.py",
+        "sha256": "78e2eb77d655573f03b7a4d0bca73dc27383b0c5ec7882a5aa8608caa52828e8",
+        "url": "https://github.com/erev0s/VAmPI/blob/f16052dce83f05847133ec98f01c5193a41de7d8/api_views/books.py"
+      },
+      {
+        "path": "api_views/main.py",
+        "sha256": "407ff8bf9ee857bb4ea28ae603008a81c9e0938b4d125a1a638fae15a99d9946",
+        "url": "https://github.com/erev0s/VAmPI/blob/f16052dce83f05847133ec98f01c5193a41de7d8/api_views/main.py"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e3e05b9d17e397de650aa7a9a9784cf076ba8bf566efebe88a0e24ecb2d2b92a",
+        "url": "https://github.com/erev0s/VAmPI/blob/f16052dce83f05847133ec98f01c5193a41de7d8/LICENSE"
+      }
+    ]
+  },
+  "NodeGoat": {
+    "repository": "https://github.com/OWASP/NodeGoat",
+    "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+    "files": [
+      {
+        "path": "app/routes/allocations.js",
+        "sha256": "b5b7da1a6b595799cf6cca402756dd9a3f6e2a8b5d712c1989d23b7f01f349a6",
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/allocations.js"
+      },
+      {
+        "path": "app/routes/contributions.js",
+        "sha256": "196bdeaa22da4cfe8a851b1b932710b2fcedd21f14ed75d70b739ba759a01003",
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/contributions.js"
+      },
+      {
+        "path": "app/routes/index.js",
+        "sha256": "3ab970b2888bc1501515db24a83cc7851ac9c09d00948c652300401515185eb5",
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/routes/index.js"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+        "url": "https://github.com/OWASP/NodeGoat/blob/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/LICENSE"
+      }
+    ]
+  }
+}

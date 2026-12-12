@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -36,6 +37,9 @@ def main() -> None:
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     bundle = load_model_bundle(ROOT / "models" / "vulnminer_model.pkl.gz")
+    digest = hashlib.sha256((ROOT / "data/raw/dataset_vulnerabilidades.csv").read_bytes()).hexdigest()
+    if bundle.get("dataset_sha256") != digest:
+        raise ValueError("El modelo no corresponde al dataset actual; vuelva a entrenar")
     pipeline = bundle["pipeline"]
     model = bundle["model"]
     label_names = bundle["evaluated_labels"]
@@ -78,6 +82,7 @@ def main() -> None:
                 "language": row["language"],
                 "project_origin": row["project_origin"],
                 "true_labels": true_lbls,
+                "reference_labels": list(filter(None, row["labels"].split(";"))),
                 "pred_labels": pred_lbls,
                 "false_positive_labels": extra,
                 "code_preview": row["code"][:120].replace("\n", " "),
@@ -88,6 +93,7 @@ def main() -> None:
                 "language": row["language"],
                 "project_origin": row["project_origin"],
                 "true_labels": true_lbls,
+                "reference_labels": list(filter(None, row["labels"].split(";"))),
                 "pred_labels": pred_lbls,
                 "false_negative_labels": missed,
                 "code_preview": row["code"][:120].replace("\n", " "),
@@ -130,7 +136,18 @@ def main() -> None:
 
     assessment = {
         "model_name": bundle["model_name"],
+        "dataset_sha256": digest,
+        "evaluation_scope": "Familias sintéticas no utilizadas en entrenamiento; no equivale a repositorios de producción",
         "test_samples": len(test_df),
+        "multilabel_evaluated_categories": label_names,
+        "non_evaluated_reference_cases": [
+            {"id": row["id"], "reference_labels": list(filter(None, row["labels"].split(";"))),
+             "non_evaluated_labels": sorted(set(filter(None, row["labels"].split(";"))) - set(label_names)),
+             "predicted_labels": [lbl for j, lbl in enumerate(label_names) if Y_pred[i, j]],
+             "binary_true": int(y_test_bin[i]), "binary_predicted": int(y_bin_pred[i])}
+            for i, row in enumerate(test_df.to_dict("records"))
+            if set(filter(None, row["labels"].split(";"))) - set(label_names)
+        ],
         "binary_metrics": bin_metrics,
         "multilabel_summary": {
             "macro_precision": macro_p,

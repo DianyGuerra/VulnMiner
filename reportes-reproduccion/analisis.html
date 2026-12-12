@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VulnMiner — Reporte de Seguridad (demo-microservicios)</title>
+<style>
+  :root {
+    --primary: #1e3a5f; --teal: #0f766e; --bg: #f8fafc; --card: #ffffff;
+    --border: #e2e8f0; --text: #1e293b; --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--primary); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .kpi .val { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+  td.num, th.num { text-align: right; }
+  .finding-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .finding-id { font-weight: 800; color: var(--primary); margin-right: 8px; }
+  .svc-pill { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .file-loc { font-family: monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-card h3 { margin: 6px 0 10px; font-size: 16px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-left: 4px; }
+  .badge-crit { background: #fee2e2; color: #991b1b; }
+  .badge-high { background: #ffedd5; color: #9a3412; }
+  .badge-med { background: #fef3c7; color: #92400e; }
+  .badge-low { background: #e0f2fe; color: #075985; }
+  .badge-conf { background: #f1f5f9; color: #334155; }
+  .badge-status { background: #ede9fe; color: #5b21b6; }
+  .tags-row { margin-bottom: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-right: 6px; font-family: monospace; }
+  .tag-owasp { background: #1e3a5f; color: #fff; }
+  .tag-api { background: #0f766e; color: #fff; }
+  .tag-cwe { background: #e2e8f0; color: #1e293b; }
+  .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; margin: 0 0 10px; }
+  ul.signals { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>VulnMiner — Reporte de Análisis de Seguridad en Microservicios</h1>
+    <p>Proyecto: <strong>demo-microservicios</strong> | Modelo ML: <strong>Logistic Regression (L2, C=2.0)</strong> | Generado: 2026-12-01 07:42:31</p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="val">4</div><div class="lbl">Microservicios</div></div>
+    <div class="kpi"><div class="val">11</div><div class="lbl">Archivos analizados</div></div>
+    <div class="kpi"><div class="val">25</div><div class="lbl">Bloques evaluados</div></div>
+    <div class="kpi"><div class="val">17</div><div class="lbl">Hallazgos potenciales</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2>Resumen por Microservicio</h2>
+      <table>
+        <thead><tr><th>Microservicio</th><th>Tecnologías</th><th class="num">Archivos</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><strong>api-gateway</strong></td><td>JavaScript / Node.js</td><td class='num'>2</td><td class='num'><strong>4</strong></td></tr><tr><td><strong>order-service</strong></td><td>Python / FastAPI</td><td class='num'>2</td><td class='num'><strong>3</strong></td></tr><tr><td><strong>product-service</strong></td><td>Java / Spring Boot, Docker</td><td class='num'>4</td><td class='num'><strong>6</strong></td></tr><tr><td><strong>user-service</strong></td><td>TypeScript / NestJS</td><td class='num'>2</td><td class='num'><strong>3</strong></td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Hallazgos por Categoría OWASP</h2>
+      <table>
+        <thead><tr><th>Categoría OWASP</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><code>A01:2025</code></td><td class='num'><strong>4</strong></td></tr><tr><td><code>A02:2025</code></td><td class='num'><strong>4</strong></td></tr><tr><td><code>A03:2025</code></td><td class='num'><strong>5</strong></td></tr><tr><td><code>A04:2025</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>A05:2025</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>A07:2025</code></td><td class='num'><strong>2</strong></td></tr><tr><td><code>A10:2025</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>API1:2023</code></td><td class='num'><strong>2</strong></td></tr><tr><td><code>API2:2023</code></td><td class='num'><strong>2</strong></td></tr><tr><td><code>API3:2023</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>API4:2023</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>API7:2023</code></td><td class='num'><strong>1</strong></td></tr><tr><td><code>API8:2023</code></td><td class='num'><strong>3</strong></td></tr></tbody>
+      </table>
+      <p class="note">La confianza del modelo expresa la probabilidad estimada por el clasificador supervisado y es independiente de la severidad de impacto.</p>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px;">
+    <h2>Detalle de Hallazgos Potenciales</h2>
+
+        <article class="finding-card" data-service="api-gateway" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-001</span>
+              <span class="svc-pill">api-gateway</span>
+              <span class="file-loc">package.json:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>{
+  &quot;name&quot;: &quot;api-gateway&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;dependencies&quot;: {
+    &quot;express&quot;: &quot;4.21.2&quot;,
+    &quot;helmet&quot;: &quot;8.0.0&quot;,
+    &quot;axios&quot;: &quot;^0.19.0&quot;,
+    &quot;lodash&quot;: &quot;*&quot;
+  }
+}</code></pre>
+              <ul class="signals"><li>Dependencia sin versión fijada, versión obsoleta o carga insegura</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="api-gateway" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-002</span>
+              <span class="svc-pill">api-gateway</span>
+              <span class="file-loc">src\gateway.js:7</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Configuración de seguridad incorrecta expuesta en la API o servicio</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A02:2025</span> <span class="tag tag-api">API8:2023</span>
+            <span class="tag tag-cwe">CWE-942</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>app.use(cors({ origin: &quot;*&quot;, credentials: true }));</code></pre>
+              <ul class="signals"><li>Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos</li><li>Dependencia sin versión fijada, versión obsoleta o carga insegura</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Expone superficie de ataque innecesaria, cabeceras permisivas o privilegios elevados en despliegue.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Aplicar endurecimiento por defecto: deshabilitar modo depuración en producción, restringir CORS a orígenes autorizados, limitar endpoints administrativos y ejecutar contenedores sin privilegios root.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="api-gateway" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-003</span>
+              <span class="svc-pill">api-gateway</span>
+              <span class="file-loc">src\gateway.js:9</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible falla de autenticación o verificación insegura de tokens</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A07:2025</span> <span class="tag tag-api">API2:2023</span>
+            <span class="tag tag-cwe">CWE-347</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>function verifySession(req, res, next) {
+  const token = req.headers.authorization;
+  req.user = jwt.decode(token);
+  next();
+}</code></pre>
+              <ul class="signals"><li>Decodificación o validación insegura de token JWT</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite suplantación de identidad, falsificación de tokens JWT o acceso sin verificación válida de credenciales.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Validar firmas criptográficas de tokens JWT con lista explícita de algoritmos seguros, comparar credenciales con funciones resistentes a ataques de temporización y exigir expiración corta.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="api-gateway" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-004</span>
+              <span class="svc-pill">api-gateway</span>
+              <span class="file-loc">src\gateway.js:15</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible falsificación de solicitudes del lado del servidor (SSRF)</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span> <span class="tag tag-api">API7:2023</span>
+            <span class="tag tag-cwe">CWE-918</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>app.get(&quot;/api/v1/proxy&quot;, async (req, res) =&gt; {
+  const result = await axios.get(req.query.url);
+  res.send(result.data);
+});</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Petición HTTP saliente potencialmente controlada por entrada externa</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="infraestructura-raiz" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-005</span>
+              <span class="svc-pill">infraestructura-raiz</span>
+              <span class="file-loc">docker-compose.yml:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Configuración de seguridad incorrecta expuesta en la API o servicio</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A02:2025</span><span class="tag tag-owasp">A03:2025</span> <span class="tag tag-api">API8:2023</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>version: &quot;3.8&quot;
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - &quot;8080:8080&quot;
+  user-service:
+    build: ./user-service
+    ports:
+      - &quot;3001:3001&quot;
+  product-service:
+    image: openjdk:17-latest
+    privileged: true
+    ports:
+      - &quot;8082:8082&quot;
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=DemoProdSecretKey_2026!
+  order-service:
+    build: ./order-service
+    ports:
+      - &quot;8000:8000&quot;</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li><li>Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos</li><li>Ejecución de contenedor como root, modo privilegiado o etiqueta mutable :latest</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="order-service" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-006</span>
+              <span class="svc-pill">order-service</span>
+              <span class="file-loc">app\main.py:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.80</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import os
+import traceback
+import jwt
+from fastapi import FastAPI, Depends, HTTPException, Query
+from fastapi.responses import JSONResponse
+
+app = FastAPI(title=&quot;Order Service&quot;)</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="order-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-007</span>
+              <span class="svc-pill">order-service</span>
+              <span class="file-loc">app\main.py:18</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible manejo inadecuado de excepciones o exposición de trazas internas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span><span class="tag tag-owasp">A10:2025</span> <span class="tag tag-api">API1:2023</span>
+            <span class="tag tag-cwe">CWE-639</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>@app.get(&quot;/api/v1/orders/{order_id}/invoice&quot;)
+def read_invoice(order_id: str):
+    try:
+        return invoice_service.load(order_id)
+    except Exception as e:
+        return JSONResponse(
+            status_code=500,
+            content={&quot;error&quot;: str(e), &quot;trace&quot;: traceback.format_exc()},
+        )</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Acceso a recurso mediante identificador en ruta o parámetro</li><li>Exposición de trazas de error internas o silenciamiento de excepciones</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="order-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-008</span>
+              <span class="svc-pill">order-service</span>
+              <span class="file-loc">app\main.py:29</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible falla de autenticación o verificación insegura de tokens</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A07:2025</span> <span class="tag tag-api">API2:2023</span>
+            <span class="tag tag-cwe">CWE-347</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>def decode_service_token(token: str):
+    payload = jwt.decode(token, options={&quot;verify_signature&quot;: False})
+    return payload[&quot;sub&quot;]</code></pre>
+              <ul class="signals"><li>Decodificación o validación insegura de token JWT</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite suplantación de identidad, falsificación de tokens JWT o acceso sin verificación válida de credenciales.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Validar firmas criptográficas de tokens JWT con lista explícita de algoritmos seguros, comparar credenciales con funciones resistentes a ataques de temporización y exigir expiración corta.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-009</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">application.yml:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A02:2025</span><span class="tag tag-owasp">A03:2025</span> <span class="tag tag-api">API8:2023</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>server:
+  port: 8082
+  error:
+    include-stacktrace: always
+    include-message: always
+management:
+  endpoints:
+    web:
+      exposure:
+        include: &quot;*&quot;
+  endpoint:
+    health:
+      show-details: always
+cors:
+  allowed-origins: &quot;*&quot;
+  allow-credentials: true</code></pre>
+              <ul class="signals"><li>Configuración permisiva de CORS (*), modo depuración o endpoints de diagnóstico expuestos</li><li>Dependencia sin versión fijada, versión obsoleta o carga insegura</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-010</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">Dockerfile:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.92</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>FROM openjdk:17-jdk-slim
+USER root
+WORKDIR /app
+COPY target/product-service.jar app.jar
+ENV SPRING_PROFILES_ACTIVE=dev
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]</code></pre>
+              <ul class="signals"><li>Ejecución de contenedor como root, modo privilegiado o etiqueta mutable :latest</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-011</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">pom.xml:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>&lt;project&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;ec.edu.espe&lt;/groupId&gt;
+  &lt;artifactId&gt;product-service&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.apache.logging.log4j&lt;/groupId&gt;
+      &lt;artifactId&gt;log4j-core&lt;/artifactId&gt;
+      &lt;version&gt;2.14.1&lt;/version&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</code></pre>
+              <ul class="signals"><li>Dependencia sin versión fijada, versión obsoleta o carga insegura</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-012</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">src\main\java\com\espe\product\ProductController.java:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>package ec.edu.espe.product;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.List;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/v1/products&quot;)
+public class ProductController {
+
+    private Connection connection;
+    private ProductRepository productRepository;</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Crítica">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-013</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">src\main\java\com\espe\product\ProductController.java:19</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-crit">Crítica</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible inyección SQL o de comandos del sistema operativo</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A05:2025</span>
+            <span class="tag tag-cwe">CWE-89</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>    public List&lt;Object&gt; searchByCategory(String category) throws Exception {
+        Statement stmt = connection.createStatement();
+        ResultSet rs = stmt.executeQuery(&quot;SELECT * FROM products WHERE category = &#x27;&quot; + category + &quot;&#x27;&quot;);
+        return mapRows(rs);
+    }</code></pre>
+              <ul class="signals"><li>Construcción dinámica de consulta SQL con concatenación o interpolación</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite la ejecución arbitraria de consultas SQL o comandos del sistema operativo mediante entrada no saneada.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Emplear consultas parametrizadas o sentencias preparadas en ORM/drivers, evitar concatenación de cadenas en comandos del sistema y validar estrictamente toda entrada externa.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="product-service" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-014</span>
+              <span class="svc-pill">product-service</span>
+              <span class="file-loc">src\main\java\com\espe\product\ProductController.java:31</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Consumo ilimitado de recursos por ausencia de límites de paginación o tasa</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A02:2025</span> <span class="tag tag-api">API4:2023</span>
+            <span class="tag tag-cwe">CWE-770</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>    @GetMapping(&quot;/all&quot;)
+    public List&lt;Product&gt; getAll(@RequestParam int size) {
+        return productRepository.findAll(PageRequest.of(0, size)).getContent();
+    }
+}</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Ausencia de límite superior en paginación, tamaño de carga o iteración</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Expone superficie de ataque innecesaria, cabeceras permisivas o privilegios elevados en despliegue.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Aplicar endurecimiento por defecto: deshabilitar modo depuración en producción, restringir CORS a orígenes autorizados, limitar endpoints administrativos y ejecutar contenedores sin privilegios root.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="user-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-015</span>
+              <span class="svc-pill">user-service</span>
+              <span class="file-loc">src\users\users.controller.ts:8</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.99</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span> <span class="tag tag-api">API1:2023</span>
+            <span class="tag tag-cwe">CWE-639</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get(&quot;:id&quot;)
+  async findOne(@Param(&quot;id&quot;) id: string) {
+    return this.userService.findById(id);
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="user-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-016</span>
+              <span class="svc-pill">user-service</span>
+              <span class="file-loc">src\users\users.controller.ts:13</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible pérdida de control de acceso sobre recursos o propiedades</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span> <span class="tag tag-api">API3:2023</span>
+            <span class="tag tag-cwe">CWE-915</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Patch(&quot;:id&quot;)
+  async update(@Param(&quot;id&quot;) id: string, @Body() body: any) {
+    return this.userRepo.save({ id, ...body });
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Acceso a recurso mediante identificador en ruta o parámetro</li><li>Asignación directa de propiedades desde el cuerpo de la solicitud</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="user-service" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-017</span>
+              <span class="svc-pill">user-service</span>
+              <span class="file-loc">src\users\users.controller.ts:24</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.97</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible falla criptográfica o exposición de credenciales embebidas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A04:2025</span>
+            <span class="tag tag-cwe">CWE-327</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  export function hashUserPassword(pwd: string): string {
+    return crypto.createHash(&quot;md5&quot;).update(pwd).digest(&quot;hex&quot;);
+  }
+}</code></pre>
+              <ul class="signals"><li>Uso de algoritmo criptográfico débil o modo inseguro (MD5/SHA-1/ECB/TLS desactivado)</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Compromete la confidencialidad de credenciales, claves o datos sensibles mediante algoritmos débiles o secretos embebidos.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Reemplazar algoritmos obsoletos (MD5, SHA-1, DES, ECB) por AES-GCM y Argon2/bcrypt, habilitar TLS verificado y gestionar secretos exclusivamente mediante variables de entorno o bóvedas.</p>
+            </div>
+          </div>
+        </article>
+
+  </section>
+
+  <section class="panel">
+    <h2>Categorías OWASP Declaradas Como No Evaluadas</h2>
+    <table>
+      <thead><tr><th>Código</th><th>Estándar</th><th>Categoría</th><th>Estado y justificación</th></tr></thead>
+      <tbody><tr><td><code>A06:2025</code></td><td>OWASP Top 10:2025</td><td>Diseño inseguro</td><td>No evaluada — Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código.</td></tr><tr><td><code>A08:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en la integridad del software o de los datos</td><td>No evaluada — Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue.</td></tr><tr><td><code>A09:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en el registro, alerta y monitoreo de seguridad</td><td>No evaluada — Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución.</td></tr><tr><td><code>API5:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Autorización incorrecta a nivel de función</td><td>No evaluada — Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas.</td></tr><tr><td><code>API6:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Acceso ilimitado a flujos de negocio sensibles</td><td>No evaluada — Depende de reglas de negocio específicas y análisis de comportamiento en producción.</td></tr><tr><td><code>API9:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Gestión inadecuada del inventario de API</td><td>No evaluada — Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados.</td></tr><tr><td><code>API10:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Consumo inseguro de API</td><td>No evaluada — Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución.</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    VulnMiner CLI v1.1.0 — Metodología SEMMA (OWASP Top 10:2025 &amp; OWASP API Security Top 10:2023)
+  </footer>
+</div>
+</body>
+</html>

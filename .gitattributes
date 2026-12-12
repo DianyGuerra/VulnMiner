@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.pdf binary
+*.png binary
+*.gz binary
+*.npz binary
+*.npy binary
+# Mantener exactamente los bytes de los snapshots y sus licencias verificadas.
+evaluation/external/** -text

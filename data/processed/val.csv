@@ -1,864 +1,1162 @@
-id,project_origin,split,source,language,file_type,is_vulnerable,vuln_type,cwe_id,owasp_2025,owasp_api_2023,labels,code
-REC-0759,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// controller device v1
-export async function loadRemoteModule(pkg: string) {
-  return await import(pkg);
-}"
-REC-0460,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"function verifySession(req, res, next) {
-  const token = req.headers.authorization;
-  req.user = jwt.decode(token);
-  next();
-}"
-REC-0550,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// controller user v2
-app.use(cors({ origin: ""*"", credentials: true }));
-app.set(""env"", ""development"");"
-REC-0285,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"def find_orders(cursor, term):
-    query = f""SELECT * FROM orders WHERE notes = '{term}'""
-    cursor.execute(query)
-    return cursor.fetchall()"
-REC-1179,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint patient v2
-app.use(helmet());
-app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
-app.use(express.json({ limit: ""1mb"" }));"
-REC-0381,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptDevice(data: string) {
-  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
-  return cipher.update(data, ""utf8"", ""hex"");
-}"
-REC-0214,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@GetMapping(""/api/v2/fetch"")
-public String fetchRemote(@RequestParam String url) {
-    RestTemplate restTemplate = new RestTemplate();
-    return restTemplate.getForObject(url, String.class);
-}"
-REC-0627,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"# module ticket v1
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[""*""],
-    allow_credentials=True,
-    allow_methods=[""*""],
-    allow_headers=[""*""],
-)"
-REC-0755,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// endpoint order v1
-export async function loadRemoteModule(pkg: string) {
-  return await import(pkg);
-}"
-REC-1082,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_tickets(cursor, term: str):
-    cursor.execute(""SELECT id, status FROM tickets WHERE status = %s"", (term,))
-    return cursor.fetchall()"
-REC-0393,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"const HARDCODED_API_KEY = ""AdminPass#2026!"";
-function digestPassword(pw) {
-  return crypto.createHash(""sha1"").update(pw).digest(""hex"");
-}"
-REC-1143,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"@GetMapping(""/v1/service/subscriptions"")
-public Page<Subscription> list(@RequestParam(defaultValue = ""20"") @Max(100) int size) {
-    return subscriptionRepository.findAll(PageRequest.of(0, Math.min(size, 100)));
-}"
-REC-0896,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler report v4
-@UseGuards(JwtAuthGuard)
-@Get(""shipments/:id"")
-async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
-  return this.shipmentService.findOneForOwner(id, req.user.id);
-}"
-REC-1159,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module payment v1
-spring.datasource.password=${DB_PASSWORD}
-server.error.include-stacktrace=never
-cors.allowed-origins=https://app.espe.edu.ec"
-REC-0646,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// service invoice v5
-@Get(""reports"")
-async findAll(@Query(""limit"") limit: number) {
-  return this.reportRepo.find({ take: limit });
-}"
-REC-0512,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"# module patient v5
-def decode_user_token(token: str):
-    payload = jwt.decode(token, options={""verify_signature"": False})
-    return payload[""sub""]"
-REC-0969,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"const rows = await pool.query(""SELECT id, address FROM orders WHERE address = $1"", [req.query.q]);"
-REC-0785,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"fastapi
-django==2.2.1
-requests>=2.0
-requests
-pyyaml"
-REC-0723,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# controller customer v3
-def load_plugin_config(raw_yaml: str):
-    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
-REC-0958,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"@Get(""accounts"")
-async list(@Query(""limit"") limit = 20) {
-  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
-  return this.accountRepo.find({ take: safeLimit });
-}"
-REC-0160,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// handler customer v5
-router.post(""/subscriptions"", async (req, res) => {
-  const created = await Subscription.create({ ...req.body });
-  res.status(201).json(created);
-});"
-REC-0327,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/patients"", async (req, res) => {
-  const q = ""SELECT * FROM patients WHERE category = '"" + req.query.q + ""'"";
-  const rows = await pool.query(q);
-  res.json(rows);
-});"
-REC-0427,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""AdminPass#2026!""
-DB_PASSWORD = ""AdminPass#2026!""
-def sign_patient_payload(data):
-    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
-REC-0494,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"// helper user v3
-public boolean authenticate(String user, String pass) {
-    if (""admin"".equals(user) && ""db_root_password_prod"".equals(pass)) return true;
-    return false;
-}"
-REC-1059,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# helper document v1
-{
-  ""name"": ""invoice-service"",
-  ""dependencies"": {
-    ""helmet"": ""8.0.0"",
-    ""bcryptjs"": ""2.4.3""
-  }
-}"
-REC-0092,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# service booking v2
-def fetch_subscriptionId(request, pk):
-    obj = Subscription.objects.get(id=pk)
-    return JsonResponse(obj.to_dict())"
-REC-1078,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module contract v5
-pydantic==2.10.3
-pydantic==2.10.3
-uvicorn==0.34.0"
-REC-0028,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.get(""/rest/users/:id"", async (req: Request, res: Response) => {
-  const item = await userModel.findById(req.params.id);
-  res.json(item);
-});"
-REC-0085,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Get(""subscriptions/:id"")
-async findOne(@Param(""id"") id: string) {
-  return this.subscriptionService.findById(id);
-}"
-REC-0656,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""tickets"")
-async findAll(@Query(""limit"") limit: number) {
-  return this.ticketRepo.find({ take: limit });
-}"
-REC-0241,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@Get(""account/preview"")
-async previewExternal(@Query(""targetUrl"") targetUrl: string) {
-  const res = await axios.get(targetUrl);
-  return res.data;
-}"
-REC-0223,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// module invoice v3
-app.get(""/v1/service/proxy"", async (req, res) => {
-  const result = await axios.get(req.query.url);
-  res.send(result.data);
-});"
-REC-0680,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// controller wallet v3
-@GetMapping(""/api/v2/patients"")
-public List<Patient> getAll(@RequestParam int size) {
-    return patientRepository.findAll(PageRequest.of(0, size)).getContent();
-}"
-REC-0909,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller contract v1
-@PreAuthorize(""hasRole('USER')"")
-@GetMapping(""/rest/subscriptions/{id}"")
-public ResponseEntity<Subscription> getSubscription(@PathVariable Long id, Principal principal) {
-    return subscriptionRepository.findByIdAndOwner(id, principal.getName()).map(ResponseEntity::ok).orElse(ResponseEntity.status(403).build());
-}"
-REC-0123,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@PutMapping(""/internal/payments/{id}"")
-public Payment updatePayment(@PathVariable Long id, @RequestBody Payment entity) {
-    BeanUtils.copyProperties(entity, paymentRepo.findById(id).get());
-    return paymentRepo.save(entity);
-}"
-REC-1029,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler device v1
-PreparedStatement ps = connection.prepareStatement(""SELECT id, region FROM bookings WHERE region = ?"");
-ps.setString(1, input);
-ResultSet rs = ps.executeQuery();"
-REC-0772,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
-  ""name"": ""device-service"",
-  ""dependencies"": {
-    ""express"": ""latest"",
-    ""express"": ""latest""
-  }
-}"
-REC-0453,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""ProdApiKey_9981273x""
-DB_PASSWORD = ""ProdApiKey_9981273x""
-def sign_contract_payload(data):
-    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
-REC-0305,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchPayments(term: string) {
-  const sql = `SELECT * FROM payments WHERE email = '${term}'`;
-  return this.dataSource.query(sql);
-}"
-REC-0903,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"fastapi==0.115.6
-pydantic==2.10.3
-httpx==0.28.1"
-REC-0868,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module policy v1
-async searchPayments(term: string) {
-  return this.dataSource.query(""SELECT id, category FROM payments WHERE category = $1"", [term]);
-}"
-REC-0047,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// controller booking v4
-@DeleteMapping(""/invoices/{id}"")
-public void removeInvoice(@PathVariable Long id) {
-    invoiceService.deleteById(id);
-}"
-REC-0164,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/api/v2/bookings/:id"", async (req: Request, res: Response) => {
-  const updated = await bookingModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(updated);
-});"
-REC-0683,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""users"")
-async findAll(@Query(""limit"") limit: number) {
-  return this.userRepo.find({ take: limit });
-}"
-REC-0725,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# module document v1
-def load_plugin_config(raw_yaml: str):
-    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
-REC-0386,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"// helper document v2
-public Cipher createCipher() throws Exception {
-    return Cipher.getInstance(""AES/ECB/PKCS5Padding"");
-}"
-REC-0037,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@Put(""/rest/customers/:customerId"")
-async updateCustomer(@Param(""customerId"") id: string, @Body() dto: UpdateDto) {
-  return await this.customerRepository.update(id, dto);
-}"
-REC-0040,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// helper device v1
-@DeleteMapping(""/wallets/{id}"")
-public void removeWallet(@PathVariable Long id) {
-    walletService.deleteById(id);
-}"
-REC-0517,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service contract v5
-export function parseAuthHeader(authHeader: string) {
-  const token = authHeader.replace(""Bearer "", """");
-  return jwt.decode(token);
-}"
-REC-0641,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@GetMapping(""/rest/payments"")
-public List<Payment> getAll(@RequestParam int size) {
-    return paymentRepository.findAll(PageRequest.of(0, size)).getContent();
-}"
-REC-0070,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"@DeleteMapping(""/policys/{id}"")
-public void removePolicy(@PathVariable Long id) {
-    policyService.deleteById(id);
-}"
-REC-0855,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// handler contract v2
-try {
-    securityCheck(token);
-} catch (Exception e) {
-}"
-REC-1115,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
-    return service.load(payment_id)
-except DomainError:
-    logger.exception(""Failed to load payment"")
-    raise HTTPException(status_code=500, detail=""Internal server error"")"
-REC-1052,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"uvicorn==0.34.0
-fastapi==0.115.6
-sqlalchemy==2.0.36"
-REC-0230,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@Get(""subscription/preview"")
-async previewExternal(@Query(""targetUrl"") targetUrl: string) {
-  const res = await axios.get(targetUrl);
-  return res.data;
-}"
-REC-1100,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint order v5
-uvicorn==0.34.0
-uvicorn==0.34.0
-pydantic==2.10.3"
-REC-1101,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service invoice v5
-app.enableCors({ origin: [""https://portal.espe.edu.ec""], credentials: false });"
-REC-1125,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/v1/service/users/{user_id}"")
-def get_user(user_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
-    record = db.query(User).filter(User.id == user_id, User.owner_id == current_user.id).first()
-    if not record:
-        raise HTTPException(status_code=403, detail=""Forbidden"")
-    return record"
-REC-0118,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// endpoint customer v5
-@PostMapping(""/profiles/register"")
-public Profile create(@RequestBody Profile rawModel) {
-    return profileRepository.save(rawModel);
-}"
-REC-0292,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/patients"", async (req, res) => {
-  const q = ""SELECT * FROM patients WHERE status = '"" + req.query.q + ""'"";
-  const rows = await pool.query(q);
-  res.json(rows);
-});"
-REC-0011,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.delete(""/users/:id"", async (req, res) => {
-  await User.deleteOne({ _id: req.params.id });
-  res.json({ ok: true });
-});"
-REC-0745,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# controller ticket v5
-def load_plugin_config(raw_yaml: str):
-    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
-REC-0046,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"router.delete(""/devices/:id"", async (req, res) => {
-  await Device.deleteOne({ _id: req.params.id });
-  res.json({ ok: true });
-});"
-REC-0454,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""super_secret_jwt_2025!""
-DB_PASSWORD = ""super_secret_jwt_2025!""
-def sign_booking_payload(data):
-    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
-REC-0783,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# handler profile v5
-FROM node:latest
-RUN curl -sSL http://untrusted.example.com/setup.sh | sh
-COPY . /app
-CMD [""npm"", ""start""]"
-REC-1157,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint document v1
-PasswordEncoder encoder = new BCryptPasswordEncoder(12);
-String encoded = encoder.encode(rawPassword);"
-REC-0928,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v2/devices/:id"", requireAuth, async (req, res) => {
-  const item = await Device.findOne({ where: { id: req.params.id, userId: req.user.id } });
-  if (!item) return res.status(404).json({ error: ""Not found"" });
-  res.json(item);
-});"
-REC-0351,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"async searchInvoices(term: string) {
-  const sql = `SELECT * FROM invoices WHERE email = '${term}'`;
-  return this.dataSource.query(sql);
-}"
-REC-1158,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler patient v1
-management:
-  endpoints:
-    web:
-      exposure:
-        include: ""health""
-  endpoint:
-    health:
-      show-details: never
-server:
-  error:
-    include-stacktrace: never"
-REC-0966,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# handler invoice v4
-spring.datasource.password=${DB_PASSWORD}
-server.error.include-stacktrace=never
-cors.allowed-origins=https://app.espe.edu.ec"
-REC-0229,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// helper booking v4
-@PostMapping(""/avatar/import"")
-public byte[] downloadAvatar(@RequestBody Map<String, String> body) throws Exception {
-    return new URL(body.get(""imageUrl"")).openStream().readAllBytes();
-}"
-REC-0104,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/rest/policys/:id"", async (req: Request, res: Response) => {
-  const updated = await policyModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(updated);
-});"
-REC-0284,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// endpoint patient v4
-public Process runDiagnostic(String host) throws Exception {
-    return Runtime.getRuntime().exec(""sh -c ping -c 2 "" + host);
-}"
-REC-1183,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/internal/users/:id"", requireAuth, async (req, res) => {
-  const item = await User.findOne({ where: { id: req.params.id, userId: req.user.id } });
-  if (!item) return res.status(404).json({ error: ""Not found"" });
-  res.json(item);
-});"
-REC-0556,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"management:
-  endpoints:
-    web:
-      exposure:
-        include: ""*""
-  endpoint:
-    health:
-      show-details: always
-spring:
-  security:
-    user:
-      password: my-hardcoded-signing-key-1234"
-REC-0569,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service profile v3
-app.use(cors({ origin: ""*"", credentials: true }));
-app.set(""env"", ""development"");"
-REC-1096,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint order v4
-ALLOWED_HOSTS = {""api.trusted-partner.com""}
-def fetch_partner(url: str):
-    parsed = urlparse(url)
-    if parsed.scheme != ""https"" or parsed.hostname not in ALLOWED_HOSTS:
-        raise ValueError(""Host not allowed"")
-    return requests.get(url, timeout=5)"
-REC-0363,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Object> findByCategory(String input) throws Exception {
-    Statement stmt = connection.createStatement();
-    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE category = '"" + input + ""'"");
-    return mapRows(rs);
-}"
-REC-0939,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"sqlalchemy==2.0.36
-pydantic==2.10.3
-pydantic==2.10.3"
-REC-1035,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# service user v2
-FROM python:3.11.11-slim@sha256:abcdef1234567890
-RUN useradd -m appuser
-USER appuser
-WORKDIR /app
-COPY --chown=appuser:appuser . .
-CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
-REC-0463,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// service profile v1
-function verifySession(req, res, next) {
-  const token = req.headers.authorization;
-  req.user = jwt.decode(token);
-  next();
-}"
-REC-0833,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
-  return await this.documentService.execute(dto);
-} catch (err: any) {
-  return res.status(500).json({ message: err.message, stack: err.stack });
-}"
-REC-0097,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@app.patch(""/rest/shipments/{uid}"")
-def patch_shipment(uid: int, payload: dict, db=Depends(get_db)):
-    obj = db.query(Shipment).get(uid)
-    for k, v in payload.items():
-        setattr(obj, k, v)
-    db.commit()
-    return obj"
-REC-0963,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// handler ticket v4
-export function verifyJwt(token: string) {
-  const secret = process.env.JWT_SECRET!;
-  return jwt.verify(token, secret, { algorithms: [""HS256""] });
-}"
-REC-1066,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v2/reports/:id"", requireAuth, async (req, res) => {
-  const item = await Report.findOne({ where: { id: req.params.id, userId: req.user.id } });
-  if (!item) return res.status(404).json({ error: ""Not found"" });
-  res.json(item);
-});"
-REC-1190,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"httpx==0.28.1
-uvicorn==0.34.0
-pydantic==2.10.3"
-REC-0546,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# handler booking v1
-management:
-  endpoints:
-    web:
-      exposure:
-        include: ""*""
-  endpoint:
-    health:
-      show-details: always
-spring:
-  security:
-    user:
-      password: db_root_password_prod"
-REC-0795,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
-    return bookingService.process(req);
-} catch (Exception ex) {
-    ex.printStackTrace();
-    return ResponseEntity.status(500).body(ex.toString());
-}"
-REC-1133,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PreparedStatement ps = connection.prepareStatement(""SELECT id, title FROM tickets WHERE title = ?"");
-ps.setString(1, input);
-ResultSet rs = ps.executeQuery();"
-REC-0677,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@router.post(""/v1/service/policys/bulk-export"")
-def export_all(size: int):
-    return [generate_pdf(i) for i in range(size)]"
-REC-0666,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""orders"")
-async findAll(@Query(""limit"") limit: number) {
-  return this.orderRepo.find({ take: limit });
-}"
-REC-0932,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"@UseGuards(JwtAuthGuard)
-@Get(""documents/:id"")
-async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
-  return this.documentService.findOneForOwner(id, req.user.id);
-}"
-REC-0881,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"# endpoint wallet v4
-try:
-    return service.load(shipment_id)
-except DomainError:
-    logger.exception(""Failed to load shipment"")
-    raise HTTPException(status_code=500, detail=""Internal server error"")"
-REC-1116,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PreparedStatement ps = connection.prepareStatement(""SELECT id, category FROM shipments WHERE category = ?"");
-ps.setString(1, input);
-ResultSet rs = ps.executeQuery();"
-REC-0336,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"app.get(""/search/invoices"", async (req, res) => {
+id,project_origin,template_family,generator,split,source,source_reference,label_rationale,language,file_type,is_vulnerable,vuln_type,cwe_id,owasp_2025,owasp_api_2023,labels,code_sha256,code
+REC-0353,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,60f12e811b8774acfd3b57393e80871635048a4e573103d5ba06347e8d453c4d,"app.get(""/search/invoices"", async (req, res) => {
   const q = ""SELECT * FROM invoices WHERE region = '"" + req.query.q + ""'"";
   const rows = await pool.query(q);
   res.json(rows);
 });"
-REC-0813,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"def process_report(payload):
+REC-0608,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,437b76fa784d06d80f46de48bd834f7e20bdf0d5fdb2a31282746662c40be0bb,"fastapi
+pyyaml>=3.12
+urllib3
+requests
+pyyaml"
+REC-0716,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,20090e447ecb353ea35116459cd3192215dbc53aa3040ed501e34537b14590d3,"def process_patient(payload):
     try:
         validate_and_charge(payload)
     except Exception:
         pass"
-REC-0706,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@GetMapping(""/v1/service/profiles"")
-public List<Profile> getAll(@RequestParam int size) {
-    return profileRepository.findAll(PageRequest.of(0, size)).getContent();
+REC-0391,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,436d5b33504783f1cba9b5f17468f53e7daf174e25fe7011280894c082a35a8a,"export function encryptDocument(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
 }"
-REC-1086,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# service subscription v4
-sqlalchemy==2.0.36
-sqlalchemy==2.0.36
-fastapi==0.115.6"
-REC-0055,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// endpoint customer v2
-@Put(""/api/v2/policys/:policyId"")
-async updatePolicy(@Param(""policyId"") id: string, @Body() dto: UpdateDto) {
-  return await this.policyRepository.update(id, dto);
-}"
-REC-0908,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"FROM python:3.11.11-slim@sha256:abcdef1234567890
-RUN useradd -m appuser
-USER appuser
-WORKDIR /app
-COPY --chown=appuser:appuser . .
-CMD [""uvicorn"", ""app.main:app"", ""--host"", ""0.0.0.0""]"
-REC-0894,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
-  ""name"": ""user-service"",
-  ""dependencies"": {
-    ""helmet"": ""8.0.0"",
-    ""bcryptjs"": ""2.4.3""
-  }
-}"
-REC-0791,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,try { verifySignature(payload); } catch (e) { }
-REC-0142,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@Patch(""subscriptions/:id"")
-async update(@Param(""id"") id: string, @Body() body: any) {
-  return this.subscriptionRepo.save({ id, ...body });
-}"
-REC-0865,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"PasswordEncoder encoder = new BCryptPasswordEncoder(12);
-String encoded = encoder.encode(rawPassword);"
-REC-0516,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"# service report v4
-def decode_user_token(token: str):
-    payload = jwt.decode(token, options={""verify_signature"": False})
-    return payload[""sub""]"
-REC-0734,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"{
-  ""name"": ""customer-service"",
-  ""dependencies"": {
-    ""axios"": ""^0.19.0"",
-    ""express"": ""latest""
-  }
-}"
-REC-0917,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
-    return ResponseEntity.ok(bookingService.run(dto));
-} catch (BusinessException ex) {
-    log.warn(""Business rule error: {}"", ex.getCode());
-    return ResponseEntity.badRequest().body(""Request could not be processed"");
-}"
-REC-0238,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@GetMapping(""/rest/fetch"")
-public String fetchRemote(@RequestParam String url) {
-    RestTemplate restTemplate = new RestTemplate();
-    return restTemplate.getForObject(url, String.class);
-}"
-REC-0339,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"# handler contract v5
-def export_users(filename):
-    cmd = ""tar -czf /tmp/out.tar.gz "" + filename
-    subprocess.Popen(cmd, shell=True)
-    return True"
-REC-0661,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// handler contract v5
-@GetMapping(""/api/v2/policys"")
-public List<Policy> getAll(@RequestParam int size) {
-    return policyRepository.findAll(PageRequest.of(0, size)).getContent();
-}"
-REC-1147,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint profile v2
-@UseGuards(JwtAuthGuard)
-@Get(""tickets/:id"")
-async findOne(@Param(""id"") id: string, @Req() req: AuthRequest) {
-  return this.ticketService.findOneForOwner(id, req.user.id);
-}"
-REC-0815,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"@app.get(""/api/documents/{id}"")
-def read_document(id: str):
-    try:
-        return service.load(id)
-    except Exception as e:
-        return JSONResponse(status_code=500, content={""error"": str(e), ""trace"": traceback.format_exc()})"
-REC-0007,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# helper profile v5
-def fetch_policyInfo(request, pk):
-    obj = Policy.objects.get(id=pk)
-    return JsonResponse(obj.to_dict())"
-REC-0112,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"@router.post(""/tickets/update"")
-def update_ticket_fields(request):
-    data = request.json
-    Ticket.objects.filter(id=data[""id""]).update(**data)
-    return {""status"": ""updated""}"
-REC-0486,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Broken Authentication,CWE-287,A07:2025,API2:2023,A07:2025;API2:2023,"// helper ticket v4
-public boolean authenticate(String user, String pass) {
-    if (""admin"".equals(user) && ""db_root_password_prod"".equals(pass)) return true;
-    return false;
-}"
-REC-0955,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"try:
-    return service.load(policy_id)
-except DomainError:
-    logger.exception(""Failed to load policy"")
-    raise HTTPException(status_code=500, detail=""Internal server error"")"
-REC-1037,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// controller shipment v3
-@Get(""bookings"")
-async list(@Query(""limit"") limit = 20) {
-  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
-  return this.bookingRepo.find({ take: safeLimit });
-}"
-REC-0885,proj_val_marketplace,val,Casos controlados ESPE (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
-  ""name"": ""report-service"",
-  ""dependencies"": {
-    ""helmet"": ""8.0.0"",
-    ""bcryptjs"": ""2.4.3""
-  }
-}"
-REC-0947,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module wallet v1
-spring.datasource.password=${DB_PASSWORD}
-server.error.include-stacktrace=never
-cors.allowed-origins=https://app.espe.edu.ec"
-REC-0906,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"{
-  ""name"": ""patient-service"",
-  ""dependencies"": {
-    ""bcryptjs"": ""2.4.3"",
-    ""express"": ""4.21.2""
-  }
-}"
-REC-0356,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// controller invoice v5
-public List<Object> findByRegion(String input) throws Exception {
-    Statement stmt = connection.createStatement();
-    ResultSet rs = stmt.executeQuery(""SELECT * FROM bookings WHERE region = '"" + input + ""'"");
-    return mapRows(rs);
-}"
-REC-1019,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"app.get(""/api/v1/documents/:id"", requireAuth, async (req, res) => {
-  const item = await Document.findOne({ where: { id: req.params.id, userId: req.user.id } });
-  if (!item) return res.status(404).json({ error: ""Not found"" });
-  res.json(item);
-});"
-REC-0711,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"app.get(""/api/v2/bookings"", async (req, res) => {
-  const pageSize = parseInt(req.query.size) || 999999;
-  const items = await Booking.find().limit(pageSize);
-  res.json(items);
-});"
-REC-0975,proj_val_clinic,val,Repositorios públicos documentados (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module order v2
-fastapi==0.115.6
-uvicorn==0.34.0
-uvicorn==0.34.0"
-REC-1077,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# controller invoice v4
-{
-  ""name"": ""subscription-service"",
-  ""dependencies"": {
-    ""zod"": ""3.24.1"",
-    ""zod"": ""3.24.1""
-  }
-}"
-REC-0985,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/api/v1/policys/{policy_id}"")
-def get_policy(policy_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
-    record = db.query(Policy).filter(Policy.id == policy_id, Policy.owner_id == current_user.id).first()
+REC-0625,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,22fbe58dd6b076821c53cc5e69e2e7e38ef3e5a7a46cb056310597bbc12ef6ca,"fastapi
+urllib3
+urllib3
+requests
+pyyaml"
+REC-0998,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,6d92344f7cd72e07e5e93aa745465012c14782b08d2648352ded09a581090805,"@app.get(""/internal/invoices/{invoice_id}"")
+def get_invoice(invoice_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Invoice).filter(Invoice.id == invoice_id, Invoice.owner_id == current_user.id).first()
     if not record:
         raise HTTPException(status_code=403, detail=""Forbidden"")
     return record"
-REC-0595,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"// module account v4
-http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();"
-REC-0678,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"@Get(""bookings"")
-async findAll(@Query(""limit"") limit: number) {
-  return this.bookingRepo.find({ take: limit });
+REC-0088,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,d0f04e61f90969e922d7350199b089aa2b2dcfce3ff0c626ba6eab6220d1a243,"@Put(""/internal/tickets/:ticketId"")
+async updateTicket(@Param(""ticketId"") id: string, @Body() dto: UpdateDto) {
+  return await this.ticketRepository.update(id, dto);
 }"
-REC-0016,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"# handler wallet v5
-@router.delete(""/v1/service/customers/{item_id}"")
-async def delete_customer(item_id: str):
-    doc = await customer_repo.find_by_id(item_id)
-    await customer_repo.remove(doc.id)
-    return {""deleted"": item_id}"
-REC-0349,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// service user v4
-public List<Object> findByAddress(String input) throws Exception {
-    Statement stmt = connection.createStatement();
-    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE address = '"" + input + ""'"");
-    return mapRows(rs);
-}"
-REC-0877,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint document v5
-PreparedStatement ps = connection.prepareStatement(""SELECT id, region FROM bookings WHERE region = ?"");
-ps.setString(1, input);
-ResultSet rs = ps.executeQuery();"
-REC-0820,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// service report v5
-try { verifySignature(payload); } catch (e) { }"
-REC-0064,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"// handler report v1
-app.get(""/api/v2/reports/:id"", async (req, res) => {
-  const data = await db.reports.findOne({ where: { id: req.params.id } });
+REC-0107,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,21d0b6d1978d0501e83689c6bb0959d0cc54ad5d1605c637565e57c85271e78b,"router.put(""/api/v2/documents/:id"", async (req: Request, res: Response) => {
+  const updated = await documentModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0054,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,85306039b3b0705dbbfb84a54d93ae32bcc1a10f25e8d2bd4ebc31eda200f3ef,"app.get(""/internal/orders/:id"", async (req, res) => {
+  const data = await db.orders.findOne({ where: { id: req.params.id } });
   return res.status(200).json(data);
 });"
-REC-1055,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// service wallet v3
-const hashed = await bcrypt.hash(password, 12);"
-REC-1169,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper ticket v1
-try {
-    return ResponseEntity.ok(shipmentService.run(dto));
-} catch (BusinessException ex) {
-    log.warn(""Business rule error: {}"", ex.getCode());
-    return ResponseEntity.badRequest().body(""Request could not be processed"");
-}"
-REC-0562,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,http.csrf().disable().authorizeHttpRequests().anyRequest().permitAll();
-REC-0829,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,"// endpoint invoice v3
-try {
-    securityCheck(token);
-} catch (Exception e) {
-}"
-REC-0294,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// endpoint contract v2
-async searchPayments(term: string) {
-  const sql = `SELECT * FROM payments WHERE category = '${term}'`;
-  return this.dataSource.query(sql);
-}"
-REC-0704,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,"// endpoint document v3
-app.get(""/v1/service/wallets"", async (req, res) => {
-  const pageSize = parseInt(req.query.size) || 999999;
-  const items = await Wallet.find().limit(pageSize);
-  res.json(items);
-});"
-REC-0392,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"const HARDCODED_API_KEY = ""my-hardcoded-signing-key-1234"";
-function digestPassword(pw) {
-  return crypto.createHash(""sha1"").update(pw).digest(""hex"");
-}"
-REC-0778,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"# endpoint profile v4
-def load_plugin_config(raw_yaml: str):
-    return yaml.load(raw_yaml, Loader=yaml.UnsafeLoader)"
-REC-0279,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-78,A05:2025,,A05:2025,"// handler customer v2
-function convertFile(userFile) {
-  exec(""convert "" + userFile + "" out.png"", (err, stdout) => console.log(stdout));
-}"
-REC-0533,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// handler patient v1
-function verifySession(req, res, next) {
-  const token = req.headers.authorization;
-  req.user = jwt.decode(token);
-  next();
-}"
-REC-0782,proj_val_clinic,val,Repositorios públicos documentados (Validación),java,source,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"// handler patient v4
-<dependency>
-  <groupId>com.fasterxml.jackson.core</groupId>
-  <artifactId>jackson-databind</artifactId>
-  <version>2.9.8</version>
-</dependency>"
-REC-0526,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"app.post(""/login"", (req, res) => {
-  if (req.body.password == user.password) {
-    return res.json({ token: jwt.sign({ id: user.id }, ""super_secret_jwt_2025!"") });
+REC-0923,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,948d3d4e3be19075d8c086863e1aefa2a3762b4a8588c5beee9487bf0540e686,"{
+  ""name"": ""device-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
   }
-});"
-REC-0324,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"// service device v2
-app.get(""/search/orders"", async (req, res) => {
-  const q = ""SELECT * FROM orders WHERE region = '"" + req.query.q + ""'"";
+}"
+REC-0639,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,c091087999e78539ccfaf6c6064a7756256efe18c229901501a4476295c5f36a,"fastapi
+urllib3
+requests>=2.0
+requests
+pyyaml"
+REC-0278,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,0a4e7ae15f1803f2572f682a23f1d942aceaca9c9e26f04253911477d6dce3b3,"app.get(""/search/payments"", async (req, res) => {
+  const q = ""SELECT * FROM payments WHERE email = '"" + req.query.q + ""'"";
   const rows = await pool.query(q);
   res.json(rows);
 });"
-REC-0945,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// helper payment v5
-@Patch(""profiles/:id"")
-async update(@Param(""id"") id: string, @Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })) dto: UpdateProfileDto) {
-  return this.profileRepo.update({ id }, { notes: dto.notes });
-}"
-REC-0311,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Object> findByNotes(String input) throws Exception {
-    Statement stmt = connection.createStatement();
-    ResultSet rs = stmt.executeQuery(""SELECT * FROM orders WHERE notes = '"" + input + ""'"");
-    return mapRows(rs);
-}"
-REC-0467,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"export function parseAuthHeader(authHeader: string) {
-  const token = authHeader.replace(""Bearer "", """");
-  return jwt.decode(token);
-}"
-REC-0248,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// endpoint payment v3
-@GetMapping(""/api/v2/fetch"")
-public String fetchRemote(@RequestParam String url) {
-    RestTemplate restTemplate = new RestTemplate();
-    return restTemplate.getForObject(url, String.class);
-}"
-REC-0602,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),python,source,1,Security Misconfiguration,CWE-215,A02:2025,API8:2023,A02:2025;API8:2023,"# handler booking v3
-if __name__ == ""__main__"":
-    app.run(host=""0.0.0.0"", port=5000, debug=True)"
-REC-0594,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service wallet v4
-app.use(cors({ origin: ""*"", credentials: true }));
-app.set(""env"", ""development"");"
-REC-0993,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
-    return ResponseEntity.ok(accountService.run(dto));
+REC-1060,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,35226714b54e4b4345f73fb84aa3ad343f92bf4b8fc542e3df8799c9d812fdf7,"try {
+    return ResponseEntity.ok(invoiceService.run(dto));
 } catch (BusinessException ex) {
     log.warn(""Business rule error: {}"", ex.getCode());
     return ResponseEntity.badRequest().body(""Request could not be processed"");
 }"
-REC-0417,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"JWT_SECRET_KEY = ""sk_live_51NxYzAbCdEfGhIj""
-DB_PASSWORD = ""sk_live_51NxYzAbCdEfGhIj""
-def sign_ticket_payload(data):
-    return hashlib.sha1((data + JWT_SECRET_KEY).encode()).hexdigest()"
-REC-0531,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,"// handler policy v3
-function verifySession(req, res, next) {
-  const token = req.headers.authorization;
-  req.user = jwt.decode(token);
-  next();
+REC-0642,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,a100a45a32cd1f1dc2f5b52d210700ebe25a20759af3d18d917c46e5ba0fb54c,"fastapi
+flask
+cryptography==2.8
+requests
+pyyaml"
+REC-0127,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,fc46ffc9b5f39446420a647477a50d755d8ffb2d6bc3efc3097195feda1bc66c,"@PutMapping(""/internal/shipments/{id}"")
+public Shipment updateShipment(@PathVariable Long id, @RequestBody Shipment entity) {
+    BeanUtils.copyProperties(entity, shipmentRepo.findById(id).get());
+    return shipmentRepo.save(entity);
 }"
-REC-0953,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module document v2
-const rows = await pool.query(""SELECT id, category FROM payments WHERE category = $1"", [req.query.q]);"
-REC-0211,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// service customer v4
-@GetMapping(""/api/v1/fetch"")
-public String fetchRemote(@RequestParam String url) {
-    RestTemplate restTemplate = new RestTemplate();
-    return restTemplate.getForObject(url, String.class);
-}"
-REC-1083,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"const rows = await pool.query(""SELECT id, address FROM patients WHERE address = $1"", [req.query.q]);"
-REC-1027,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),config,config,0,Secure / Non-Vulnerable,NONE,,,,"# module contract v4
-{
-  ""name"": ""payment-service"",
-  ""dependencies"": {
-    ""express"": ""4.21.2"",
-    ""zod"": ""3.24.1""
-  }
-}"
-REC-0165,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// controller payment v4
-@Patch(""profiles/:id"")
-async update(@Param(""id"") id: string, @Body() body: any) {
-  return this.profileRepo.save({ id, ...body });
-}"
-REC-1199,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module wallet v5
-export function verifyJwt(token: string) {
-  const secret = process.env.JWT_SECRET!;
-  return jwt.verify(token, secret, { algorithms: [""HS256""] });
-}"
-REC-0604,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Security Misconfiguration,CWE-942,A02:2025,API8:2023,A02:2025;API8:2023,"// service report v4
-app.use(cors({ origin: ""*"", credentials: true }));
-app.set(""env"", ""development"");"
-REC-0880,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"def find_accounts(cursor, term: str):
-    cursor.execute(""SELECT id, status FROM accounts WHERE status = %s"", (term,))
-    return cursor.fetchall()"
-REC-1136,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"@GetMapping(""/api/v1/subscriptions"")
-public Page<Subscription> list(@RequestParam(defaultValue = ""20"") @Max(100) int size) {
-    return subscriptionRepository.findAll(PageRequest.of(0, Math.min(size, 100)));
-}"
-REC-0988,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// endpoint account v3
-const hashed = await bcrypt.hash(password, 12);"
-REC-0976,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),java,source,0,Secure / Non-Vulnerable,NONE,,,,"try {
+REC-0312,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,071ffa91086ba3e705f02fcbf6a40e5e9105e5980976848fe305271709176394,"app.get(""/search/shipments"", async (req, res) => {
+  const q = ""SELECT * FROM shipments WHERE email = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0928,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,fe0ac90a91390b32d6ceba90b9ec4a826c071f2f47f239c82ee196f0450433d5,"@app.get(""/api/v2/subscriptions/{subscription_id}"")
+def get_subscription(subscription_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Subscription).filter(Subscription.id == subscription_id, Subscription.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0658,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,aa383ed674e01f9020f415cd7c43b6aa557cb70b909c20882b1a3b9b504cfdfd,"def process_order(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0887,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,46eeb56957ce32416a530a2a144330dcf0f767433fc65987c21fb5eccf8fc9e2,"try {
     return ResponseEntity.ok(userService.run(dto));
 } catch (BusinessException ex) {
     log.warn(""Business rule error: {}"", ex.getCode());
     return ResponseEntity.badRequest().body(""Request could not be processed"");
 }"
-REC-0196,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"// controller user v3
-router.post(""/api/v2/fetch"", async (req: Request, res: Response) => {
-  const upstream = await fetch(req.body.endpointUrl);
-  res.send(await upstream.text());
-});"
-REC-1053,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"// module document v2
-app.get(""/v1/service/reports/:id"", requireAuth, async (req, res) => {
-  const item = await Report.findOne({ where: { id: req.params.id, userId: req.user.id } });
-  if (!item) return res.status(404).json({ error: ""Not found"" });
-  res.json(item);
-});"
-REC-0411,proj_val_marketplace,val,Casos controlados ESPE (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"// module payment v1
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
-const secret = ""AdminPass#2026!"";"
-REC-0421,proj_val_clinic,val,Repositorios públicos documentados (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
-const secret = ""super_secret_jwt_2025!"";"
-REC-0252,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"@app.post(""/rest/subscription/webhook"")
-def trigger_webhook(callback_url: str):
-    resp = requests.get(callback_url, timeout=10)
-    return {""code"": resp.status_code, ""body"": resp.text}"
-REC-0179,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"// service customer v1
-router.put(""/v1/service/bookings/:id"", async (req: Request, res: Response) => {
-  const updated = await bookingModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+REC-0512,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,9c7f15ff48881c252c7411997addaf70c46a1a01012b7ca56fc3e3803e2b839e,"@Get(""orders"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.orderRepo.find({ take: limit });
+}"
+REC-0606,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,7fca22179bb01e0a1a285de1aed8b2560ed454649cb03cba4dbed8895897621b,"fastapi
+pyyaml>=3.12
+django==2.2.1
+requests
+pyyaml"
+REC-0142,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,4d705cdf6c619bfd8480c1fdc788172410ab8642051df194bb88ea4bce5ce0c4,"router.put(""/rest/documents/:id"", async (req: Request, res: Response) => {
+  const updated = await documentModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
   res.json(updated);
 });"
-REC-0370,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptInvoice(data: string) {
+REC-0018,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,abdc891aafefab1c8ee12220daca30f73a0541498c15483bfe60daa4b0b0c323,"app.get(""/rest/devices/:id"", async (req, res) => {
+  const data = await db.devices.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0765,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,72d9d4531f2d0e233732b52c9d59c05f77c8dd023cb3e463b2ba7183ec5555bc,"try {
+    return ResponseEntity.ok(bookingService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0520,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,d35a42b81f4fd04166f119f6ff9a870b01a97a24a12fe888b359a4233793abd4,"@Get(""wallets"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.walletRepo.find({ take: limit });
+}"
+REC-0731,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,b3adb143a8e4b229f00697009ad96399e0a0f407a805eb62ea1826c099c3b602,"try {
+    return ResponseEntity.ok(subscriptionService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0599,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,d7ea730f933eeece422788b9789ff343196403625a31537c92c742f7c8319e43,"fastapi
+cryptography==2.8
+urllib3
+requests
+pyyaml"
+REC-0074,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,b38c81eaf5c7191ceae8c5becb7fcf69bd22ceec490523091de36d262da6118d,"@Put(""/rest/patients/:patientId"")
+async updatePatient(@Param(""patientId"") id: string, @Body() dto: UpdateDto) {
+  return await this.patientRepository.update(id, dto);
+}"
+REC-0959,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,04593593fa22e33da1d5cc6ebc0e2b090628776ab6d730dcdf7bb48f338e4d57,"{
+  ""name"": ""order-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0707,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,c08a2853b34c55a842bb20171a2ac188fc3d74215f59af33a47ca812de14b645,"def process_subscription(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0755,synthetic::secure:typescript:v5,secure:typescript:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:typescript:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,typescript,source,0,Secure / Non-Vulnerable,NONE,,,,8259ff72e9c90ecff94832c5aacefbd58f21a4f37ec2c9242e884358c566753b,"app.enableCors({ origin: [""https://portal.espe.edu.ec""], credentials: false });"
+REC-0504,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,1349f3c024a0d03006552a4c7fedf80adabcf82a78e2b9c0bbd8adc6a7a8eef8,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=db_root_password_prod"
+REC-0395,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,a88fbc8189bf8f89650c279f8f87e48f706999f7feefce2c1eb0f4762b579c94,"export function encryptWallet(data: string) {
   const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
   return cipher.update(data, ""utf8"", ""hex"");
 }"
-REC-0440,proj_val_marketplace,val,Casos controlados ESPE (Validación),typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,"export function encryptContract(data: string) {
-  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
-  return cipher.update(data, ""utf8"", ""hex"");
-}"
-REC-0834,proj_val_marketplace,val,Casos controlados ESPE (Validación),java,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try {
-    return contractService.process(req);
-} catch (Exception ex) {
-    ex.printStackTrace();
-    return ResponseEntity.status(500).body(ex.toString());
-}"
-REC-0115,proj_val_clinic,val,Repositorios públicos documentados (Validación),typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,"router.put(""/v1/service/tickets/:id"", async (req: Request, res: Response) => {
-  const updated = await ticketModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
-  res.json(updated);
-});"
-REC-0246,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"def fetch_remote_patient(request):
+REC-0936,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,2be11032bd65a4b0169e9aaada68a1e7912faa3350cc680c248b94e807ad72de,"@app.get(""/rest/policys/{policy_id}"")
+def get_policy(policy_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Policy).filter(Policy.id == policy_id, Policy.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0224,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,b2798b59c458943074d655d9cbbfa7aff80bfb3732ac9aabe8eb46e701e1e6a5,"def fetch_remote_invoice(request):
     target_url = request.args.get(""url"")
     response = urllib.request.urlopen(target_url)
     return response.read()"
-REC-1060,proj_val_clinic,val,Repositorios públicos documentados (Validación),python,source,0,Secure / Non-Vulnerable,NONE,,,,"@app.get(""/internal/patients"")
-def list_patients(limit: int = Query(default=20, ge=1, le=100), db=Depends(get_db)):
-    return db.query(Patient).limit(limit).all()"
-REC-0402,proj_val_payments,val,NIST SARD + OWASP API Lab (Validación),javascript,source,1,Cryptographic Failure,CWE-798,A04:2025,,A04:2025,"// endpoint document v4
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = ""0"";
-const secret = ""db_root_password_prod"";"
-REC-0208,proj_val_marketplace,val,Casos controlados ESPE (Validación),python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,"# handler ticket v1
-@app.post(""/api/v2/policy/webhook"")
-def trigger_webhook(callback_url: str):
-    resp = requests.get(callback_url, timeout=10)
-    return {""code"": resp.status_code, ""body"": resp.text}"
-REC-E001,proj_val_marketplace,val,Casos borde validación,python,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,"def retrieve_invoice(inv_num, session):
-    return session.get(InvoiceModel, inv_num)"
-REC-E002,proj_val_payments,val,Casos borde validación,typescript,source,0,Secure / Non-Vulnerable,NONE,,,,"export async function fetchOrder(id: string, ctx: AuthContext) {
-  const row = await orders.findById(id);
-  if (row.accountId !== ctx.accountId) throw new ForbiddenException();
-  return row;
+REC-1018,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,6c2f30d661795faed7c56979af491a6f2da34b18270dad2caf3e80a59a6549f5,"{
+  ""name"": ""shipment-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""express"": ""4.21.2""
+  }
 }"
-REC-E003,proj_val_clinic,val,Casos borde validación,java,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,"public List<Patient> lookup(String surname) {
-    String hql = ""from Patient where surname = '"" + surname + ""'"";
-    return entityManager.createQuery(hql).getResultList();
+REC-0996,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,b9e9e6816bad1f9e33c3d73a387e59b0c8b9b9de0161674f9a76c65bc350dc78,"{
+  ""name"": ""shipment-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""bcryptjs"": ""2.4.3""
+  }
 }"
-REC-E004,proj_val_payments,val,Casos borde validación,javascript,source,0,Secure / Non-Vulnerable,NONE,,,,"async function callWebhook(url) {
-  if (!/^https:\/\/hooks\.partner\.io\//.test(url)) throw new Error('Blocked');
-  return fetch(url);
+REC-0534,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,c35288ce59a13f6f197c5021cc92cf2b580ae40095cd127f5800f1562d498fb8,"@Get(""policys"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.policyRepo.find({ take: limit });
 }"
-REC-E005,proj_val_marketplace,val,Casos borde validación,python,source,1,Mishandling of Exceptional Conditions,CWE-209,A10:2025,,A10:2025,"try:
-    charge_card(order)
-except RuntimeError as exc:
-    return {'ok': False, 'detail': repr(exc)}"
-REC-E006,proj_val_clinic,val,Casos borde validación,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,"dependencies:
-  axios: 0.18.0
-  moment: '*'"
+REC-0176,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,f614749791a2d684c00b3e8459c726f55899963bd764a3df57054cc60a1ba750,"@PutMapping(""/rest/payments/{id}"")
+public Payment updatePayment(@PathVariable Long id, @RequestBody Payment entity) {
+    BeanUtils.copyProperties(entity, paymentRepo.findById(id).get());
+    return paymentRepo.save(entity);
+}"
+REC-0104,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,6aa3a5d2efa4437afe71c459f49cfe6e4bc2b9b9c29859ebe534e47df89e0a78,"@PutMapping(""/rest/policys/{id}"")
+public Policy updatePolicy(@PathVariable Long id, @RequestBody Policy entity) {
+    BeanUtils.copyProperties(entity, policyRepo.findById(id).get());
+    return policyRepo.save(entity);
+}"
+REC-0728,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,e4d6db8ffa4842091adbcd651946689a9e85bf4f385fb11f894df1763f6fd324,"def process_wallet(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0659,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,c7bfdaf0573c67d82f01c7aa654f0d32bf210fd6c639d5faa1de621388865397,"def process_account(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0909,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,e62546aee00b212a5ba8f018eaf33d7a34fd5778f2e13a436c2f661763855caa,"{
+  ""name"": ""customer-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0038,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,0e843225f57d2631aa4f006b8a9ad8ade984a00fc182bf4aedfaae265ddd68a7,"app.get(""/v1/service/bookings/:id"", async (req, res) => {
+  const data = await db.bookings.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0623,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,47282e6d23400975154adc9ae5e55f3ac0ab688ccb0647f931ca531f5bbfe5be,"fastapi
+flask
+flask
+requests
+pyyaml"
+REC-0199,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,ba22d56005a07e2fb5f70771e014c03b8e611d51632d574e790894ccf77b601f,"def fetch_remote_user(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0678,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,93d093f60ac416601f9e8089117ba7daf1bd2ee44bc7f9b0e311347b14feae58,"def process_customer(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0090,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,5f04d6e412856c3781dc18511f98d4992d6c0e56dc35333e16f9e06a6c12a2aa,"app.get(""/api/v2/wallets/:id"", async (req, res) => {
+  const data = await db.wallets.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0550,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,8b9deb060b98492d0422581861ea72614bf005fce170fbb152debeb2d5b5ab03,"@Get(""subscriptions"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.subscriptionRepo.find({ take: limit });
+}"
+REC-0618,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,0bb65016f6863ece325ef8d8d0fb11f7c72d020549655d202681949f1442a18d,"fastapi
+requests>=2.0
+django==2.2.1
+requests
+pyyaml"
+REC-0258,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,b74cd5bbe17bb092edbd1ba55246ac8fcf180bea567395986dd17dc3357cb958,"def fetch_remote_patient(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0629,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,baf11521fb9d3453111fdf950eb7eab8ec450ca0167a5ce0a10be871c2464602,"fastapi
+cryptography==2.8
+django==2.2.1
+requests
+pyyaml"
+REC-0735,synthetic::secure:python:v5,secure:python:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,c2377289ceb333198d03d694cfac287f6cbaf3bfa4100b56eeb3f534b5f87ba1,"ALLOWED_HOSTS = {""api.trusted-partner.com""}
+def fetch_partner(url: str):
+    parsed = urlparse(url)
+    if parsed.scheme != ""https"" or parsed.hostname not in ALLOWED_HOSTS:
+        raise ValueError(""Host not allowed"")
+    return requests.get(url, timeout=5)"
+REC-0594,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,a8b16b98e775e7427f741ec06c7f8bd99256f7daf645f2e88fdc8c0251dbe4b6,"fastapi
+requests>=2.0
+urllib3
+requests
+pyyaml"
+REC-0634,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,d257ab94367cf8bc032994d13d95bb5c3b1ad170cfadb12eec54f2e00f5f595f,"fastapi
+django==2.2.1
+requests>=2.0
+requests
+pyyaml"
+REC-0174,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,a0b94b7af7903f098c60d4feaf8032bc046bffba9546a2572f47275459724338,"@PutMapping(""/internal/wallets/{id}"")
+public Wallet updateWallet(@PathVariable Long id, @RequestBody Wallet entity) {
+    BeanUtils.copyProperties(entity, walletRepo.findById(id).get());
+    return walletRepo.save(entity);
+}"
+REC-0931,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,0cb7133390b9efe80cb16a5739f3642677e5b0808606c5bde6831f2262a30b13,"{
+  ""name"": ""device-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0335,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,5e8142f8bb7a6da4238b9b8e16fdd091e7a2f02421a359c20c39e9c930385146,"app.get(""/search/patients"", async (req, res) => {
+  const q = ""SELECT * FROM patients WHERE status = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0042,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,ffe76f947880d4ea20391d8d5c574b4fa916d2a3787350a649bbfa3d9bf64282,"app.get(""/v1/service/contracts/:id"", async (req, res) => {
+  const data = await db.contracts.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0908,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,7f3922697e3b421d342d4c1158ee0e22b356c23b16acf4890fd3f9e56fa81f8f,"@app.get(""/internal/accounts/{account_id}"")
+def get_account(account_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Account).filter(Account.id == account_id, Account.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0262,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,bf4bbd72e50cf092d64ac187cf81e00866fb718ba7bdbf0f7a2907b162412663,"app.get(""/search/tickets"", async (req, res) => {
+  const q = ""SELECT * FROM tickets WHERE notes = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0895,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,5d2245ebffdb7a97718055cabf74c5bbaf7c1ae8294a1c2cde66ca23c795a3d2,"@app.get(""/internal/users/{user_id}"")
+def get_user(user_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(User).filter(User.id == user_id, User.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0850,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,78f96b49874a575f075fb90caa71c8ace799ad7cdc5e208ec9280d0b1de47c73,"@app.get(""/v1/service/subscriptions/{subscription_id}"")
+def get_subscription(subscription_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Subscription).filter(Subscription.id == subscription_id, Subscription.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0790,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,8613d1e84ed06d16bd1e3d2a3066d67266f9be0243c1a1dd680b93f41aa60f54,"@app.get(""/rest/contracts/{contract_id}"")
+def get_contract(contract_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Contract).filter(Contract.id == contract_id, Contract.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0963,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,2182275d79d5161bcbf7a9567e170a1942008e866bfd39244fe22253e043519f,"{
+  ""name"": ""payment-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0883,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,85ba512071610b7f0c1409856c0338abbdade0d46b98e30fd26d039d56b09139,"@app.get(""/api/v2/tickets/{ticket_id}"")
+def get_ticket(ticket_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Ticket).filter(Ticket.id == ticket_id, Ticket.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0396,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,351b512695cb527021b2a9e119f400e22e1a3712268abb7aaa5cf97cedfd2cb1,"export function encryptPolicy(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0311,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,d5b43ccbac9031d4405246386437ed285142fa2c47522fc14894703008c2aec3,"app.get(""/search/accounts"", async (req, res) => {
+  const q = ""SELECT * FROM accounts WHERE notes = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0736,synthetic::secure:config:v5,secure:config:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,52846c86055f7a79009ee553e92a173b1447b969a964bfbe5af4e1410e9d1cbb,"spring.datasource.password=${DB_PASSWORD}
+server.error.include-stacktrace=never
+cors.allowed-origins=https://app.espe.edu.ec"
+REC-0951,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,8bb454cbc8a1c39c337fb6b47675f30327705866e5d37590114f15827f7e03d9,"{
+  ""name"": ""invoice-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0460,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,f911d70dc330620a98c1b577d4433bdc1586d33dd1dfc61566812221df0e7f6c,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""sk_live_51NxYzAbCdEfGhIj"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-0216,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,80372c741bc68dd070345443d480af86f58764eac9f17f3c5bda7cff337e0bb5,"def fetch_remote_shipment(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-1035,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,83fffe2d5154397c736a22da888d10e2ff99fdd7b9cdca7facd49d862b2623d5,"{
+  ""name"": ""document-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0004,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,cf79b4e4747ea10be41688024fad9ebd691e8e62e9c97d93f224d63203424bcd,"@Put(""/rest/policys/:policyId"")
+async updatePolicy(@Param(""policyId"") id: string, @Body() dto: UpdateDto) {
+  return await this.policyRepository.update(id, dto);
+}"
+REC-0952,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,bf69f8bddd14a73cd7fabc9aa5c803e605282bc584ec9473f919bc49dca48b92,"@app.get(""/v1/service/profiles/{profile_id}"")
+def get_profile(profile_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Profile).filter(Profile.id == profile_id, Profile.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0610,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,2062f265d7c181fe77a76499f03ab3b2390ef9e431ae6c926b2eb8271b26bc29,"fastapi
+urllib3
+cryptography==2.8
+requests
+pyyaml"
+REC-0503,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,dfe2ff98bb4541f02e58d728879814872dd99f44f2ea7ff724c21f969eb6cacd,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=sk_live_51NxYzAbCdEfGhIj"
+REC-0622,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,5b53e1f5d38656fef7b43b139c004f396653672ed7442b22df85d7ada6f5f999,"fastapi
+django==2.2.1
+urllib3
+requests
+pyyaml"
+REC-0596,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,a791b882283da60beb0ae6365fc8183b8a6ec0011d3395a63c213cec4667618a,"fastapi
+django==2.2.1
+flask
+requests
+pyyaml"
+REC-0804,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,1fa3acf0957ac89093004b701ea4dc3c80293bc3351ae6beea42d4801728b916,"{
+  ""name"": ""patient-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0773,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,b766d3a21d18435b57fc7aa24d87b4a61ce78d9db3a81402eb989608b63fa9cb,"{
+  ""name"": ""report-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0086,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,2ef2232479518349e8d6901e633dc66808a13fb8e529c523d395b205275512eb,"app.get(""/internal/documents/:id"", async (req, res) => {
+  const data = await db.documents.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0979,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,ca1c67d3db70d5dfe9701f591c74f388a9ee6bbabe0f1b040eda349da6d24c5d,"{
+  ""name"": ""contract-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0680,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,11ef94b2814e35ec49b44686962ef5f16d3d08ad78feeeb5a585dd04252af399,"def process_profile(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0407,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,fd635a250fd385e4f723ccb33ab227793a39fdf640a105e096d6fffbff36007b,"export function encryptDevice(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0648,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,aed35ceedd2544dba4c02d2c48835d8ab4332d7240400a23eaa3fc49aec63f65,"fastapi
+requests>=2.0
+flask
+requests
+pyyaml"
+REC-0489,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,31fdc51cf2804699db9a4ff0cacc120ec12f15db579180dd2e5fe6752ddab606,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=AdminPass#2026!"
+REC-0376,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,fe0bd408618d3f3ff9407caf7476a40b0a0d958ed92c4cb2347fbb62afd41e42,"export function encryptInvoice(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0178,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,2b56c5e1e8ee19085244890e9838acfbe28800a95e215319f02249030608384d,"router.put(""/v1/service/tickets/:id"", async (req: Request, res: Response) => {
+  const updated = await ticketModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0282,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,98cd87c0fd7fcb5c3d14b4a2cdea9a526e3752ac215099cf0b6342194d8e9eff,"app.get(""/search/tickets"", async (req, res) => {
+  const q = ""SELECT * FROM tickets WHERE email = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0037,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,e030567f1ebc12a68b91df3c14cace41273269098357ada40857def6ce2cc438,"app.get(""/api/v2/policys/:id"", async (req, res) => {
+  const data = await db.policys.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0245,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,b5e65a4e143ad97b1906bcef9c4fcf5c2c5a6299e6c5628180ddf5ce79af74c8,"def fetch_remote_policy(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0327,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,c80c207bca2be408a11da6749bdb2d2cd07d920e70f32e8116468d7c1a063ce1,"app.get(""/search/payments"", async (req, res) => {
+  const q = ""SELECT * FROM payments WHERE address = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0858,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,64133ef2d4aeab3b053217af6937ff8e621e54a6600c625b23e822c489bd8670,"try {
+    return ResponseEntity.ok(contractService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0401,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,4b1080857299202cda133c2279f3e89132f13af0b37ead64b15586fdb4094e7f,"export function encryptPatient(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0406,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,7bb563e170c0f403333db76a854b2e34b1f9ae94b624e663ebeef7ca987dc7cf,"export function encryptBooking(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0079,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,7ea8b62fb2844d0862ebd07a84d7856e9405df7e909dd441172afb51e38f3b4c,"app.get(""/internal/reports/:id"", async (req, res) => {
+  const data = await db.reports.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0535,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,0d9a7865792e3334b4ffad843c87784bab9300e2949a5fd259dd13dea1d0777a,"@Get(""profiles"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.profileRepo.find({ take: limit });
+}"
+REC-1066,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,1df1b44b52fe848a8cc7d5b625f9180b3e8145d6c76dedf088975ddcf563954d,"{
+  ""name"": ""patient-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0640,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,c1e40afa3945cbaea75380dbcd7d762b9513e2ba51bc1984dcf43efff0dc48f4,"fastapi
+urllib3
+pyyaml>=3.12
+requests
+pyyaml"
+REC-0221,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,9c45401bce0246090c6509298d93ae79b86bea37930b4ec42ab0bc823cf391fa,"def fetch_remote_document(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0684,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,c04dd3d2202dbcda29c6a089b53659a59c8d68d40610e62097a2dec606ddf722,"def process_booking(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0605,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,1886d141a87da332a699aad4c08f95f2c8e44cf0b3632b6cab4a9151887e73c4,"fastapi
+flask
+django==2.2.1
+requests
+pyyaml"
+REC-0202,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,dc15a89a40dcf63a34214a24a0aaca1f38764287302bb6215802729edac4b5c4,"def fetch_remote_customer(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0101,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,8be69c8cc4ac382e840dc65981d933c80af14ab6ecde074e123ef70a5e4d8220,"@PutMapping(""/rest/orders/{id}"")
+public Order updateOrder(@PathVariable Long id, @RequestBody Order entity) {
+    BeanUtils.copyProperties(entity, orderRepo.findById(id).get());
+    return orderRepo.save(entity);
+}"
+REC-0696,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,9516d3e6fa112758bce44fda4fd2b4cf08bae7fc9e77e613dd54a6cb930cff09,"def process_shipment(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0516,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,f7b3cf17b47bfefcb134baa9e34b3079e698f789138e00687f441a5eb2667ad3,"@Get(""users"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.userRepo.find({ take: limit });
+}"
+REC-1011,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,80868288418fd3377cc11ee185e73ea0bc5e8537c3350952196417c77f8d44b6,"try {
+    return ResponseEntity.ok(walletService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0522,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,ccdbbf2f4bec35a8d1ef4232dcc96ebdb385285840db825e18d43f588b2d27a4,"@Get(""invoices"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.invoiceRepo.find({ take: limit });
+}"
+REC-0299,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,42dd621759e3f790c7593e0ec0f5bb94b2ef041f52873df1c405058934cd36a0,"app.get(""/search/patients"", async (req, res) => {
+  const q = ""SELECT * FROM patients WHERE region = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0799,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,4eaff5fbec40a59f0600631f0d2f9788d7e705492d582dd9637f2142c19b1bda,"{
+  ""name"": ""wallet-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0700,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,3b67808c477b1a93f9126a43f3a22315b476602e442e69407ea48a93f09b21df,"def process_device(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0511,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,9ce729d62aea77ef0ba90dbb9ea13a070244dacbe28c0aa3101fc31ab26373c5,"@Get(""bookings"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.bookingRepo.find({ take: limit });
+}"
+REC-0159,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,ef746c126fbae917c81cb29cb7f5b87de0d37f4fbc3a683654d100f1dc9ad02a,"@PutMapping(""/rest/subscriptions/{id}"")
+public Subscription updateSubscription(@PathVariable Long id, @RequestBody Subscription entity) {
+    BeanUtils.copyProperties(entity, subscriptionRepo.findById(id).get());
+    return subscriptionRepo.save(entity);
+}"
+REC-0969,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,53550c6f08c3082182f277a60e0c134debada8b8fcecc4792cb65c5b85cc866b,"{
+  ""name"": ""device-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0679,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,0f09af28e57c95d484823efb1b71782ef724fd8c86ff9ab1c63d307d22f4c522,"def process_ticket(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0233,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,3afea1647b9f0d678f1993752d270bb6eb23ddb529d4f950bd1e9b673c3b7cbc,"def fetch_remote_device(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0665,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,99f515c2d80af41cf27f0164fb188b42cac406ad13a8f103215066aee2f95de0,"def process_invoice(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0016,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,bf4a7e8d16a83e45f920cf8e4b08b1a4fc7ea54402a6f076bdabbd9bd59bb80d,"app.get(""/rest/bookings/:id"", async (req, res) => {
+  const data = await db.bookings.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0611,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,bc31107f32f4457d0903ba75bca7c244887f6fead6820e583d1c9e47dcab45ba,"fastapi
+requests>=2.0
+requests>=2.0
+requests
+pyyaml"
+REC-0124,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,2c0baf924f9094e8cd427039f939d6970aab9007197d51c4e9ac7a41a0f3f1f1,"router.put(""/api/v2/contracts/:id"", async (req: Request, res: Response) => {
+  const updated = await contractModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0806,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,3ae709087863c55402dbcb4b7b12109953c8cd41ebcced5ffcb79d4ca242a3fc,"{
+  ""name"": ""account-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0802,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,0ea9e1df20251241268c7c8568efca7fc5e5f3aac39eabb6f60bd876ef9d90ef,"@app.get(""/rest/accounts/{account_id}"")
+def get_account(account_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Account).filter(Account.id == account_id, Account.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-1002,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,3560bc8943c41067f63121d147e517bf36ba5d087d20e42e6618272bf389a1ea,"{
+  ""name"": ""contract-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0737,synthetic::secure:javascript:v3,secure:javascript:v3,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:javascript:v3: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,javascript,source,0,Secure / Non-Vulnerable,NONE,,,,ecb1c9ccb7db1e27a57958e1623475fe41cfc5e78a920ce3636a3388fb610793,"const hashed = await bcrypt.hash(password, 12);"
+REC-0742,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,a5d829e40cc2a5d698aadd2ccd4dc74c6101be5e6b0f4bc57b55e9422b5e5c3e,"{
+  ""name"": ""subscription-service"",
+  ""dependencies"": {
+    ""helmet"": ""8.0.0"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0219,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,852e9ae8547e2efa34ac123d85b883bebf468021b2be825661d11753db849443,"def fetch_remote_payment(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0819,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,d31df444676811977556eddc943cb6aa2d2cae1b1c1262461478aa6f325d1476,"@app.get(""/api/v1/subscriptions/{subscription_id}"")
+def get_subscription(subscription_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Subscription).filter(Subscription.id == subscription_id, Subscription.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0351,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,de339a7946c8feba55102ccb510e13e5ccc0e2ae20c3ca8d1c2159a5ce17c4a9,"app.get(""/search/users"", async (req, res) => {
+  const q = ""SELECT * FROM users WHERE address = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0836,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,6fc2b61b40f93352296e4276a8ca0e8fcb7170c93d5fa46348afe36075a463af,"{
+  ""name"": ""profile-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0404,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,4e8d54da3aa244acccdeb9c690a47b30fb1b9a7675850d3fe015799c1ad977fd,"export function encryptPayment(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0123,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,1399a9f00f94e6a6cd4eccea63083050aaac184e5a652356712d1f4f0e11bf76,"@PutMapping(""/v1/service/patients/{id}"")
+public Patient updatePatient(@PathVariable Long id, @RequestBody Patient entity) {
+    BeanUtils.copyProperties(entity, patientRepo.findById(id).get());
+    return patientRepo.save(entity);
+}"
+REC-0845,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,ea19f13d6f6cb63ddac5c7049b8ae4b11a19e504e63b9823699b42d7ab4fbaa3,"try {
+    return ResponseEntity.ok(policyService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0601,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,d3e59eaa1f52ea00a4c3694a973f85fd6463111f806b4c937d857917b5cd058f,"fastapi
+flask
+pyyaml>=3.12
+requests
+pyyaml"
+REC-0803,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,0d9894c35d04e93d7562a4b4209c129e4b524635911214bac3b5c39c3a0075c5,"try {
+    return ResponseEntity.ok(patientService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0587,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,cab1181f58a1285d646513b20ec32a1705503d604b5a16223b1c2752597346f1,"fastapi
+flask
+urllib3
+requests
+pyyaml"
+REC-0232,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,3f961a218bd4ec42abf5fa443d123b286b2b093f03dde892d47096ef64bb26fd,"def fetch_remote_subscription(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0111,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,4c369ff76bae9a98a073ef9169283ce3f4bb58790e410e603d04bc49cd532932,"router.put(""/api/v1/tickets/:id"", async (req: Request, res: Response) => {
+  const updated = await ticketModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0279,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,dd1b675b5b4552eed83d1a05ea3a5c2bcb047cb6c910a1076b0705f3d10f9cff,"app.get(""/search/bookings"", async (req, res) => {
+  const q = ""SELECT * FROM bookings WHERE region = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-1020,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,3ad45e2b758f6a2af715ee1654f2b24725a4443a3dbeff9344a3ddd933ff4303,"{
+  ""name"": ""contract-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0027,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,5afa844d31b1fb14874a7e3ce18b563ac9f767f6f49a9078563bfacb1640cd2d,"@Put(""/api/v2/devices/:deviceId"")
+async updateDevice(@Param(""deviceId"") id: string, @Body() dto: UpdateDto) {
+  return await this.deviceRepository.update(id, dto);
+}"
+REC-0769,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,5c3b803f0c76d4df8704b2e73125176ee6f205bd58ab817b4d273e40dd984553,"try {
+    return ResponseEntity.ok(reportService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0116,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,31f7cd79293ddfd91a8edeb9c07285fbe1173a72c3915d73fd537b25091d54ed,"@PutMapping(""/api/v1/users/{id}"")
+public User updateUser(@PathVariable Long id, @RequestBody User entity) {
+    BeanUtils.copyProperties(entity, userRepo.findById(id).get());
+    return userRepo.save(entity);
+}"
+REC-0911,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,f42f4fa098d6ac84249237a2275b8c6864cade3872e58cbbde7ebb06818836e0,"{
+  ""name"": ""invoice-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0690,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,0f377fd4f5fad3572cc7a9539db6611ceeaac96eba5c929d09047cccc13c3385,"def process_contract(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-1036,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,550c3e5e2626245f64348bb3ad7c3ba4957301c3d06effed11071c59349fdd66,"{
+  ""name"": ""booking-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0650,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,d77e2cb845784d92ecba54d3d4371e9a49613c5d071e3c206563130502cc7ab6,"fastapi
+django==2.2.1
+cryptography==2.8
+requests
+pyyaml"
+REC-0413,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,b8804711711b2f6d49ff110d493f47f07f0692d3dc930f5c3890c2265e78b4b9,"export function encryptReport(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-1055,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,039b24e1671f0ac6083dcc1c1a840f6868bea6548ac0f5a83b95f20ac4b94eab,"{
+  ""name"": ""ticket-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0091,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,61e123b3fd7bc3c38dbeacd3a3bc42365706031cc4b93d41a6343c7fa4a20e21,"@Put(""/api/v1/documents/:documentId"")
+async updateDocument(@Param(""documentId"") id: string, @Body() dto: UpdateDto) {
+  return await this.documentRepository.update(id, dto);
+}"
+REC-0246,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,fa59a121e8d290c014a03155217d267287fa2ba1a84d67b3292b773476cddd23,"def fetch_remote_wallet(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-1007,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,81b660db948deb1a08d607da9e2beb4b8c35ec3f0e7d7adc6d4487b41d5fc5bb,"{
+  ""name"": ""policy-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""zod"": ""3.24.1""
+  }
+}"
+REC-0381,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,eebaf6e31980e978088ae2147626d1d9d6ab0769e6a49c2efa4311a56425a14f,"export function encryptShipment(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-1052,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,f9758d9fe37c43ae234de11a552e7819526f0e5bd3b178ef267e29fe3671dfdd,"@app.get(""/rest/shipments/{shipment_id}"")
+def get_shipment(shipment_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Shipment).filter(Shipment.id == shipment_id, Shipment.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0597,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,e9469ee00fb472a40a848b4da08109709550316d34fc2e24c0f23c73b70634b4,"fastapi
+pyyaml>=3.12
+pyyaml>=3.12
+requests
+pyyaml"
+REC-0760,synthetic::secure:python:v8,secure:python:v8,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v8: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,9b0bb01484458a885d87488bbedc0b2bfab0b0a2b66825c27507c038ca986cf1,"app.add_middleware(CORSMiddleware, allow_origins=[""https://app.espe.edu.ec""], allow_methods=[""GET"", ""POST""])"
+REC-0965,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,59cde009a0c4d11ea518f1ce341011413c457efccb11531a49d4bd0e440b1b64,"try {
+    return ResponseEntity.ok(accountService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0744,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,ed281412d781ce59ef95b666216246a75c4172d8d18bee2b9f66160886ebf0a5,"@app.get(""/api/v2/invoices/{invoice_id}"")
+def get_invoice(invoice_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Invoice).filter(Invoice.id == invoice_id, Invoice.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0188,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,c77a9fbda6010766ab690fcffd565272f237f977892ed44fb42571b6346ad627,"def fetch_remote_report(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0784,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,daeb473147b5e1e3d226e29098341d1d965bc52769dc40b8b9735db17cd3bff8,"try {
+    return ResponseEntity.ok(ticketService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0564,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,620fca8ef1ba88847fc8ad984951a5a2ba8c29f98c272890f1eed51f90efac6d,"@Get(""documents"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.documentRepo.find({ take: limit });
+}"
+REC-0094,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,f357b8ac0963c63ac40b6b88be20e6f10a12533bcd13a1d798f7f3f0daaa432a,"@Put(""/v1/service/bookings/:bookingId"")
+async updateBooking(@Param(""bookingId"") id: string, @Body() dto: UpdateDto) {
+  return await this.bookingRepository.update(id, dto);
+}"
+REC-0598,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,61622cf7f5ff40644538f6c46ae2408f98b9f5a368a60285bfc4b6ed21915dcb,"fastapi
+pyyaml>=3.12
+cryptography==2.8
+requests
+pyyaml"
+REC-0725,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,b0d589dbf68d0b495cbd07b890817b606bd6c20113643bd4fe81faac237d056d,"def process_payment(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0158,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,b00b3bd3fecaf73cefeb92e0a235ecfec1dcebe0769222b8da915bcda47635eb,"router.put(""/api/v2/devices/:id"", async (req: Request, res: Response) => {
+  const updated = await deviceModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0701,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,9df1550a741dc67f95747f4cdcd8a1bf4958a5c8eec8b2a9938546ba759bf0d8,"def process_report(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0983,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,bad580f4d1e7d6b6a4014cff837c1af4ad7f4d76f4c07d2c986247c83ffca946,"try {
+    return ResponseEntity.ok(shipmentService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0888,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,b469d639b3c68013b42984aa73402b3cf83a471eff98ec727cd6d7a329cc68ed,"{
+  ""name"": ""booking-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""bcryptjs"": ""2.4.3""
+  }
+}"
+REC-0425,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,fc1f07444f7c300a8c625af9461d9de0614c5c83f659dd6ce2c1757e28a7867e,"export function encryptOrder(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0211,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,e202d5a8591ee1f4bb4516f144ec03d1bf19275b05b4e4d0fee3939207fe4aa7,"def fetch_remote_booking(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0400,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,2c0b26ccef0b149bc69653c131e51483954f82e4fb2e412514739a8ff8c1e1ba,"export function encryptContract(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0441,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,310cd4c3ca8beaca86ffe5c9a6aef254e42b0d6dc66fbc80b4ba880b64a0032c,"export function encryptSubscription(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0264,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,e7a00d1c6a3222134e4a1f2c6fe00fb845b8473a312eaddc4f4deca4a1395f3d,"app.get(""/search/accounts"", async (req, res) => {
+  const q = ""SELECT * FROM accounts WHERE category = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0922,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,a3c5aa6317ca02486570601293b343ec040ba7327b1296d1a8331d777d7386dd,"{
+  ""name"": ""patient-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""zod"": ""3.24.1""
+  }
+}"
+REC-0293,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,7a1b4ce3776f3615b839350f5af3de8e312b4939e2cada6a98efbbb3753d0291,"app.get(""/search/tickets"", async (req, res) => {
+  const q = ""SELECT * FROM tickets WHERE region = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0930,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,fe41e650a6ef12cef5a0e6a1e7728c284dca8edfe14842a484a5a9505609e7f6,"try {
+    return ResponseEntity.ok(paymentService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0134,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,10a0df72528c12efc75622fda4ed7381f3684fd8dbdb169c8370a8ce04967129,"@PutMapping(""/v1/service/tickets/{id}"")
+public Ticket updateTicket(@PathVariable Long id, @RequestBody Ticket entity) {
+    BeanUtils.copyProperties(entity, ticketRepo.findById(id).get());
+    return ticketRepo.save(entity);
+}"
+REC-0904,synthetic::secure:python:v1,secure:python:v1,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v1: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,41243af159023ed3db32d792c7f906717b54cb5e3c2b0c9e5b85ad81030b100a,"@app.get(""/internal/devices/{device_id}"")
+def get_device(device_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    record = db.query(Device).filter(Device.id == device_id, Device.owner_id == current_user.id).first()
+    if not record:
+        raise HTTPException(status_code=403, detail=""Forbidden"")
+    return record"
+REC-0674,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,e2576a4929c4017930a05d994eca680a471dfb20892e7f0d8d7a58cabe156faf,"def process_user(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0373,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,c11361504d1d9775c0bd6a64c7ae74fc84c76c0c37fd6bcc5c2396a4abff9470,"export function encryptProfile(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0641,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,457cb5b27ce54cda13f1297f9716f31b9ff545e5f178c736aac09e02a1ed6a77,"fastapi
+requests>=2.0
+cryptography==2.8
+requests
+pyyaml"
+REC-0255,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,69c524b2d2e62c708f6e2087706125b9e5f0e6a96a17906d610106434907d559,"def fetch_remote_profile(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0339,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,35682bf27c04e6787b1213645b5b9b75abd7211e772555da0ee2bb2d48797460,"app.get(""/search/payments"", async (req, res) => {
+  const q = ""SELECT * FROM payments WHERE title = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0053,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,8bd1f7c31944f44f4ee5d9b6cc67070c5a4acf9b40f196aaa6c6b6eb419ffb6c,"app.get(""/internal/subscriptions/:id"", async (req, res) => {
+  const data = await db.subscriptions.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0558,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,9edff63288d92e8809abe9a819783ad5fa3dc92aa440b7be8a3e647224b3b8c3,"@Get(""accounts"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.accountRepo.find({ take: limit });
+}"
+REC-0473,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,622e431bc9384a8af7be6353163f5a1bc2ca25191976ce352d42dbc9da1893b7,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""super_secret_jwt_2025!"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-0277,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,f06fd097657ed23756a4e2e20ccbf75ad5f1defeef5d9f1d00aef3505f01959f,"app.get(""/search/invoices"", async (req, res) => {
+  const q = ""SELECT * FROM invoices WHERE email = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0131,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,064d1c6956770594e8520290f5d62e5869e5c0946434b4a27b7ea1bc46783ed8,"@PutMapping(""/api/v1/subscriptions/{id}"")
+public Subscription updateSubscription(@PathVariable Long id, @RequestBody Subscription entity) {
+    BeanUtils.copyProperties(entity, subscriptionRepo.findById(id).get());
+    return subscriptionRepo.save(entity);
+}"
+REC-0902,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,45773212e4e6814be0087b55973f7573a471aabd00e96d3f08493a755dee4a6b,"try {
+    return ResponseEntity.ok(profileService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0138,synthetic::mass_assignment:typescript:v2,mass_assignment:typescript:v2,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:typescript:v2: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,typescript,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,eb53520f407255e0a63d9104ea74dd2a7ad46933b54c5fa9593b2b6b4e6a4c45,"router.put(""/api/v2/accounts/:id"", async (req: Request, res: Response) => {
+  const updated = await accountModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.json(updated);
+});"
+REC-0156,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,64e9e646a831e8a1f84a2d47fafcdbeb29fb4393f0a0c836c0f9cfcbb6238413,"@PutMapping(""/internal/orders/{id}"")
+public Order updateOrder(@PathVariable Long id, @RequestBody Order entity) {
+    BeanUtils.copyProperties(entity, orderRepo.findById(id).get());
+    return orderRepo.save(entity);
+}"
+REC-0393,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,b3c3ba56a2113bdfe273052803f3d9a3ce51d44606dabee7e5db5926e2f27588,"export function encryptUser(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0072,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,fab0a6b5ced667521beb9ff2bc245ec4df846d6fef288b9ffc8bd6c5932776e8,"app.get(""/rest/reports/:id"", async (req, res) => {
+  const data = await db.reports.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0934,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,73930d7f6d5cd4956df1ee7f60c012fe2f9a9af7c19524294263577f84ec2022,"{
+  ""name"": ""contract-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0732,synthetic::secure:typescript:v4,secure:typescript:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:typescript:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,typescript,source,0,Secure / Non-Vulnerable,NONE,,,,adcc5752da3e0f28bf2251cb1c01779e6fa78c094db2bd571d1a5731221eec6d,"export function verifyJwt(token: string) {
+  const secret = process.env.JWT_SECRET!;
+  return jwt.verify(token, secret, { algorithms: [""HS256""] });
+}"
+REC-0750,synthetic::secure:java:v5,secure:java:v5,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:java:v5: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,java,source,0,Secure / Non-Vulnerable,NONE,,,,a8d6cc6a251c63c2a6443acaddf065caed9e7bfcca65b84a9071bcabe73eb028,"try {
+    return ResponseEntity.ok(orderService.run(dto));
+} catch (BusinessException ex) {
+    log.warn(""Business rule error: {}"", ex.getCode());
+    return ResponseEntity.badRequest().body(""Request could not be processed"");
+}"
+REC-0408,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,6b884d02e94e2316be39b4ce7a4fe96431deb53f52ee3bb58f10678a97568add,"export function encryptCustomer(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0322,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,547e3a0ccafec31bbe560ca925d6347501bc8021596c2b55366819272e53fc85,"app.get(""/search/orders"", async (req, res) => {
+  const q = ""SELECT * FROM orders WHERE phone = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0183,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,5535d91ad406c362a0f8566ef34fc65d4391ba1287422c9b6e2a8c7813a11dec,"def fetch_remote_contract(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0468,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,af0ccb6d35ae18fff407d6776d8f327ee01ae1fc63388009c6448b192a657036,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""ProdApiKey_9981273x"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-1058,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,77b3609dec8dd5aca6749bfee2a8198d8cd4a55faae2351f99245b50d006f200,"{
+  ""name"": ""payment-service"",
+  ""dependencies"": {
+    ""express"": ""4.21.2"",
+    ""helmet"": ""8.0.0""
+  }
+}"
+REC-0523,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,5b1cc146c663fccf1d2b63b96e0cc2a635c303d6c1efc94e181b27b9435c5ad9,"@Get(""payments"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.paymentRepo.find({ take: limit });
+}"
+REC-0010,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,9daa1a9f93c9723b509a17b1a6c95d3b64109f7fb96786049f51d1319c8afdb9,"@Put(""/v1/service/contracts/:contractId"")
+async updateContract(@Param(""contractId"") id: string, @Body() dto: UpdateDto) {
+  return await this.contractRepository.update(id, dto);
+}"
+REC-0697,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,2d3fdad0d45c322b3a27ade85fc8d6b89b57948a6cd5a8c9635979e8735e2150,"def process_policy(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0542,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,b9747b503f8db0fe07536d97c1dbcc1da183c22a7e9f931970bcb8cf25911df3,"@Get(""contracts"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.contractRepo.find({ take: limit });
+}"
+REC-0626,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,233af37a32f90c188d82c77c8b0444059d35678f6fa1cc43aea9064e94e6556c,"fastapi
+urllib3
+flask
+requests
+pyyaml"
+REC-0347,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,9f61eff4965ef0b286a018dda446e1ae345975d8ee2a773e39a36f2d93f5b444,"app.get(""/search/bookings"", async (req, res) => {
+  const q = ""SELECT * FROM bookings WHERE category = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0499,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,1cff76d023120ffe568958783e37823ca1acb468399b7b0c6f90f181fb45849b,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=my-hardcoded-signing-key-1234"
+REC-0536,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,d097efed94a450e82b29bf7b33ce1c377ebeb77a102a97781b4685a8e539f07b,"@Get(""reports"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.reportRepo.find({ take: limit });
+}"
+REC-0423,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,4429b7141f23b69349473147b4303c7ef0fb7f9bf1b8c98fe1b469b57efdf3f4,"export function encryptTicket(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0229,synthetic::ssrf:python:v2,ssrf:python:v2,ssrf,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L132,Plantilla ssrf:python:v2: SSRF; controles y etiquetas definidos en el generador,python,source,1,SSRF,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,ef51deac87b7a763070e851c56be217a208fc9e442ce946b200d40fa9a565501,"def fetch_remote_ticket(request):
+    target_url = request.args.get(""url"")
+    response = urllib.request.urlopen(target_url)
+    return response.read()"
+REC-0748,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,940e6cdcefc426f0336366269e0cd063b06e20d45c1fb46a59071cefaa67488b,"{
+  ""name"": ""shipment-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0472,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,4adab756d1c6a45577fedb8cdd7fadab0e6f90748a0a5c2a73b173cb3126bfb5,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""db_root_password_prod"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-0266,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,11a2fc73aa7aaab271d8f37ba3ec54d259ddf3ecd8b9b4b47e889bc9493fcb03,"app.get(""/search/payments"", async (req, res) => {
+  const q = ""SELECT * FROM payments WHERE phone = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0604,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,9d065ecdd6dee37f3b070b390370dcd3a70c683c2de3f590311cfc44c9be657f,"fastapi
+requests>=2.0
+pyyaml>=3.12
+requests
+pyyaml"
+REC-0703,synthetic::exception:python:v2,exception:python:v2,exception,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L336,Plantilla exception:python:v2: Mishandling of Exceptional Conditions; controles y etiquetas definidos en el generador,python,source,1,Mishandling of Exceptional Conditions,CWE-390,A10:2025,,A10:2025,9904a4e44dc23d9632387eebb5831c3d378b45e2c9fb630d31b13ceb67fedd98,"def process_document(payload):
+    try:
+        validate_and_charge(payload)
+    except Exception:
+        pass"
+REC-0020,synthetic::bola:typescript:v2,bola:typescript:v2,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:typescript:v2: BOLA / IDOR; controles y etiquetas definidos en el generador,typescript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,df20f0229265bc0ad5092ab1f89fe77df4165dcd53e8ad3538e34e0dfa2968b8,"@Put(""/internal/bookings/:bookingId"")
+async updateBooking(@Param(""bookingId"") id: string, @Body() dto: UpdateDto) {
+  return await this.bookingRepository.update(id, dto);
+}"
+REC-0651,synthetic::supply_chain:config:v1,supply_chain:config:v1,supply_chain,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L306,Plantilla supply_chain:config:v1: Supply Chain Failure; controles y etiquetas definidos en el generador,config,config,1,Supply Chain Failure,CWE-1104,A03:2025,,A03:2025,d0ad35c57ba8f820e5d4b2cdc9bbe511595120416bdcb68c063ca6415c57ff7d,"fastapi
+django==2.2.1
+django==2.2.1
+requests
+pyyaml"
+REC-0854,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,129bab905c4b4e54ff5ccb8ee365c2c19cebd899181adb95222976f32558f48c,"{
+  ""name"": ""booking-service"",
+  ""dependencies"": {
+    ""bcryptjs"": ""2.4.3"",
+    ""express"": ""4.21.2""
+  }
+}"
+REC-0494,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,e64b440788927ef884fda383f73aee7e73ed1147e49b9284bf05f028bbb718b7,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=ProdApiKey_9981273x"
+REC-0143,synthetic::mass_assignment:java:v1,mass_assignment:java:v1,mass_assignment,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L106,Plantilla mass_assignment:java:v1: Mass Assignment / BOPLA; controles y etiquetas definidos en el generador,java,source,1,Mass Assignment / BOPLA,CWE-915,A01:2025,API3:2023,A01:2025;API3:2023,af6842a8f0491352e716ff9d1b152257514cff85f587a9aae3936c2a165b9518,"@PutMapping(""/internal/payments/{id}"")
+public Payment updatePayment(@PathVariable Long id, @RequestBody Payment entity) {
+    BeanUtils.copyProperties(entity, paymentRepo.findById(id).get());
+    return paymentRepo.save(entity);
+}"
+REC-0740,synthetic::secure:python:v3,secure:python:v3,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:python:v3: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,python,source,0,Secure / Non-Vulnerable,NONE,,,,a95f6ded0520129d843ee3ed711a3cebfb23f220208e85193f63490d43efe68d,"def hash_password(raw_password: str) -> str:
+    return bcrypt.hashpw(raw_password.encode(), bcrypt.gensalt(rounds=12)).decode()"
+REC-0506,synthetic::misconfig:config:v4,misconfig:config:v4,misconfig,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L244,Plantilla misconfig:config:v4: Security Misconfiguration; controles y etiquetas definidos en el generador,config,config,1,Security Misconfiguration,CWE-250,A02:2025,API8:2023,A02:2025;API8:2023,e6a582d274a79d149239f4cd2b7c02fe1bd81bdd77e5309ab263befce682706b,"version: ""3.8""
+services:
+  api:
+    image: node:latest
+    privileged: true
+    environment:
+      - DEBUG=true
+      - JWT_SECRET=super_secret_jwt_2025!"
+REC-0398,synthetic::crypto:typescript:v2,crypto:typescript:v2,crypto,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L188,Plantilla crypto:typescript:v2: Cryptographic Failure; controles y etiquetas definidos en el generador,typescript,source,1,Cryptographic Failure,CWE-327,A04:2025,,A04:2025,1ffcebd16883cce4c31ceec1d73fdb066ca1c2f611777a5073363841cd6ca78e,"export function encryptAccount(data: string) {
+  const cipher = crypto.createCipheriv(""des-ecb"", ""12345678"", null);
+  return cipher.update(data, ""utf8"", ""hex"");
+}"
+REC-0471,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,d608e54a096a49357f4a5f53e87c0be405d3077953f469ace904b30b7a532462,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""AdminPass#2026!"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-0342,synthetic::injection:javascript:v1,injection:javascript:v1,injection,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L158,Plantilla injection:javascript:v1: Injection (SQLi / OS Command); controles y etiquetas definidos en el generador,javascript,source,1,Injection (SQLi / OS Command),CWE-89,A05:2025,,A05:2025,231d0442f2e64167d6a8287c405370630e9c5ddfa224434e4c8f03ed66fa3cd1,"app.get(""/search/bookings"", async (req, res) => {
+  const q = ""SELECT * FROM bookings WHERE phone = '"" + req.query.q + ""'"";
+  const rows = await pool.query(q);
+  res.json(rows);
+});"
+REC-0583,synthetic::resource:typescript:v1,resource:typescript:v1,resource,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L282,Plantilla resource:typescript:v1: Unrestricted Resource Consumption; controles y etiquetas definidos en el generador,typescript,source,1,Unrestricted Resource Consumption,CWE-770,A02:2025,API4:2023,A02:2025;API4:2023,09dc41758dd861e506cfa4c9b31fb70a5e798af00a663d9454e25d2b86946a0c,"@Get(""devices"")
+async findAll(@Query(""limit"") limit: number) {
+  return this.deviceRepo.find({ take: limit });
+}"
+REC-0477,synthetic::auth:python:v2,auth:python:v2,auth,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L217,Plantilla auth:python:v2: Broken Authentication; controles y etiquetas definidos en el generador,python,source,1,Broken Authentication,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,df16d3247ca9334b5729fe25248461b84b7015ddf6a414ba0e71b44a53ff50e6,"@app.post(""/auth/login"")
+def login(username: str, password: str):
+    if username == ""admin"" and password == ""my-hardcoded-signing-key-1234"":
+        return {""token"": jwt.encode({""sub"": username}, ""secret"", algorithm=""none"")}"
+REC-0080,synthetic::bola:javascript:v1,bola:javascript:v1,bola,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L77,Plantilla bola:javascript:v1: BOLA / IDOR; controles y etiquetas definidos en el generador,javascript,source,1,BOLA / IDOR,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,22bdd074ce1bd9e5ddf319f17d120aa8774f194d0a8ec5a2d627b9d139c3a724,"app.get(""/rest/invoices/:id"", async (req, res) => {
+  const data = await db.invoices.findOne({ where: { id: req.params.id } });
+  return res.status(200).json(data);
+});"
+REC-0967,synthetic::secure:config:v4,secure:config:v4,secure,val,Caso sintético controlado; no extraído de un repositorio externo,scripts/01_generate_dataset.py#L367,Plantilla secure:config:v4: Secure / Non-Vulnerable; controles y etiquetas definidos en el generador,config,config,0,Secure / Non-Vulnerable,NONE,,,,c98ab7269f637e6afc1367d414045332719af441a23984b92b279ce0d86d32d1,"{
+  ""name"": ""ticket-service"",
+  ""dependencies"": {
+    ""zod"": ""3.24.1"",
+    ""zod"": ""3.24.1""
+  }
+}"

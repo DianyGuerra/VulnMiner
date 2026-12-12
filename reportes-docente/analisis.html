@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VulnMiner — Reporte de Seguridad (productos-categorias-espam)</title>
+<style>
+  :root {
+    --primary: #1e3a5f; --teal: #0f766e; --bg: #f8fafc; --card: #ffffff;
+    --border: #e2e8f0; --text: #1e293b; --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--primary); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .kpi .val { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+  td.num, th.num { text-align: right; }
+  .finding-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .finding-id { font-weight: 800; color: var(--primary); margin-right: 8px; }
+  .svc-pill { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 8px; }
+  .file-loc { font-family: monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-card h3 { margin: 6px 0 10px; font-size: 16px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-left: 4px; }
+  .badge-crit { background: #fee2e2; color: #991b1b; }
+  .badge-high { background: #ffedd5; color: #9a3412; }
+  .badge-med { background: #fef3c7; color: #92400e; }
+  .badge-low { background: #e0f2fe; color: #075985; }
+  .badge-conf { background: #f1f5f9; color: #334155; }
+  .badge-status { background: #ede9fe; color: #5b21b6; }
+  .tags-row { margin-bottom: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-right: 6px; font-family: monospace; }
+  .tag-owasp { background: #1e3a5f; color: #fff; }
+  .tag-api { background: #0f766e; color: #fff; }
+  .tag-cwe { background: #e2e8f0; color: #1e293b; }
+  .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; margin: 0 0 10px; }
+  ul.signals { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>VulnMiner — Reporte de Análisis de Seguridad en Microservicios</h1>
+    <p>Proyecto: <strong>productos-categorias-espam</strong> | Modelo ML: <strong>Logistic Regression (L2, C=2.0)</strong> | Generado: 2026-12-01 09:12:42</p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="val">1</div><div class="lbl">Microservicios</div></div>
+    <div class="kpi"><div class="val">32</div><div class="lbl">Archivos analizados</div></div>
+    <div class="kpi"><div class="val">46</div><div class="lbl">Bloques evaluados</div></div>
+    <div class="kpi"><div class="val">24</div><div class="lbl">Hallazgos potenciales</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2>Resumen por Microservicio</h2>
+      <table>
+        <thead><tr><th>Microservicio</th><th>Tecnologías</th><th class="num">Archivos</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><strong>productos-categorias-espam</strong></td><td>TypeScript / NestJS</td><td class='num'>32</td><td class='num'><strong>24</strong></td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Hallazgos por Categoría OWASP</h2>
+      <table>
+        <thead><tr><th>Categoría OWASP</th><th class="num">Hallazgos</th></tr></thead>
+        <tbody><tr><td><code>A01:2025</code></td><td class='num'><strong>2</strong></td></tr><tr><td><code>A03:2025</code></td><td class='num'><strong>19</strong></td></tr><tr><td><code>A10:2025</code></td><td class='num'><strong>6</strong></td></tr><tr><td><code>API1:2023</code></td><td class='num'><strong>2</strong></td></tr><tr><td><code>API3:2023</code></td><td class='num'><strong>3</strong></td></tr></tbody>
+      </table>
+      <p class="note">La confianza del modelo expresa la probabilidad estimada por el clasificador supervisado y es independiente de la severidad de impacto.</p>
+    </div>
+  </section>
+
+  <section style="margin-bottom:24px;">
+    <h2>Detalle de Hallazgos Potenciales</h2>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-001</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">package.json:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span> <span class="tag tag-api">API3:2023</span>
+            <span class="tag tag-cwe">CWE-915</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>{
+  &quot;name&quot;: &quot;products&quot;,
+  &quot;version&quot;: &quot;0.0.1&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;author&quot;: &quot;&quot;,
+  &quot;private&quot;: true,
+  &quot;license&quot;: &quot;UNLICENSED&quot;,
+  &quot;scripts&quot;: {
+    &quot;build&quot;: &quot;nest build&quot;,
+    &quot;format&quot;: &quot;prettier --write \&quot;src/**/*.ts\&quot; \&quot;test/**/*.ts\&quot;&quot;,
+    &quot;start&quot;: &quot;nest start&quot;,
+    &quot;start:dev&quot;: &quot;nest start --watch&quot;,
+    &quot;start:debug&quot;: &quot;nest start --debug --watch&quot;,
+    &quot;start:prod&quot;: &quot;node dist/main&quot;,
+    &quot;lint&quot;: &quot;eslint \&quot;{src,apps,libs,test}/**/*.ts\&quot; --fix&quot;,
+    &quot;test&quot;: &quot;jest&quot;,
+    &quot;test:watch&quot;: &quot;jest --watch&quot;,
+    &quot;test:cov&quot;: &quot;jest --coverage&quot;,
+    &quot;test:debug&quot;: &quot;node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand&quot;,
+    &quot;test:e2e&quot;: &quot;jest --config ./test/jest-e2e.json&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@nestjs/common&quot;: &quot;^11.0.1&quot;,
+    &quot;@nestjs/config&quot;: &quot;^4.0.4&quot;,
+    &quot;@nestjs/core&quot;: &quot;^11.0.1&quot;,
+    &quot;@nestjs/jwt&quot;: &quot;^11.0.2&quot;,
+    &quot;@nestjs/mapped-types&quot;: &quot;*&quot;,
+    &quot;@nestjs/passport&quot;: &quot;^11.0.5&quot;,
+    &quot;@nestjs/platform-express&quot;: &quot;^11.0.1&quot;,
+    &quot;@nestjs/throttler&quot;: &quot;^6.5.0&quot;,
+    &quot;@nestjs/typeorm&quot;: &quot;^11.0.1&quot;,
+    &quot;class-transformer&quot;: &quot;^0.5.1&quot;,
+    &quot;class-validator&quot;: &quot;^0.15.1&quot;,
+    &quot;helmet&quot;: &quot;^8.2.0&quot;,
+    &quot;passport&quot;: &quot;^0.7.0&quot;,
+    &quot;passport-jwt&quot;: &quot;^4.0.1&quot;,
+    &quot;pg&quot;: &quot;^8.21.0&quot;,
+    &quot;reflect-metadata&quot;: &quot;^0.2.2&quot;,
+    &quot;rxjs&quot;: &quot;^7.8.1&quot;,
+    &quot;typeorm&quot;: &quot;^1.0.0&quot;,
+    &quot;uuid&quot;: &quot;^14.0.0&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@eslint/eslintrc&quot;: &quot;^3.2.0&quot;,
+    &quot;@eslint/js&quot;: &quot;^9.18.0&quot;,
+    &quot;@nestjs/cli&quot;: &quot;^11.0.0&quot;,
+    &quot;@nestjs/schematics&quot;: &quot;^11.0.0&quot;,
+    &quot;@nestjs/testing&quot;: &quot;^11.0.1&quot;,
+    &quot;@types/express&quot;: &quot;^5.0.0&quot;,
+    &quot;@types/jest&quot;: &quot;^30.0.0&quot;,
+    &quot;@types/node&quot;: &quot;^24.0.0&quot;,
+    &quot;@types/passport-jwt&quot;: &quot;^4.0.1&quot;,
+    &quot;@types/supertest&quot;: &quot;^7.0.0&quot;,
+    &quot;@types/uuid&quot;: &quot;^10.0.0&quot;,
+    &quot;eslint&quot;: &quot;^9.18.0&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^10.0.1&quot;,
+    &quot;eslint-plugin-prettier&quot;: &quot;^5.2.2&quot;,
+    &quot;globals&quot;: &quot;^17.0.0&quot;,
+    &quot;jest&quot;: &quot;^30.0.0&quot;,
+    &quot;prettier&quot;: &quot;^3.4.2&quot;,
+    &quot;source-map-support&quot;: &quot;^0.5.21&quot;,
+    &quot;supertest&quot;: &quot;^7.0.0&quot;,
+    &quot;ts-jest&quot;: &quot;^29.2.5&quot;,
+    &quot;ts-loader&quot;: &quot;^9.5.2&quot;,
+    &quot;ts-node&quot;: &quot;^10.9.2&quot;,
+    &quot;tsconfig-paths&quot;: &quot;^4.2.0&quot;,
+    &quot;typescript&quot;: &quot;^5.7.3&quot;,
+    &quot;typescript-eslint&quot;: &quot;^8.20.0&quot;
+  },
+  &quot;jest&quot;: {
+    &quot;moduleFileExtensions&quot;: [
+      &quot;js&quot;,
+      &quot;json&quot;,
+      &quot;ts&quot;
+    ],
+    &quot;rootDir&quot;: &quot;src&quot;,
+    &quot;testRegex&quot;: &quot;.*\\.spec\\.ts$&quot;,
+    &quot;transform&quot;: {
+      &quot;^.+\\.(t|j)s$&quot;: &quot;ts-jest&quot;
+    },
+    &quot;collectCoverageFrom&quot;: [
+      &quot;**/*.(t|j)s&quot;
+    ],
+    &quot;coverageDirectory&quot;: &quot;../coverage&quot;,
+    &quot;testEnvironment&quot;: &quot;node&quot;
+  }
+}</code></pre>
+              <ul class="signals"><li>Dependencia sin versión fijada, versión obsoleta o carga insegura</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-002</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\app.controller.spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { AppController } from &#x27;./app.controller&#x27;;
+import { AppService } from &#x27;./app.service&#x27;;
+
+describe(&#x27;AppController&#x27;, () =&gt; {
+  let appController: AppController;
+
+  beforeEach(async () =&gt; {
+    const app: TestingModule = await Test.createTestingModule({
+      controllers: [AppController],
+      providers: [AppService],
+    }).compile();
+
+    appController = app.get&lt;AppController&gt;(AppController);
+  });
+
+  describe(&#x27;root&#x27;, () =&gt; {
+    it(&#x27;should return &quot;Hello World!&quot;&#x27;, () =&gt; {
+      expect(appController.getHello()).toBe(&#x27;Hello World!&#x27;);
+    });
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-003</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\app.controller.ts:8</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.79</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get()
+  getHello(): string {
+    return this.appService.getHello();
+  }
+}</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-004</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\app.module.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span> <span class="tag tag-api">API3:2023</span>
+            <span class="tag tag-cwe">CWE-915</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Module } from &#x27;@nestjs/common&#x27;;
+import { ConfigModule, ConfigService } from &#x27;@nestjs/config&#x27;;
+import { TypeOrmModule } from &#x27;@nestjs/typeorm&#x27;;
+import { ThrottlerModule, ThrottlerGuard } from &#x27;@nestjs/throttler&#x27;;
+import { APP_GUARD } from &#x27;@nestjs/core&#x27;;
+import { CategoryModule } from &#x27;./category/category.module&#x27;;
+import { ProductModule } from &#x27;./product/product.module&#x27;;
+import { JwtModule } from &#x27;@nestjs/jwt&#x27;;
+
+@Module({
+  imports: [
+    // Carga automática del archivo .env
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: &#x27;.env&#x27;,
+    }),
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) =&gt; ({
+        type: &#x27;postgres&#x27;,
+        host: configService.get&lt;string&gt;(&#x27;DB_HOST&#x27;),
+        port: configService.get&lt;number&gt;(&#x27;DB_PORT&#x27;),
+        username: configService.get&lt;string&gt;(&#x27;DB_USER&#x27;),
+        password: configService.get&lt;string&gt;(&#x27;DB_PASS&#x27;),
+        database: configService.get&lt;string&gt;(&#x27;DB_NAME&#x27;),
+        autoLoadEntities: true,
+        synchronize: true, // solo desarrollo; en producción usar migraciones
+      }),
+      inject: [ConfigService],
+    }),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000, // 1 minuto
+        limit: 50, // 100 peticiones por IP por minuto
+      },
+    ]),
+    // JWT registrado globalmente para que cualquier módulo pueda usarlo
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) =&gt; ({
+        secret: config.get(&#x27;JWT_SECRET&#x27;),
+        signOptions: { expiresIn: &#x27;10m&#x27; },
+      }),
+      inject: [ConfigService],
+    }),
+    CategoryModule,
+    ProductModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard, // rate limiting en toda la aplicación
+    },
+  ],
+})
+export class AppModule {}</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-005</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\auth\auth.module.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Module } from &#x27;@nestjs/common&#x27;;
+import { PassportModule } from &#x27;@nestjs/passport&#x27;;
+import { JwtModule } from &#x27;@nestjs/jwt&#x27;;
+import { ConfigModule, ConfigService } from &#x27;@nestjs/config&#x27;;
+import { JwtStrategy } from &#x27;./jwt.strategy&#x27;;
+
+
+@Module({
+  imports: [
+    PassportModule.register({ defaultStrategy: &#x27;jwt&#x27; }),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) =&gt; ({
+        secret: config.get(&#x27;JWT_SECRET&#x27;),
+        signOptions: { expiresIn: &#x27;10m&#x27; },
+      }),
+      inject: [ConfigService],
+    }),
+  ],
+  providers: [JwtStrategy],
+  exports: [PassportModule, JwtModule, JwtStrategy],
+})
+export class AuthModule {}</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-006</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\auth\guards\roles.guard.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Injectable, CanActivate, ExecutionContext } from &#x27;@nestjs/common&#x27;;
+import { Reflector } from &#x27;@nestjs/core&#x27;;
+import { ROLES_KEY } from &#x27;../decorators/roles.decorator&#x27;;
+import { UserRole } from &#x27;../roles.enum&#x27;;
+
+@Injectable()
+export class RolesGuard implements CanActivate {
+  constructor(private reflector: Reflector) {}
+
+  canActivate(context: ExecutionContext): boolean {
+    const requiredRoles = this.reflector.getAllAndOverride&lt;UserRole[]&gt;(ROLES_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (!requiredRoles) {
+      return true;
+    }
+    const { user } = context.switchToHttp().getRequest();
+    return requiredRoles.some((role) =&gt; user?.role === role);
+  }
+}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-007</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\auth\jwt.strategy.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Injectable } from &#x27;@nestjs/common&#x27;;
+import { PassportStrategy } from &#x27;@nestjs/passport&#x27;;
+import { ExtractJwt, Strategy } from &#x27;passport-jwt&#x27;;
+import { ConfigService } from &#x27;@nestjs/config&#x27;;
+
+@Injectable()
+export class JwtStrategy extends PassportStrategy(Strategy) {
+  constructor(config: ConfigService) {
+    const secret = config.get&lt;string&gt;(&#x27;JWT_SECRET&#x27;);
+    if (!secret) {
+      throw new Error(
+        &#x27;JWT_SECRET no está definido en las variables de entorno&#x27;,
+      );
+    }
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      ignoreExpiration: false,
+      secretOrKey: secret, // ahora es string seguro
+    });
+  }
+
+  async validate(payload: any) {
+    return { id: payload.sub, email: payload.email, role: payload.role };
+  }
+}</code></pre>
+              <ul class="signals"><li>Presencia de credenciales o clave secreta codificada en texto plano</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-008</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.controller.spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { CategoryController } from &#x27;./category.controller&#x27;;
+import { CategoryService } from &#x27;./category.service&#x27;;
+
+describe(&#x27;CategoryController&#x27;, () =&gt; {
+  let controller: CategoryController;
+
+  beforeEach(async () =&gt; {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [CategoryController],
+      providers: [CategoryService],
+    }).compile();
+
+    controller = module.get&lt;CategoryController&gt;(CategoryController);
+  });
+
+  it(&#x27;should be defined&#x27;, () =&gt; {
+    expect(controller).toBeDefined();
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-009</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.controller.ts:34</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.77</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get()
+  findAll() {
+    return this.categoryService.findAll();
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-010</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.controller.ts:39</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.99</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span> <span class="tag tag-api">API1:2023</span>
+            <span class="tag tag-cwe">CWE-639</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get(&#x27;:id&#x27;)
+  findOne(@Param(&#x27;id&#x27;) id: string) {
+    return this.categoryService.findOne(id);
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-011</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.module.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Module } from &#x27;@nestjs/common&#x27;;
+import { CategoryService } from &#x27;./category.service&#x27;;
+import { CategoryController } from &#x27;./category.controller&#x27;;
+import { TypeOrmModule } from &#x27;@nestjs/typeorm&#x27;;
+import { Category } from &#x27;./entities/category.entity&#x27;;
+import { Product } from &#x27;src/product/entities/product.entity&#x27;;
+import { AuthModule } from &#x27;src/auth/auth.module&#x27;;
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Category, Product]),AuthModule],
+  controllers: [CategoryController],
+  providers: [CategoryService],
+  exports: [CategoryService],
+})
+export class CategoryModule { }</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-012</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.service.spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { CategoryService } from &#x27;./category.service&#x27;;
+
+describe(&#x27;CategoryService&#x27;, () =&gt; {
+  let service: CategoryService;
+
+  beforeEach(async () =&gt; {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [CategoryService],
+    }).compile();
+
+    service = module.get&lt;CategoryService&gt;(CategoryService);
+  });
+
+  it(&#x27;should be defined&#x27;, () =&gt; {
+    expect(service).toBeDefined();
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-013</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\category.service.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span> <span class="tag tag-api">API3:2023</span>
+            <span class="tag tag-cwe">CWE-915</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { ConflictException, Injectable, NotFoundException } from &#x27;@nestjs/common&#x27;;
+import { CreateCategoryDto } from &#x27;./dto/create-category.dto&#x27;;
+import { UpdateCategoryDto } from &#x27;./dto/update-category.dto&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Category } from &#x27;./entities/category.entity&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+
+@Injectable()
+export class CategoryService {
+
+  constructor(
+    @InjectRepository(Category)
+    private readonly categoryRepository: Repository&lt;Category&gt;,
+  ) { }
+
+
+
+  async create(createCategoryDto: CreateCategoryDto): Promise&lt;Category&gt; {
+
+    const name = createCategoryDto.name.trim().toLowerCase();
+    const exists = await this.categoryRepository.findOneBy({ name });
+    if (exists) {
+      throw new ConflictException(&#x27;Category already exists&#x27;);
+    }
+    createCategoryDto.name = name;
+    const category = this.categoryRepository.create(createCategoryDto);
+    return this.categoryRepository.save(category);
+  }
+
+  findAll(): Promise&lt;Category[]&gt; {
+    return this.categoryRepository.find();
+  }
+
+  async findOne(id: string): Promise&lt;Category&gt; {
+    const category = await this.categoryRepository.findOne({
+      where: { id }
+    })
+    if (!category) {
+      throw new NotFoundException(&#x27;Category not found&#x27;)
+    }
+    return category;
+  }
+
+  async update(id: string, updateCategoryDto: UpdateCategoryDto): Promise&lt;Category&gt; {
+    const category = await this.findOne(id);
+
+    if (updateCategoryDto.name &amp;&amp; updateCategoryDto.name !== category.name) {
+      const duplicate = await this.categoryRepository.findOneBy({ name: updateCategoryDto.name })
+      if (duplicate) throw new ConflictException(&#x27;Category already exists&#x27;)
+    }
+
+    Object.assign(category, updateCategoryDto);
+
+    return this.categoryRepository.save(category);
+  }
+
+
+  async remove(id: string): Promise&lt;void&gt; {
+    const category = await this.findOne(id);
+    await this.categoryRepository.remove(category)
+  }
+}</code></pre>
+              <ul class="signals"><li>Asignación directa de propiedades desde el cuerpo de la solicitud</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-014</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\dto\create-category.dto.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { IsString, IsOptional, MaxLength, Matches } from &#x27;class-validator&#x27;;
+
+export class CreateCategoryDto {
+
+    @IsString()
+    @MaxLength(30)
+    @Matches(/^[a-zA-Z0-9\s\-_]+$/,
+        { message: &#x27;El nombre solo puede contener letras, números, espacios, guiones y guiones bajos&#x27; }
+    )
+    name: string;
+
+
+    @IsString()
+    @IsOptional()
+    @MaxLength(250, { message: &#x27;La descripción no puede exceder los 250 caracteres&#x27; })
+    description?: string;
+}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-015</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\category\entities\category.entity.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Product } from &#x27;src/product/entities/product.entity&#x27;;
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from &#x27;typeorm&#x27;;
+
+@Entity(&#x27;categories&#x27;)
+export class Category {
+
+    @PrimaryGeneratedColumn(&#x27;uuid&#x27;)
+    id: string;
+
+    @Column({ unique: true, length: 30 })
+    name: string;
+
+    @Column({ length: 250 })
+    description?: string;
+
+    @Column(&#x27;bool&#x27;, { default: true })
+    isActive: boolean;
+
+    @OneToMany(() =&gt; Product, (product) =&gt; product.category)
+    products: Product[];
+}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-016</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\dto\create-product.dto.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { IsNumber, IsOptional, IsString, IsUrl, IsUUID, Matches, MaxLength, Min } from &quot;class-validator&quot;;
+
+export class CreateProductDto {
+
+    @IsString()
+    @MaxLength(30, { message: &#x27;El nombre no puede exceder los 30 caracteres&#x27; })
+    @Matches(/^[a-zA-Z0-9\s\-_]+$/,
+        { message: &#x27;El nombre solo puede contener letras, números, espacios, guiones y guiones bajos&#x27; }
+    )
+    name: string;
+
+    @IsString()
+    @MaxLength(250, { message: &#x27;La descripción no puede exceder los 250 caracteres&#x27; })
+    @IsOptional()
+    description?: string;
+
+    @IsNumber({ maxDecimalPlaces: 2 })
+    @Min(0, { message: &#x27;El precio no puede ser negativo&#x27; })
+    price: number;
+
+    @IsNumber()
+    @Min(0, { message: &#x27;El stock no puede ser negativo&#x27; })
+    stock: number;
+
+    @IsUUID()
+    categoryId: string;
+
+    @IsUrl()
+    @IsOptional()
+    imageUrl?: string;
+}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-017</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\entities\product.entity.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Category } from &quot;src/category/entities/category.entity&quot;;
+import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from &quot;typeorm&quot;;
+
+@Entity(&#x27;products&#x27;)
+export class Product {
+
+    @PrimaryGeneratedColumn(&#x27;uuid&#x27;)
+    id: string;
+
+    @Column({ unique: true, length: 30 })
+    name: string;
+
+    @Column({ length: 250 })
+    description?: string;
+
+    @Column(&#x27;bool&#x27;, { default: true })
+    isActive: boolean;
+
+    @Column({ type: &#x27;decimal&#x27;, precision: 10, scale: 2, default: 0 })
+    price: number;
+
+    @Column({ type: &#x27;int&#x27;, default: 0 })
+    stock: number;
+
+    @Column({ nullable: true })
+    imageUrl?: string;
+
+    @ManyToOne(() =&gt; Category, (category) =&gt; category.products, { nullable: true })
+    @JoinColumn({ name: &#x27;category_id&#x27; })
+    @Index()
+    category: Category;
+}</code></pre>
+              <ul class="signals"><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-018</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.controller.spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { ProductController } from &#x27;./product.controller&#x27;;
+import { ProductService } from &#x27;./product.service&#x27;;
+
+describe(&#x27;ProductController&#x27;, () =&gt; {
+  let controller: ProductController;
+
+  beforeEach(async () =&gt; {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [ProductController],
+      providers: [ProductService],
+    }).compile();
+
+    controller = module.get&lt;ProductController&gt;(ProductController);
+  });
+
+  it(&#x27;should be defined&#x27;, () =&gt; {
+    expect(controller).toBeDefined();
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Media">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-019</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.controller.ts:34</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-med">Media</span>
+              <span class="badge badge-conf">Confianza ML: 0.76</span>
+              <span class="badge badge-status">Pendiente de revisión</span>
+            </div>
+          </div>
+          <h3>Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">Pendiente de revisión</span>
+            <span class="tag tag-cwe">No determinado</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get()
+  findAll() {
+    return this.productService.findAll();
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-020</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.controller.ts:39</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.99</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Autorización insuficiente a nivel de objeto (BOLA/IDOR) en endpoint</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A01:2025</span> <span class="tag tag-api">API1:2023</span>
+            <span class="tag tag-cwe">CWE-639</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>  @Get(&#x27;:id&#x27;)
+  findOne(@Param(&#x27;id&#x27;) id: string) {
+    return this.productService.findOne(+id);
+  }</code></pre>
+              <ul class="signals"><li>Definición de endpoint REST expuesto</li><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>Permite el acceso o modificación no autorizada de recursos y datos de otros usuarios.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Verificar explícitamente la identidad y los permisos del sujeto sobre cada recurso (validación de propiedad y control basado en roles) en el servidor antes de ejecutar la operación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-021</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.module.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 0.99</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Module } from &#x27;@nestjs/common&#x27;;
+import { ProductService } from &#x27;./product.service&#x27;;
+import { ProductController } from &#x27;./product.controller&#x27;;
+import { TypeOrmModule } from &#x27;@nestjs/typeorm&#x27;;
+import { Product } from &#x27;./entities/product.entity&#x27;;
+import { CategoryModule } from &#x27;src/category/category.module&#x27;;
+import { AuthModule } from &#x27;src/auth/auth.module&#x27;;
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Product]), CategoryModule, AuthModule],
+  controllers: [ProductController],
+  providers: [ProductService],
+})
+export class ProductModule {}</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-022</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.service.spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { ProductService } from &#x27;./product.service&#x27;;
+
+describe(&#x27;ProductService&#x27;, () =&gt; {
+  let service: ProductService;
+
+  beforeEach(async () =&gt; {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [ProductService],
+    }).compile();
+
+    service = module.get&lt;ProductService&gt;(ProductService);
+  });
+
+  it(&#x27;should be defined&#x27;, () =&gt; {
+    expect(service).toBeDefined();
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-023</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">src\product\product.service.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Hallazgo potencial (requiere confirmación)</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Injectable } from &#x27;@nestjs/common&#x27;;
+import { CreateProductDto } from &#x27;./dto/create-product.dto&#x27;;
+import { UpdateProductDto } from &#x27;./dto/update-product.dto&#x27;;
+
+@Injectable()
+export class ProductService {
+  create(createProductDto: CreateProductDto) {
+    return &#x27;This action adds a new product&#x27;;
+  }
+
+  findAll() {
+    return `This action returns all product`;
+  }
+
+  findOne(id: number) {
+    return `This action returns a #${id} product`;
+  }
+
+  update(id: number, updateProductDto: UpdateProductDto) {
+    return `This action updates a #${id} product`;
+  }
+
+  remove(id: number) {
+    return `This action removes a #${id} product`;
+  }
+}</code></pre>
+              <ul class="signals"><li>Acceso a recurso mediante identificador en ruta o parámetro</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="finding-card" data-service="productos-categorias-espam" data-severity="Alta">
+          <div class="finding-head">
+            <div>
+              <span class="finding-id">HALLAZGO-024</span>
+              <span class="svc-pill">productos-categorias-espam</span>
+              <span class="file-loc">test\app.e2e-spec.ts:1</span>
+            </div>
+            <div class="finding-badges">
+              <span class="badge badge-high">Alta</span>
+              <span class="badge badge-conf">Confianza ML: 1.00</span>
+              <span class="badge badge-status">Requiere verificación manual</span>
+            </div>
+          </div>
+          <h3>Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas</h3>
+          <div class="tags-row">
+            <span class="tag tag-owasp">A03:2025</span><span class="tag tag-owasp">A10:2025</span>
+            <span class="tag tag-cwe">CWE-1104</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lbl">Evidencia técnica</p>
+              <pre><code>import { Test, TestingModule } from &#x27;@nestjs/testing&#x27;;
+import { INestApplication } from &#x27;@nestjs/common&#x27;;
+import request from &#x27;supertest&#x27;;
+import { App } from &#x27;supertest/types&#x27;;
+import { AppModule } from &#x27;./../src/app.module&#x27;;
+
+describe(&#x27;AppController (e2e)&#x27;, () =&gt; {
+  let app: INestApplication&lt;App&gt;;
+
+  beforeEach(async () =&gt; {
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    await app.init();
+  });
+
+  it(&#x27;/ (GET)&#x27;, () =&gt; {
+    return request(app.getHttpServer())
+      .get(&#x27;/&#x27;)
+      .expect(200)
+      .expect(&#x27;Hello World!&#x27;);
+  });
+
+  afterEach(async () =&gt; {
+    await app.close();
+  });
+});</code></pre>
+              <ul class="signals"><li>Patrón léxico-estructural detectado por el clasificador supervisado</li></ul>
+            </div>
+            <div>
+              <p class="lbl">Justificación de severidad</p>
+              <p>El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.</p>
+              <p class="lbl">Recomendación de remediación</p>
+              <p>Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.</p>
+            </div>
+          </div>
+        </article>
+
+  </section>
+
+  <section class="panel">
+    <h2>Categorías OWASP Declaradas Como No Evaluadas</h2>
+    <table>
+      <thead><tr><th>Código</th><th>Estándar</th><th>Categoría</th><th>Estado y justificación</th></tr></thead>
+      <tbody><tr><td><code>A06:2025</code></td><td>OWASP Top 10:2025</td><td>Diseño inseguro</td><td>No evaluada — Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código.</td></tr><tr><td><code>A08:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en la integridad del software o de los datos</td><td>No evaluada — Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue.</td></tr><tr><td><code>A09:2025</code></td><td>OWASP Top 10:2025</td><td>Fallas en el registro, alerta y monitoreo de seguridad</td><td>No evaluada — Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución.</td></tr><tr><td><code>API5:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Autorización incorrecta a nivel de función</td><td>No evaluada — Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas.</td></tr><tr><td><code>API6:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Acceso ilimitado a flujos de negocio sensibles</td><td>No evaluada — Depende de reglas de negocio específicas y análisis de comportamiento en producción.</td></tr><tr><td><code>API9:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Gestión inadecuada del inventario de API</td><td>No evaluada — Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados.</td></tr><tr><td><code>API10:2023</code></td><td>OWASP API Security Top 10:2023</td><td>Consumo inseguro de API</td><td>No evaluada — Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución.</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    VulnMiner CLI v1.1.0 — Metodología SEMMA (OWASP Top 10:2025 &amp; OWASP API Security Top 10:2023)
+  </footer>
+</div>
+</body>
+</html>

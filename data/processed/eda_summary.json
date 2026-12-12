@@ -1,54 +1,54 @@
 {
-  "total_records": 1216,
-  "vulnerable_records": 871,
-  "non_vulnerable_records": 345,
-  "vulnerable_ratio_pct": 71.63,
+  "total_records": 1069,
+  "vulnerable_records": 729,
+  "non_vulnerable_records": 340,
+  "vulnerable_ratio_pct": 68.19,
   "duplicate_codes": 0,
   "missing_codes": 0,
   "code_len_stats": {
-    "mean": 159.2,
-    "median": 157.0,
+    "mean": 160.5,
+    "median": 159.0,
     "min": 35,
-    "max": 364
+    "max": 390
   },
   "line_count_stats": {
-    "mean": 4.66,
+    "mean": 4.42,
     "median": 4.0,
-    "max": 13
+    "max": 12
   },
   "language_counts": {
-    "python": 288,
-    "java": 287,
-    "typescript": 277,
-    "javascript": 237,
-    "config": 127
+    "python": 310,
+    "java": 235,
+    "typescript": 221,
+    "javascript": 158,
+    "config": 145
   },
   "split_counts": {
-    "train": 829,
-    "test": 201,
-    "val": 186
+    "train": 637,
+    "val": 230,
+    "test": 202
   },
   "owasp_counts": {
-    "A01:2025": 263,
-    "A02:2025": 172,
-    "A03:2025": 71,
+    "A01:2025": 260,
+    "A02:2025": 101,
+    "A03:2025": 69,
     "A04:2025": 90,
-    "A05:2025": 107,
-    "A07:2025": 91,
-    "A10:2025": 77,
-    "API1:2023": 97,
-    "API2:2023": 91,
-    "API3:2023": 86,
-    "API4:2023": 76,
+    "A05:2025": 105,
+    "A07:2025": 28,
+    "A10:2025": 75,
+    "API1:2023": 95,
+    "API2:2023": 28,
+    "API3:2023": 85,
+    "API4:2023": 75,
     "API7:2023": 80,
-    "API8:2023": 96
+    "API8:2023": 26
   },
   "most_represented_owasp": [
     "A01:2025",
-    263
+    260
   ],
   "least_represented_owasp": [
-    "A03:2025",
-    71
+    "API8:2023",
+    26
   ]
 }

@@ -1,0 +1,87 @@
+{
+  "seed": 20261126,
+  "dataset_kind": "synthetic_controlled",
+  "split_policy": "Familias completas de generador/lenguaje/variante; objetivo aproximado 60/20/20 de registros por tipo; familias indivisibles",
+  "dataset_sha256": "a68d431b84ee2f3722349dc776b978b7dc15ef5d9a01286b24c1c3684314e69f",
+  "generator_sha256": "754ceb5a9b2b42050f7c2364ccf526c660ad3d90e08fc9a68a5969e8a06d488e",
+  "non_evaluated_reference_records": [
+    {
+      "id": "REC-0592",
+      "labels": "A08:2025",
+      "cwe_id": "CWE-502",
+      "split": "test",
+      "scope": "Incluido en el dataset y en detección binaria; su categoría no forma parte de las clases del modelo"
+    }
+  ],
+  "quality": {
+    "canonical_duplicates": 0,
+    "family_overlap": 0,
+    "splits": {
+      "train": {
+        "records": 637,
+        "families": 66,
+        "safe": 203,
+        "labels": {
+          "A02:2025": 62,
+          "API8:2023": 14,
+          "A03:2025": 37,
+          "A01:2025": 159,
+          "API1:2023": 57,
+          "API4:2023": 48,
+          "A05:2025": 67,
+          "API7:2023": 48,
+          "A07:2025": 16,
+          "API2:2023": 16,
+          "A10:2025": 39,
+          "A04:2025": 54,
+          "API3:2023": 54
+        }
+      },
+      "val": {
+        "records": 230,
+        "families": 22,
+        "safe": 67,
+        "labels": {
+          "A05:2025": 19,
+          "A03:2025": 27,
+          "A10:2025": 18,
+          "A04:2025": 18,
+          "A01:2025": 55,
+          "API1:2023": 20,
+          "API3:2023": 19,
+          "A02:2025": 20,
+          "API4:2023": 14,
+          "API8:2023": 6,
+          "API7:2023": 16,
+          "A07:2025": 6,
+          "API2:2023": 6
+        }
+      },
+      "test": {
+        "records": 202,
+        "families": 26,
+        "safe": 70,
+        "labels": {
+          "A01:2025": 46,
+          "API3:2023": 12,
+          "A03:2025": 5,
+          "A05:2025": 19,
+          "A10:2025": 18,
+          "API1:2023": 18,
+          "A02:2025": 19,
+          "API8:2023": 6,
+          "A07:2025": 6,
+          "API2:2023": 6,
+          "API7:2023": 16,
+          "A08:2025": 1,
+          "API4:2023": 13,
+          "A04:2025": 18
+        }
+      }
+    },
+    "non_evaluated_reference_labels": {
+      "A08:2025": 1
+    }
+  },
+  "limitations": "Las variantes comparten conceptos; el test sintético no demuestra generalización a producción. Evaluación externa separada."
+}

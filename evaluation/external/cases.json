@@ -1,0 +1,171 @@
+{
+  "protocol": "Selección y etiquetas de referencia anteriores a inferencia; proyectos totalmente excluidos de train/val/test y de selección de modelo/umbrales.",
+  "scope": "12 fragmentos de dos aplicaciones educativas externas, no snapshots completos ni prueba de despliegue de microservicios. Negativos limitados a contexto y categorías observables. Revisión humana adicional recomendada.",
+  "runtime_condition": "VAmPI vuln=True; NodeGoat versión vulnerable upstream. Solo análisis estático: las aplicaciones no se ejecutan.",
+  "cases": [
+    {
+      "id": "EXT-001",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "register_user",
+      "start_line": 52,
+      "end_line": 82,
+      "language": "python",
+      "labels": [
+        "A01:2025",
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-915",
+      "rationale": "Con vuln=True, el registro permite definir admin desde el cuerpo de la solicitud."
+    },
+    {
+      "id": "EXT-002",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "login_user",
+      "start_line": 85,
+      "end_line": 114,
+      "language": "python",
+      "labels": [
+        "A07:2025",
+        "API2:2023"
+      ],
+      "cwe_id": "CWE-204",
+      "rationale": "Con vuln=True, distingue usuario inexistente de contraseña incorrecta y permite enumeración."
+    },
+    {
+      "id": "EXT-003",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "update_password",
+      "start_line": 179,
+      "end_line": 203,
+      "language": "python",
+      "labels": [
+        "A01:2025",
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "rationale": "Con vuln=True, modifica la contraseña del username de la ruta sin compararlo con el sujeto del token."
+    },
+    {
+      "id": "EXT-004",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "debug",
+      "start_line": 24,
+      "end_line": 26,
+      "language": "python",
+      "labels": [
+        "A01:2025",
+        "API3:2023"
+      ],
+      "cwe_id": "CWE-200",
+      "rationale": "La función de depuración devuelve todos los detalles de todos los usuarios sin control local de acceso."
+    },
+    {
+      "id": "EXT-005",
+      "project": "VAmPI",
+      "file": "api_views/books.py",
+      "symbol": "get_by_title",
+      "start_line": 45,
+      "end_line": 72,
+      "language": "python",
+      "labels": [
+        "A01:2025",
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "rationale": "Con vuln=True, consulta el libro solo por título y devuelve el secreto sin filtrar por propietario."
+    },
+    {
+      "id": "EXT-006",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "me",
+      "start_line": 28,
+      "end_line": 42,
+      "language": "python",
+      "labels": [],
+      "cwe_id": "NONE",
+      "rationale": "Valida el token y consulta la identidad de resp['sub']; no devuelve contraseñas. Se presupone token_validator correcto."
+    },
+    {
+      "id": "EXT-007",
+      "project": "VAmPI",
+      "file": "api_views/users.py",
+      "symbol": "delete_user",
+      "start_line": 206,
+      "end_line": 222,
+      "language": "python",
+      "labels": [],
+      "cwe_id": "NONE",
+      "rationale": "Valida token y requiere user.admin antes de eliminar otra cuenta. Se presupone token_validator correcto."
+    },
+    {
+      "id": "EXT-008",
+      "project": "VAmPI",
+      "file": "api_views/books.py",
+      "symbol": "add_new_book",
+      "start_line": 17,
+      "end_line": 42,
+      "language": "python",
+      "labels": [],
+      "cwe_id": "NONE",
+      "rationale": "Valida el esquema, autentica y asigna el propietario desde el token, no desde la solicitud."
+    },
+    {
+      "id": "EXT-009",
+      "project": "VAmPI",
+      "file": "api_views/main.py",
+      "symbol": "basic",
+      "start_line": 14,
+      "end_line": 19,
+      "language": "python",
+      "labels": [],
+      "cwe_id": "NONE",
+      "rationale": "Devuelve información pública del laboratorio; no accede a datos de usuarios ni ejecuta entradas."
+    },
+    {
+      "id": "EXT-010",
+      "project": "NodeGoat",
+      "file": "app/routes/allocations.js",
+      "symbol": "displayAllocations",
+      "start_line": 11,
+      "end_line": 31,
+      "language": "javascript",
+      "labels": [
+        "A01:2025",
+        "API1:2023"
+      ],
+      "cwe_id": "CWE-639",
+      "rationale": "Obtiene userId de req.params y consulta asignaciones de ese usuario. El propio upstream documenta el arreglo por sesión."
+    },
+    {
+      "id": "EXT-011",
+      "project": "NodeGoat",
+      "file": "app/routes/contributions.js",
+      "symbol": "handleContributionsUpdate",
+      "start_line": 28,
+      "end_line": 76,
+      "language": "javascript",
+      "labels": [
+        "A05:2025"
+      ],
+      "cwe_id": "CWE-95",
+      "rationale": "Ejecuta eval sobre tres campos de req.body antes de validarlos: inyección de JavaScript del servidor."
+    },
+    {
+      "id": "EXT-012",
+      "project": "NodeGoat",
+      "file": "app/routes/contributions.js",
+      "symbol": "displayContributions",
+      "start_line": 12,
+      "end_line": 26,
+      "language": "javascript",
+      "labels": [],
+      "cwe_id": "NONE",
+      "rationale": "Consulta contribuciones usando userId de la sesión, dentro de una ruta protegida por isLoggedIn en index.js."
+    }
+  ]
+}

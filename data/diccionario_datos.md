@@ -1,34 +1,44 @@
-# Diccionario de Datos, Fuentes y Justificación del Muestreo (Fase 1: Sample)
+# Diccionario y protocolo del dataset
 
-## 1. Descripción del Conjunto de Datos
-El archivo `data/raw/dataset_vulnerabilidades.csv` contiene fragmentos de código fuente y archivos de configuración correspondientes a arquitecturas de microservicios en Python, Java, JavaScript, TypeScript y formatos de despliegue (YAML, Properties, Dockerfile, docker-compose, manifiestos de dependencias). Cada registro posee etiquetado binario (`is_vulnerable`) y multietiqueta conforme a OWASP Top 10:2025 y OWASP API Security Top 10:2023, con trazabilidad hacia identificadores CWE.
+El corpus de entrenamiento es sintético y se genera con `scripts/01_generate_dataset.py`. Los ejemplos representan patrones locales de riesgo y controles seguros en Python, Java, JavaScript, TypeScript y configuraciones. No son extracciones de repositorios reales, OWASP Benchmark o NIST SARD. Las referencias oficiales definen las categorías, sin atribuirles la autoría de estos fragmentos.
 
-## 2. Diccionario de Datos
+| Campo | Significado |
+| --- | --- |
+| id | Identificador determinista del registro. |
+| project_origin | Identidad sintética de familia; no representa un repositorio. |
+| template_family | Generador, lenguaje e índice de variante estructural. |
+| generator | Función generadora del tipo de ejemplo. |
+| split | train, val o test; una familia pertenece solo a una partición. |
+| source | Declaración explícita de origen sintético. |
+| source_reference | Archivo y línea de la función que construye el ejemplo. |
+| label_rationale | Familia y patrón que justifican el etiquetado controlado. |
+| language | python, java, javascript, typescript o config. |
+| file_type | source o config. |
+| is_vulnerable | 1 si hay un patrón etiquetado; 0 si el control local del ejemplo es seguro. |
+| vuln_type | Descripción técnica del patrón. |
+| cwe_id | Debilidad orientativa; NONE para negativos. |
+| owasp_2025 | Categorías de OWASP Top 10:2025, separadas por punto y coma. |
+| owasp_api_2023 | Categorías API Security Top 10:2023, separadas por punto y coma. |
+| labels | Unión de categorías aplicables. |
+| code_sha256 | Hash del código tras eliminar comentarios de línea completa y normalizar espacios. |
+| code | Fragmento original generado. |
 
-| Campo | Tipo | Descripción | Ejemplo |
-| :--- | :--- | :--- | :--- |
-| `id` | String | Identificador único del registro en el dataset. | `REC-0001` |
-| `project_origin` | String | Proyecto de origen utilizado para garantizar la separación sin fuga de datos. | `proj_ecom_core` |
-| `split` | String | Partición asignada (`train`, `val`, `test`) según `project_origin`. | `train` |
-| `source` | String | Procedencia documentada del patrón o referencia pública utilizada. | `OWASP Benchmark + Casos controlados ESPE` |
-| `language` | String | Lenguaje de programación o categoría de configuración (`python`, `java`, `javascript`, `typescript`, `config`). | `typescript` |
-| `file_type` | String | Tipo de artefacto (`source` para código fuente, `config` para configuración/dependencias). | `source` |
-| `is_vulnerable` | Integer | Etiqueta binaria: `1` si presenta patrón vulnerable, `0` si corresponde a implementación segura. | `1` |
-| `vuln_type` | String | Clasificación técnica resumida del patrón observado. | `BOLA / IDOR` |
-| `cwe_id` | String | Identificador de debilidad CWE asociado (`NONE` para ejemplos seguros). | `CWE-639` |
-| `owasp_2025` | String | Categoría(s) aplicable(s) de OWASP Top 10:2025 separadas por `;`. | `A01:2025` |
-| `owasp_api_2023` | String | Categoría(s) aplicable(s) de OWASP API Security Top 10:2023 separadas por `;`. | `API1:2023` |
-| `labels` | String | Conjunto consolidado de etiquetas OWASP aplicables separadas por `;`. | `A01:2025;API1:2023` |
-| `code` | Text | Fragmento de código fuente o bloque de configuración analizado. | `@Get("orders/:id") ...` |
+## Etiquetado y alcance
 
-## 3. Fuentes Utilizadas
-1. **OWASP Benchmark Project** (`https://owasp.org/www-project-benchmark/`): Referencia para patrones de inyección SQL, inyección de comandos y fallas criptográficas en entornos Java y web.
-2. **NIST Software Assurance Reference Dataset (SARD)** (`https://samate.nist.gov/SARD/`): Referencia para casos de prueba etiquetados con CWE (CWE-89, CWE-78, CWE-327, CWE-798, CWE-209).
-3. **OWASP API Security Top 10:2023 y OWASP Top 10:2025**: Definición oficial de categorías, debilidades CWE asociadas y escenarios típicos en microservicios REST (BOLA, BOPLA, Broken Auth, SSRF, Resource Consumption, Misconfiguration).
-4. **Casos controlados de microservicios desarrollados para el laboratorio**: Ejemplos sintéticos y controlados en FastAPI (Python), NestJS (TypeScript), Express (JavaScript), Spring Boot (Java), Docker y YAML, incluyendo contraejemplos seguros (consultas parametrizadas, verificación de propiedad, listas blancas SSRF, paginación acotada y manejo controlado de excepciones).
+Las etiquetas se definen en cada generador antes de entrenar: acceso por ID sin propiedad, asignación masiva, URL externa sin restricción, concatenación SQL/comandos, criptografía insegura, autenticación, configuración permisiva, recursos sin límite, confianza en componentes y excepciones. Las condiciones de inseguridad son supuestos controlados del laboratorio, no diagnósticos completos de aplicaciones. Los contraejemplos añaden controles locales como propiedad, parametrización, validación, límites y verificación de firma.
 
-## 4. Justificación del Procedimiento de Muestreo
-- **Cobertura multilingüe y multiestándar**: Se incluyeron 4 lenguajes de programación soportados (Python, Java, JavaScript, TypeScript) y archivos de configuración, cubriendo 7 categorías de OWASP Top 10:2025 y 6 categorías de OWASP API Security Top 10:2023 (superando los mínimos exigidos de 5 y 4 respectivamente).
-- **Control de ejemplos negativos**: Más del 28 % del dataset corresponde a ejemplos seguros (no vulnerables) que comparten vocabulario de negocio y sintaxis de endpoints con los ejemplos vulnerables, obligando al modelo a aprender patrones de seguridad reales y reduciendo falsos positivos.
-- **Partición libre de fuga de datos (Group Split)**: Los registros se distribuyeron en 20 proyectos de origen independientes (`14` para entrenamiento ~70 %, `3` para validación ~15 % y `3` para prueba ~15 %), verificando deduplicación exacta antes de persistir el archivo.
-- **Declaración explícita de categorías no evaluadas**: Las categorías `A06:2025`, `A08:2025`, `A09:2025`, `API5:2023`, `API6:2023`, `API9:2023` y `API10:2023` se registran en el catálogo oficial como `No evaluada` debido a que requieren análisis arquitectónico, telemetría en ejecución o contexto de lógica de negocio fuera del análisis estático.
+Una etiqueta negativa no certifica que el fragmento sea seguro para todos los usos. Las etiquetas y CWE requieren revisión de dominio antes de ampliar el dataset a producción. La tabla `cwe_owasp_mapping.csv` es orientativa; las correspondencias no implican que todas las ocurrencias de un CWE sean vulnerabilidades explotables.
+
+El caso `REC-0592`, que utiliza `yaml.UnsafeLoader`, corresponde a deserialización insegura: `A08:2025` / `CWE-502`. Se incluye en el dataset principal y en test como vulnerable. A08 no está entre las clases entrenadas: el manifiesto y la evaluación lo indican explícitamente. Las métricas binarias incluyen el caso y las métricas multietiqueta puntúan solo las 13 categorías evaluadas; no se interpreta como ejemplo seguro ni se reclasifica como A03.
+
+## Muestreo y separación
+
+La semilla fija reproduce el conjunto completo. Se eliminan duplicados tras ignorar comentarios de línea completa y diferencias de espacios. Las familias de plantillas se asignan completas a una partición; el reparto busca aproximadamente 60/20/20 de registros dentro de cada tipo, conservando familias indivisibles. Todas las categorías evaluadas y negativos deben aparecer en cada partición. Las referencias de categorías no entrenadas se conservan y contabilizan explícitamente, sin exigir muestras en las tres particiones.
+
+`src/vulnminer/data_quality.py` comprueba mínimos, duplicados, IDs, consistencia binaria, cobertura y disyunción de familias. `data/processed/dataset_manifest.json` guarda conteos y hashes. TF-IDF y estandarización se ajustan solo en train; validación selecciona hiperparámetros y umbrales. Test queda reservado para evaluación. No hay casos añadidos manualmente fuera del generador.
+
+## Evaluación externa
+
+`evaluation/external/sources.json` fija repositorios, commits, rutas y SHA-256 de archivos de VAmPI y NodeGoat, con sus licencias. `cases.json` contiene rangos, etiquetas, CWE y criterios definidos antes de inferencia. Esos 12 fragmentos no forman parte del dataset ni de la selección de modelo. Los archivos completos seleccionados se escanean, pero las métricas de ubicación se calculan únicamente en los rangos anotados; no se presume que el resto sea seguro.
+
+Los ejemplos externos son aplicaciones educativas, no una muestra representativa de producción ni despliegues completos de microservicios. Deben interpretarse con VAmPI vulnerable y con los supuestos de contexto indicados. La evaluación externa no se usa para ajustar el modelo.

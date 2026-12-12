@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -44,6 +45,8 @@ CONFIG_FILENAMES = {
     "openapi.yaml",
     "swagger.yml",
     "swagger.yaml",
+    "openapi.json",
+    "swagger.json",
 }
 
 IGNORED_DIRS = {
@@ -67,8 +70,8 @@ BLOCK_START_RE = re.compile(
     r"@(Get|Post|Put|Patch|Delete|UseGuards|CrossOrigin|PreAuthorize|GetMapping|PostMapping|PutMapping|DeleteMapping|PatchMapping)|"
     r"(public|private|protected)\s+[\w<>\[\]]+\s+\w+\s*\(|"
     r"(export\s+)?(async\s+)?function\s+|"
-    r"(app|router)\.(get|post|put|patch|delete|use)\s*\(|"
-    r"try\s*[:\{]"
+    r"(?:this\.\w+|(?:const|let|var)\s+\w+)\s*=\s*(?:async\s*)?(?:\([^)]*\)|\w+)\s*=>|"
+    r"(app|router)\.(get|post|put|patch|delete|use)\s*\("
     r")"
 )
 
@@ -139,7 +142,7 @@ def collect_target_files(root_dir: Path, services: list[MicroserviceInfo]) -> li
         fname_lower = path.name.lower()
         ext_lower = path.suffix.lower()
         lang: str | None = None
-        if fname_lower in CONFIG_FILENAMES:
+        if fname_lower in CONFIG_FILENAMES or ext_lower in {".yaml", ".yml", ".properties"}:
             lang = "config"
         elif ext_lower in SOURCE_EXTENSIONS:
             lang = SOURCE_EXTENSIONS[ext_lower]
@@ -164,13 +167,11 @@ def collect_target_files(root_dir: Path, services: list[MicroserviceInfo]) -> li
 def extract_code_chunks(text: str, lang: str) -> list[tuple[int, str]]:
     """Divide archivos fuente en bloques lógicos (funciones/rutas) o retorna el archivo completo para configuraciones."""
     if lang == "config":
-        stripped = text.strip()
-        return [(1, stripped)] if stripped else []
+        lines = text.splitlines()
+        first = next((i for i, line in enumerate(lines) if line.strip()), len(lines))
+        return [(first + 1, "\n".join(lines[first:]).rstrip())] if first < len(lines) else []
 
     lines = text.splitlines()
-    if len(lines) <= 18:
-        stripped = text.strip()
-        return [(1, stripped)] if stripped else []
 
     starts: list[int] = []
     for idx, line in enumerate(lines):
@@ -180,14 +181,17 @@ def extract_code_chunks(text: str, lang: str) -> list[tuple[int, str]]:
                 continue
             starts.append(idx)
 
-    if not starts:
-        return [(1, text.strip())]
+    # Conservar también imports, credenciales e inicializaciones globales.
+    if not starts or starts[0] != 0:
+        starts.insert(0, 0)
 
     chunks: list[tuple[int, str]] = []
     for i, start_idx in enumerate(starts):
         end_idx = starts[i + 1] if i + 1 < len(starts) else len(lines)
-        block = "\n".join(lines[start_idx:end_idx]).strip()
-        if len(block) >= 20:
+        while start_idx < end_idx and not lines[start_idx].strip():
+            start_idx += 1
+        block = "\n".join(lines[start_idx:end_idx]).rstrip()
+        if block.strip():
             chunks.append((start_idx + 1, block))
     return chunks
 
@@ -229,6 +233,10 @@ def scan_project(
     min_confidence: float = 0.45,
 ) -> dict[str, Any]:
     """Ejecuta el análisis completo del proyecto de microservicios usando el modelo serializado."""
+    if not 0.0 <= min_confidence <= 1.0:
+        raise ValueError("min_confidence debe estar entre 0 y 1")
+    if not standards or set(standards) - {"owasp2025", "api2023"}:
+        raise ValueError("Estándares desconocidos o vacíos")
     bundle = load_model_bundle(model_path)
     pipeline = bundle["pipeline"]
     model = bundle["model"]
@@ -278,7 +286,7 @@ def scan_project(
         finding_idx = 1
         for i, rec in enumerate(chunk_records):
             bin_conf = float(p_bin[i])
-            if y_bin_pred[i] == 0 and bin_conf < min_confidence:
+            if y_bin_pred[i] == 0 or bin_conf < min_confidence:
                 continue
 
             # Etiquetas OWASP predichas por el modelo ML
@@ -297,7 +305,8 @@ def scan_project(
 
             # Si el clasificador binario detectó riesgo pero ninguna categoría supera el umbral -> Pendiente de revisión
             if not filtered_labels:
-                if bin_conf < 0.60:
+                # Una categoría excluida por --standards no es un caso sin clasificar.
+                if pred_labels:
                     continue
                 status = "Pendiente de revisión"
                 severity = "Media"
@@ -322,7 +331,7 @@ def scan_project(
                     status = "Hallazgo potencial (requiere confirmación)"
 
             signals = extract_evidence_signals(rec["code"])
-            snippet_lines = rec["code"].splitlines()[:6]
+            snippet_lines = rec["code"].splitlines()
             snippet_preview = "\n".join(snippet_lines)
 
             findings.append({
@@ -331,6 +340,7 @@ def scan_project(
                 "file": rec["file"],
                 "full_rel_path": rec["full_rel_path"],
                 "line": rec["line"],
+                "end_line": rec["line"] + len(snippet_lines) - 1,
                 "language": rec["language"],
                 "description": description,
                 "technical_evidence": {
@@ -364,7 +374,9 @@ def scan_project(
         "model_info": {
             "model_name": bundle["model_name"],
             "version": bundle["version"],
-            "evaluated_categories": EVALUATED_LABELS,
+            "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
+            "dataset_sha256": bundle.get("dataset_sha256"),
+            "evaluated_categories": label_names,
             "non_evaluated_categories": [
                 {
                     "code": code,

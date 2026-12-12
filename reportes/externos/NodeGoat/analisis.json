@@ -1,0 +1,392 @@
+{
+  "generated_at": "2026-11-30T14:37:21",
+  "project_name": "NodeGoat",
+  "root_path": "C:\\Users\\Admin\\Downloads\\7mo-Semestre\\Software_Seguro\\vulnminer_proyecto_completo\\vulnminer-espe\\evaluation\\external\\NodeGoat",
+  "model_info": {
+    "model_name": "Logistic Regression (L2, C=2.0)",
+    "version": "1.1.0",
+    "model_sha256": "acc668981062c873102c00809a57b71324c633450babc7bc8c80c3049dea467a",
+    "dataset_sha256": "a68d431b84ee2f3722349dc776b978b7dc15ef5d9a01286b24c1c3684314e69f",
+    "evaluated_categories": [
+      "A01:2025",
+      "A02:2025",
+      "A03:2025",
+      "A04:2025",
+      "A05:2025",
+      "A07:2025",
+      "A10:2025",
+      "API1:2023",
+      "API2:2023",
+      "API3:2023",
+      "API4:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "non_evaluated_categories": [
+      {
+        "code": "A06:2025",
+        "name_es": "Diseño inseguro",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Requiere modelado de amenazas y revisión arquitectónica de requisitos fuera del alcance del análisis estático de código."
+      },
+      {
+        "code": "A08:2025",
+        "name_es": "Fallas en la integridad del software o de los datos",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Su verificación integral exige auditoría de pipelines CI/CD y firmas de artefactos en tiempo de despliegue."
+      },
+      {
+        "code": "A09:2025",
+        "name_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+        "standard": "OWASP Top 10:2025",
+        "reason": "Depende de la infraestructura centralizada de telemetría, SIEM y reglas de alerta en ejecución."
+      },
+      {
+        "code": "API5:2023",
+        "name_es": "Autorización incorrecta a nivel de función",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Exige matriz completa de roles y pruebas funcionales dinámicas sobre rutas administrativas."
+      },
+      {
+        "code": "API6:2023",
+        "name_es": "Acceso ilimitado a flujos de negocio sensibles",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Depende de reglas de negocio específicas y análisis de comportamiento en producción."
+      },
+      {
+        "code": "API9:2023",
+        "name_es": "Gestión inadecuada del inventario de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere contraste con inventarios de despliegue, API Gateways activos y entornos heredados."
+      },
+      {
+        "code": "API10:2023",
+        "name_es": "Consumo inseguro de API",
+        "standard": "OWASP API Security Top 10:2023",
+        "reason": "Requiere conocimiento del contrato de confianza y validación de APIs de terceros en tiempo de ejecución."
+      }
+    ]
+  },
+  "standards_requested": [
+    "owasp2025",
+    "api2023"
+  ],
+  "summary": {
+    "microservices_identified": 1,
+    "files_analyzed": 3,
+    "code_blocks_evaluated": 31,
+    "potential_findings": 10,
+    "by_service": {
+      "NodeGoat": 10
+    },
+    "by_category": {
+      "A03:2025": 2
+    }
+  },
+  "microservices": [
+    {
+      "name": "NodeGoat",
+      "path": ".",
+      "technologies": [
+        "JavaScript / Node.js"
+      ],
+      "files_analyzed": 3
+    }
+  ],
+  "findings": [
+    {
+      "id": "HALLAZGO-001",
+      "service": "NodeGoat",
+      "file": "app\\routes\\allocations.js",
+      "full_rel_path": "app\\routes\\allocations.js",
+      "line": 11,
+      "end_line": 34,
+      "language": "javascript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "    this.displayAllocations = (req, res, next) => {\n        /*\n        // Fix for A4 Insecure DOR -  take user id from session instead of from URL param\n        const { userId } = req.session;\n        */\n        const {\n            userId\n        } = req.params;\n        const {\n            threshold\n        } = req.query;\n\n        allocationsDAO.getByUserIdAndThreshold(userId, threshold, (err, allocations) => {\n            if (err) return next(err);\n            return res.render(\"allocations\", {\n                userId,\n                allocations,\n                environmentalScripts\n            });\n        });\n    };\n}\n\nmodule.exports = AllocationsHandler;",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-002",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 1,
+      "end_line": 9,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "const SessionHandler = require(\"./session\");\nconst ProfileHandler = require(\"./profile\");\nconst BenefitsHandler = require(\"./benefits\");\nconst ContributionsHandler = require(\"./contributions\");\nconst AllocationsHandler = require(\"./allocations\");\nconst MemosHandler = require(\"./memos\");\nconst ResearchHandler = require(\"./research\");\nconst tutorialRouter = require(\"./tutorial\");\nconst ErrorHandler = require(\"./error\").errorHandler;",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.77,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-003",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 11,
+      "end_line": 29,
+      "language": "javascript",
+      "description": "Posible riesgo en cadena de suministro por dependencias no fijadas u obsoletas",
+      "technical_evidence": {
+        "snippet": "const index = (app, db) => {\n\n    \"use strict\";\n\n    const sessionHandler = new SessionHandler(db);\n    const profileHandler = new ProfileHandler(db);\n    const benefitsHandler = new BenefitsHandler(db);\n    const contributionsHandler = new ContributionsHandler(db);\n    const allocationsHandler = new AllocationsHandler(db);\n    const memosHandler = new MemosHandler(db);\n    const researchHandler = new ResearchHandler(db);\n\n    // Middleware to check if a user is logged in\n    const isLoggedIn = sessionHandler.isLoggedInMiddleware;\n\n    //Middleware to check if user has admin rights\n    const isAdmin = sessionHandler.isAdminUserMiddleware;\n\n    // The main page of the app",
+        "signals": [
+          "Patrón léxico-estructural detectado por el clasificador supervisado"
+        ]
+      },
+      "owasp_top10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "CWE-1104",
+      "model_confidence": 1.0,
+      "estimated_severity": "Alta",
+      "severity_justification": "El uso de dependencias sin versión fijada, etiquetas mutables o componentes obsoletos facilita el compromiso transitivo.",
+      "remediation": "Fijar versiones exactas con hashes de integridad (lockfiles), fijar digests de imágenes base y auditar periódicamente las dependencias contra bases de vulnerabilidades conocidas.",
+      "verification_status": "Hallazgo potencial (requiere confirmación)",
+      "label_probabilities": {
+        "A03:2025": 1.0
+      }
+    },
+    {
+      "id": "HALLAZGO-004",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 52,
+      "end_line": 54,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.post(\"/contributions\", isLoggedIn, contributionsHandler.handleContributionsUpdate);\n\n    // Benefits Page",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.77,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-005",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 56,
+      "end_line": 57,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);\n    /* Fix for A7 - checks user role to implement  Function Level Access Control",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.85,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-006",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 59,
+      "end_line": 62,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "     app.post(\"/benefits\", isLoggedIn, isAdmin, benefitsHandler.updateBenefits);\n     */\n\n    // Allocations Page",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.77,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-007",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 63,
+      "end_line": 65,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.get(\"/allocations/:userId\", isLoggedIn, allocationsHandler.displayAllocations);\n\n    // Memos Page",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.76,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-008",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 67,
+      "end_line": 69,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.post(\"/memos\", isLoggedIn, memosHandler.addMemos);\n\n    // Handle redirect for learning resources link",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.77,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-009",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 70,
+      "end_line": 75,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.get(\"/learn\", isLoggedIn, (req, res) => {\n        // Insecure way to handle redirects by taking redirect url from query string\n        return res.redirect(req.query.url);\n    });\n\n    // Research Page",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.88,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    },
+    {
+      "id": "HALLAZGO-010",
+      "service": "NodeGoat",
+      "file": "app\\routes\\index.js",
+      "full_rel_path": "app\\routes\\index.js",
+      "line": 76,
+      "end_line": 78,
+      "language": "javascript",
+      "description": "Posible patrón de riesgo detectado con evidencia insuficiente para clasificación OWASP definitiva",
+      "technical_evidence": {
+        "snippet": "    app.get(\"/research\", isLoggedIn, researchHandler.displayResearch);\n\n    // Mount tutorial router",
+        "signals": [
+          "Definición de endpoint REST expuesto"
+        ]
+      },
+      "owasp_top10_2025": [
+        "Pendiente de revisión"
+      ],
+      "owasp_api_2023": [
+        "No aplica"
+      ],
+      "cwe_id": "No determinado",
+      "model_confidence": 0.76,
+      "estimated_severity": "Media",
+      "severity_justification": "El modelo detectó anomalía de seguridad, pero la evidencia por categoría OWASP resultó insuficiente para asignación automática.",
+      "remediation": "Realizar revisión manual de código y pruebas dinámicas para confirmar el impacto y la categoría aplicable.",
+      "verification_status": "Pendiente de revisión",
+      "label_probabilities": {}
+    }
+  ]
+}

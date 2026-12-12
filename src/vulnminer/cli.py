@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 from pathlib import Path
+import math
 
 import click
 
 from vulnminer.reporter import format_console_report, write_html_report, write_json_report
 from vulnminer.scanner import scan_project
+
+
+def _finite_confidence(ctx, param, value):
+    if not math.isfinite(value):
+        raise click.BadParameter("La confianza debe ser un número finito entre 0 y 1.")
+    return value
 
 
 def _default_model_path() -> Path:
@@ -24,7 +31,7 @@ def _default_model_path() -> Path:
 
 
 @click.group()
-@click.version_option("1.0.0", prog_name="vulnminer")
+@click.version_option("1.1.0", prog_name="vulnminer")
 def main() -> None:
     """VulnMiner: Análisis inteligente de seguridad en microservicios mediante minería de datos (SEMMA)."""
 
@@ -63,7 +70,8 @@ def main() -> None:
     "--min-confidence",
     default=0.45,
     show_default=True,
-    type=float,
+    type=click.FloatRange(0.0, 1.0),
+    callback=_finite_confidence,
     help="Umbral mínimo de confianza del clasificador ML para reportar hallazgos.",
 )
 def scan(
@@ -81,6 +89,10 @@ def scan(
 
     std_list = [s.strip().lower() for s in standards.split(",") if s.strip()]
     fmt_list = [f.strip().lower() for f in formats.split(",") if f.strip()]
+    if not std_list or set(std_list) - {"owasp2025", "api2023"}:
+        raise click.BadParameter("Use owasp2025, api2023 o ambos.", param_hint="--standards")
+    if not fmt_list or set(fmt_list) - {"json", "html"}:
+        raise click.BadParameter("Use json, html o ambos.", param_hint="--format")
 
     result = scan_project(
         root_dir=target,
